@@ -1,0 +1,58 @@
+{
+  "artifact_type": "phase_ttc_outer_comparator_preflight_v1",
+  "blockers": [],
+  "complete_rotation_key_verified": false,
+  "estimates": {
+    "retained_bytes": 56883927816,
+    "rotating_peak_bytes": 164093184,
+    "rows": 88744,
+    "shard_rows": 256,
+    "source": "docs/sota_20261121/matched_outer/SUMMARY.json"
+  },
+  "gpu_probed": false,
+  "labels_read": false,
+  "materializer": {
+    "calls": 1,
+    "calls_with_explicit_mask_reader": 1,
+    "required_change": null,
+    "status": "READY"
+  },
+  "media_read": false,
+  "resources": [
+    {
+      "configured": true,
+      "exists": true,
+      "name": "PHASE_TTC_GARLTTC_DATASET"
+    },
+    {
+      "configured": true,
+      "exists": true,
+      "name": "PHASE_TTC_GARLTTC_BENCHMARK"
+    },
+    {
+      "configured": true,
+      "exists": true,
+      "name": "PHASE_TTC_EAP_ROOT"
+    }
+  ],
+  "rotation_consumer_verified": false,
+  "scope": "read-only technical-shard admission only; no rotating consumer, complete cache key, accuracy, media, label, GPU or training claim",
+  "status": "TECHNICAL_SHARD_ADMISSIBLE",
+  "storage": {
+    "free_bytes": 32879800320,
+    "mode": "rotating",
+    "required_bytes": 164093184,
+    "reserve_bytes": 10737418240,
+    "status": "READY_ROTATING",
+    "volume": "D:"
+  },
+  "storage_candidates": [
+    {
+      "free_bytes": 32879800320,
+      "label": "scratch_1",
+      "volume": "D:"
+    }
+  ],
+  "training_ready": false,
+  "training_started": false
+}

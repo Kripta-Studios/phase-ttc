@@ -1,0 +1,64 @@
+{
+  "admission_scope": "bounded technical shard only",
+  "artifact_type": "phase_ttc_outer_comparator_real_shard_evidence_v1",
+  "complete_rotation_key_verified": false,
+  "gpu_used": false,
+  "hashes": {
+    "probe_receipt_sha256": "8e4e5587b465d2f258138ae78e69ed91ce1316afef8d68695966bd6d5314f95b",
+    "protocol_sha256": "c5a6260e033760909834dcc32ffe3bbefda480087c640f4fc8198c1785a76508",
+    "shard_sha256": "dee8fe32e1d2ea3c0a286e3d6c28bdbd02f06ca8aecf96e3055c482bc43f5a5d"
+  },
+  "labels_loaded_into_training_cache": true,
+  "missing_rotation_key_evidence": [
+    "config_sha256",
+    "split_sha256",
+    "producer_weight_sha256",
+    "inner_fold_or_refit"
+  ],
+  "official_layout": {
+    "checks": {
+      "garl_annotations_parquet": true,
+      "garl_data_parquet": true,
+      "release_benchmark_package": true,
+      "release_model_package": true
+    },
+    "hashes": {
+      "garl_annotations_sha256": "64e9a81232643ecce1d2f66e906c7cff6ea1e9e6958f81588b95e112693b11ad",
+      "garl_data_sha256": "03dd3022db4b5f43bb10244fc8778476d74351e764f73a90c8566af949c17fd6"
+    },
+    "missing_protocol_sequences": [],
+    "protocol_sequences_expected": 40,
+    "protocol_sequences_present": 40,
+    "status": "READY"
+  },
+  "precision_evaluated": false,
+  "probe_receipt": {
+    "bytes": 1148295,
+    "cpu_only": true,
+    "peak_rss_bytes": 1307336704,
+    "peak_vram_bytes": 0,
+    "receipt_contract_passed": true,
+    "rows": 2,
+    "source_rows_validated": 88744,
+    "status": "completed_bounded_probe",
+    "wall_seconds": 4.3298597000102745
+  },
+  "rotation_consumer_verified": false,
+  "scratch_volume": "D:",
+  "shard_audit": {
+    "identity_count": 2,
+    "outer_rows": 1,
+    "precision_evaluated": false,
+    "record_count": 2,
+    "row_identity_sha256": "522515092fb0aca70312265b77b84fd4764b04ea94c5aac13bd71ba2547d492d",
+    "status": "PASS",
+    "targets_inspected": false,
+    "train_rows": 1,
+    "train_sequences_disjoint_from_outer": true,
+    "unique_identity_count": 2
+  },
+  "status": "PASS",
+  "targets_inspected": false,
+  "training_ready": false,
+  "training_started": false
+}
