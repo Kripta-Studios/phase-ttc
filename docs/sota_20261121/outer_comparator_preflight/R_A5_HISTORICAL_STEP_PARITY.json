@@ -1,0 +1,39 @@
+{
+  "schema": "phase_ttc_r_a5_historical_step_parity_v1",
+  "status": "PASS_EXACT_THREE_MIXED_T_UPDATES",
+  "training_core_sha256": "d85e178decc17786a2e6c530aea7279d66ca086f6cecaaaef72b6294497efa78",
+  "audited_runner_sha256": "1669c299e996c09cd4da027658a20e0c95a94ce790f330fe3e8bd297b52241a6",
+  "updates": 3,
+  "batch_size": 32,
+  "t2_per_batch": 16,
+  "t3_per_batch": 16,
+  "losses": [2.3080756664276123, 1.987670660018921, 2.061847686767578],
+  "losses_equal": true,
+  "gradients_bit_equal": true,
+  "weights_bit_equal": true,
+  "final_model_state_sha256": "c35963249aa2716f76884627914cf1bb1fc19ba5022beb66b65a9a3c8c90edf2",
+  "dependencies": {
+    "configs/rgb_port/producers.json": "9ffb221ebe540ee5fe0013d69be07012954f008ffdd988a15acc2b2d2106f0aa",
+    "operational/rgb_port/recipe.py": "9f806fa2fe7efddb721cf2022f38a3c5e6ead2e21a5d792e94b1d3a5f260ed11",
+    "operational/rgb_port/run.py": "c7c72f66b6e9f6cebee927f0698c5abf6a2cae4b84b68ce416eb8c6fc7c5b47c",
+    "operational/rgb_port/train_producers.py": "1d5295b9dd3c38e42adfea825bcfed8a2c483f8f32c3aacf4dfc56d8362eb7fc",
+    "operational/rgb_port_revision/loss.py": "958a607a163d35b83f0fcb6202001920e91b1845dbbe7e86364f5eb32edc0f95",
+    "src/e_jepa_ttc/data/object_event_v4.py": "84f7a1895523bb0c28cfd1f13b47ae4f86d906aed93e26354796df02999587b4",
+    "src/e_jepa_ttc/distillation/dinov3_relational.py": "6176dcd3fcb641e2cf783987f44070409cd5e7eb17051c4b0bffa45904bad67e",
+    "src/e_jepa_ttc/losses/causal_scale_ttc.py": "df7972424c77702e08aec45d4af3cd76a6e09232670fb2ec31ce43f530d801cd",
+    "src/e_jepa_ttc/models/causal_scale_ttc.py": "0e5802ef7ce98cac37ad414d66ba339bbd62cffe7f9a459fc495875a6feac934",
+    "src/e_jepa_ttc/reproducibility.py": "2f1b3183b0288d996fa6082290cc4e14fe20c7371139fdf96665dad59d88000e",
+    "src/e_jepa_ttc/rgb_port/data.py": "a33a0ddeb62b7a668d25e9d2e8f880261cc7e325d8bcfe953bcee18e4b0410ec",
+    "src/e_jepa_ttc/training/causal_scale_eap.py": "0528dc1dd691b9f4650c7bd7c5cfdcbe9ef2a543e7f53646190da7b2fbf65185"
+  },
+  "fixture_runtime": {
+    "torch": "2.11.0+cu128",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "host": "local_windows_host_redacted"
+  },
+  "comparison": "wrapper versus literal EffectiveSource + _validate_batch + one _producer_loss + backward + clip + AdamW step",
+  "process_separate_from_epoch_timing": true,
+  "validation_or_outer_targets_read": false,
+  "precision_evaluated": false
+}

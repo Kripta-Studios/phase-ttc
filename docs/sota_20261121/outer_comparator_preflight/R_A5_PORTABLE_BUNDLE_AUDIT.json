@@ -1,0 +1,76 @@
+{
+  "schema": "phase_ttc_r_a5_p_rgb_portable_bundle_audit_v1",
+  "status": "INVENTORIED_NOT_STAGED_OR_UPLOADED",
+  "logical_destination": "staging/r_a5_p_rgb_minimal/",
+  "minimal_pruned_bundle": {
+    "bytes": 6442554008,
+    "decimal_gb": 6.442554008,
+    "gib": 6.00009598582983,
+    "files_by_component": {
+      "prepared_rgb_npz": 1685,
+      "prepared_rgb_cache_manifest": 1,
+      "p_rows": 1,
+      "query_index_role_gate": 1,
+      "p_manifests_and_bindings": 3,
+      "p_referenced_dino_npz": 1697,
+      "code_config_lock_and_protocol": 595
+    },
+    "bytes_by_component": {
+      "prepared_rgb_npz_and_manifest": 5438483723,
+      "p_rows": 20365319,
+      "query_index_role_gate": 31819815,
+      "p_manifests_and_bindings": 935010,
+      "p_referenced_dino_npz": 944694985,
+      "code_config_lock_and_protocol": 6255156
+    },
+    "condition": "requires a SHA-bound filtered P DINO manifest and Linux path-map receipt"
+  },
+  "unchanged_full_teacher_bundle": {
+    "teacher_npz": 2774,
+    "teacher_bytes": 1543358592,
+    "total_bundle_bytes": 7041217615,
+    "gib": 6.557644917629659,
+    "condition": "works without pruning the historical teacher inventory but still needs path remapping"
+  },
+  "source_routes": {
+    "prepared_rgb": "$PHASE_RGB_PORT_ROOT/prepared/P",
+    "p_rows": "$PHASE_RGB_PORT_ROOT/metadata/P_ROWS.parquet",
+    "query_index": "$PHASE_RGB_PORT_ROOT/metadata/QUERY_INDEX.parquet",
+    "p_role_metadata": "$PHASE_RGB_LEGACY_ROOT/P_MANIFEST.json",
+    "p_cache_binding": "$PHASE_RGB_LEGACY_ROOT/P_RGB_CACHE_BINDING.json",
+    "p_dino_manifest": "$PHASE_RGB_LEGACY_ROOT/P_DINO_MANIFEST.json",
+    "teacher_shards": "$PHASE_TEACHER_ROOT/teacher"
+  },
+  "linux_runtime_requirements": {
+    "os_arch": "Linux x86_64",
+    "python": "3.11",
+    "environment": "install from pyproject.toml and uv.lock; wheelhouse is not included in byte totals",
+    "torch_fixture_runtime": "2.11.0+cu128",
+    "cuda_runtime_fixture": "12.8",
+    "gpu": "NVIDIA CUDA GPU with at least 8 GiB free recommended; final valid epoch peak remains unmeasured",
+    "host_ram": "16 GiB recommended",
+    "free_disk": "at least 10 GiB beyond environment; more if retaining checkpoints",
+    "filesystem": "case-sensitive paths; preserve LF bytes and SHA-256",
+    "path_contract": "resolve frozen Windows absolute paths through a fail-closed relative path-map receipt; do not rewrite scientific manifests silently"
+  },
+  "teacher_subset": {
+    "p_rows": 53890,
+    "source_ordinal_min": 1946,
+    "source_ordinal_max": 88743,
+    "referenced_shards": 1697,
+    "referenced_bytes": 944694985,
+    "full_shards": 2774,
+    "full_bytes": 1543358592
+  },
+  "runner": {
+    "sha256": "16ad4b4b28633284033a6cf49a256b32dd55e383611187ba59ade986c54472e9",
+    "review": "SEALED_OK_BY_REVISION",
+    "gpu_epoch_started_after_seal": false
+  },
+  "actions_performed": {
+    "copied": false,
+    "staged": false,
+    "uploaded": false,
+    "rented_gpu": false
+  }
+}

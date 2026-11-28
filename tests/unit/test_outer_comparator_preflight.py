@@ -29,6 +29,7 @@ from operational.outer_comparator_preflight.preflight import (
     inspect_resource_roots,
     validate_rotation_key,
 )
+from operational.outer_comparator_preflight.r_a5_inner_epoch import compare_frozen_roles
 from operational.outer_comparator_preflight.real_materializer_probe import (
     canonical_sha256,
     select_probe_rows,
@@ -390,3 +391,25 @@ def test_outer_role_indices_filter_mixed_shard_before_array_use() -> None:
     tokens = np.asarray(["train-a_1", "outer-a_2", "train-b_3"])
 
     assert train_indices(tokens, {"outer-a"}) == [0, 2]
+
+
+def test_rgb_roles_must_exactly_match_nested_split() -> None:
+    import pandas as pd
+
+    protocol = {
+        "outer_design": {
+            "folds": 3,
+            "fold_0": ["v"],
+            "fold_1": ["h"],
+            "fold_2": ["p"],
+        }
+    }
+    rows = pd.DataFrame(
+        {"sequence_id": ["p", "h", "v"], "role": ["P", "H", "V"]}
+    )
+
+    result = compare_frozen_roles(
+        rows, protocol, outer_fold=0, inner_validation_fold=1
+    )
+
+    assert result["status"] == "EXACT_MATCH"

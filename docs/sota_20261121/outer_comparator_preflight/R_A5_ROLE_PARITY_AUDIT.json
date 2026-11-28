@@ -1,0 +1,60 @@
+{
+  "schema": "phase_ttc_r_a5_role_and_runner_parity_audit_v1",
+  "status": "ROLE_MATCH_PASS_RUNNER_PARITY_FAIL_STOPPED",
+  "role_set_comparison": {
+    "outer0_inner_validation_fold1": "EXACT_P_TRAIN_H_VALID_V_OUTER",
+    "P_sequences": 24,
+    "H_sequences": 8,
+    "V_sequences": 8,
+    "P_rows": 53890,
+    "H_rows": 18422,
+    "V_rows": 16432,
+    "other_exact_P_train_H_valid_V_outer_assignments": [],
+    "refit_match": false
+  },
+  "p_inputs": {
+    "rgb_prepared_cache_complete": true,
+    "rgb_decode_parity": "bit_exact_decoded_inputs_no_recipe_change",
+    "dino_sidecar_complete": true,
+    "dino_population": 53890,
+    "dino_relation_shape": [2, 6, 32, 32],
+    "teacher_optimizer_updates_on_train40": 0,
+    "teacher_ttc_targets_read": false,
+    "ordered_row_key_sha256": "b5f422708f0a73c0725e1e6697779da3cab4378cc6f91cbcef8cfec3565e48ad",
+    "row_key_set_sha256": "158e0974eb686a0d384fceac9f81bdb3895b237690c1c922709518652c460162",
+    "source_identity_contains_row_key_hash": false,
+    "offline_row_key_hash_added_by_this_audit": true
+  },
+  "runner_parity": {
+    "row_schedule": "PASS_same_256_row_group_shuffle_then_within_group_shuffle_seed7",
+    "optimizer_boundaries": "PASS_effective_batch_32",
+    "target_source": "PASS_same_P_ROWS_and_P_DINO_sidecar",
+    "loss_reduction": "FAIL_runner_weighted_microbatch_totals_by_size_but_historical_EffectiveSource_effective_loss_reduces_by_component_support_counts",
+    "historical_objective_exact": false
+  },
+  "stopped_attempt": {
+    "start_time": "2026-11-28T15:46:10+01:00",
+    "stop_time": "2026-11-28T16:03:45+01:00",
+    "process_wall_seconds_approx": 1055,
+    "confirmed_completed_updates_lower_bound": 600,
+    "completed_updates_upper_bound": 699,
+    "confirmed_examples_lower_bound": 19200,
+    "checkpoint_written": false,
+    "success_receipt_written": false,
+    "validation_source_constructed": false,
+    "outer_source_constructed": false,
+    "validation_or_outer_targets_read": false,
+    "precision_evaluated": false,
+    "usable_epoch_timing": false
+  },
+  "runtime": {
+    "repository_commit": "7c4fb82eb355f749b40ad440725a084f4b5a1683",
+    "runner_sha256": "9cdd52dbc3b547cc1a1db0021a5b9ae386b6cc89d4c8a328b6088430b48a5b8b",
+    "torch": "2.11.0+cu128",
+    "cuda_runtime": "12.8",
+    "nvidia_driver": "591.86",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "host": "local_windows_host_redacted"
+  },
+  "decision": "Do not use this partial run as R_A5 epoch cost. Re-run only after the bounded runner delegates batching and loss aggregation to EffectiveSource/effective_loss exactly."
+}
