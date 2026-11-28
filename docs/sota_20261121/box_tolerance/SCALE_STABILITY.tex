@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[margin=20mm]{geometry}
+\usepackage{graphicx,xcolor,microtype}
+\usepackage[hidelinks]{hyperref}
+\input{values}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\begin{document}
+{\sffamily\small PHASE-TTC\hfill Research note\enspace|\enspace 28 November 2026}\par
+\vspace{5pt}
+{\LARGE\bfseries Temporal box stability in time-to-contact estimation}\par
+
+\textbf{Question.} How does error in an object's supplied bounding boxes propagate into its estimated time to contact (TTC)? We tested persistent size bias and independent frame-wise size noise on the same object tracks. The clean box-only estimator scored \Clean{} Overall MiD. With 5\% frame-wise noise it scored \Jitter{}, even though mean intersection over union (IoU) of the current boxes was \JitterIoU{}. Doubling box size throughout each track yielded \Bias{} MiD at a much lower mean IoU of \BiasIoU{}.
+
+\textbf{Design.} We used \Rows{} queries from \Sequences{} public GarlTTC training sequences. Each query used a frozen seed-7 head trained outside its eight-sequence fold. We scaled box width and height around the observed centre and clipped to the sensor. Random factors were lognormal with unit mean and were keyed to the sequence, track and frame timestamp. Repeated appearances of a frame therefore received identical noise. The clean replay reproduced the archived out-of-fold predictions exactly.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{BOX_SCALE.pdf}
+\end{center}
+\vspace{-6pt}
+{\small\textbf{Figure 1.} GarlTTC Overall MiD weights the crucial, small, large and negative TTC bands by 0.5, 0.3, 0.1 and 0.1. Vertical intervals are percentile intervals from 10,000 whole-sequence bootstrap draws. The dashed line is the study's prespecified comparison level. Clipping can change the effective scale of boxes near image boundaries.}\par
+
+\textbf{Can causal smoothing recover accuracy?} On \FollowRows{} queries from the 32 development sequences, a fixed exponential moving average of log size ($\alpha=\AlphaEMA$) changed MiD by $\JitterDelta$ under 5\% jitter and $\CleanDelta$ on clean inputs (paired 95\% intervals). It missed the prespecified minimum gain of 20 points under noise and exceeded the 3-point tolerance on clean tracks.
+
+\textbf{Scope.} For this geometry head, current-box IoU alone gave an incomplete account of TTC error. Recording temporal size variation alongside IoU would make detector comparisons easier to interpret. These were synthetic perturbations on exposed development sequences with supplied object tracks. Transfer to real detector noise, other heads and independently collected sessions requires new measurements.
+
+{\footnotesize\textbf{Reproduction.} The PHASE-TTC source includes the preregistered protocols, per-sequence band counts and error sums, sealed-weight audit, and figure generator under \texttt{docs/sota\_20261121/box\_tolerance} and \texttt{operational/box\_tolerance}. \href{https://github.com/NAIL-HNU/Garl-TTC}{Garl-TTC benchmark implementation}.}
+\end{document}
