@@ -1,0 +1,873 @@
+{
+  "conditions": [
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 3.32918069960724,
+        "ci95_low": 3.0183196766932556,
+        "clusters": 40,
+        "point": 3.175487955057765,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "constant_track",
+      "iou_current": {
+        "ci95_high": 0.25,
+        "ci95_low": 0.25,
+        "clusters": 40,
+        "median": 0.25,
+        "point": 0.25,
+        "replicates": 10000
+      },
+      "level": 0.5,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 79.23120833667285,
+        "MiDl": 44.171126920873306,
+        "MiDn": 56.547972888830714,
+        "MiDs": 39.03644835362773,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 51.78262367928038,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 61.39844865539515
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            75.4952117358866,
+            83.24310927565475
+          ],
+          "l": [
+            42.6335583973467,
+            45.87019294844188
+          ],
+          "n": [
+            54.193411949517,
+            59.07297608767376
+          ],
+          "s": [
+            37.47241882508404,
+            40.7535396906934
+          ]
+        },
+        "band_point": {
+          "c": 79.23120833667285,
+          "l": 44.171126920873306,
+          "n": 56.54797288883071,
+          "s": 39.03644835362774
+        },
+        "ci95_high": 63.62291740463239,
+        "ci95_low": 59.28857760458269,
+        "clusters": 40,
+        "point": 61.39844865539515,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 0.578804208872567,
+        "ci95_low": 0.5172158609544534,
+        "clusters": 40,
+        "point": 0.5481480044819583,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": true
+    },
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 3.18077236123063,
+        "ci95_low": 2.8871290478821865,
+        "clusters": 40,
+        "point": 3.035797127021187,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "constant_track",
+      "iou_current": {
+        "ci95_high": 0.4900000000000078,
+        "ci95_low": 0.4900000000000063,
+        "clusters": 40,
+        "median": 0.49,
+        "point": 0.49000000000000005,
+        "replicates": 10000
+      },
+      "level": 0.7,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 77.65219539487858,
+        "MiDl": 44.38209763094351,
+        "MiDn": 54.33495287907215,
+        "MiDs": 39.36357598932307,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 50.81705065248844,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 60.50687554523777
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            74.02017471549868,
+            81.67483604909198
+          ],
+          "l": [
+            42.84351508536302,
+            46.07909415315338
+          ],
+          "n": [
+            51.983597983000394,
+            56.82933715155337
+          ],
+          "s": [
+            37.79257733436206,
+            41.06861701772397
+          ]
+        },
+        "band_point": {
+          "c": 77.65219539487859,
+          "l": 44.38209763094353,
+          "n": 54.334952879072155,
+          "s": 39.363575989323074
+        },
+        "ci95_high": 62.722252792967815,
+        "ci95_low": 58.45973633273589,
+        "clusters": 40,
+        "point": 60.50687554523778,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 0.5541479173480183,
+        "ci95_low": 0.4959072829331628,
+        "clusters": 40,
+        "point": 0.5250154061975514,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": true
+    },
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 2.333994011836235,
+        "ci95_low": 2.122848242178869,
+        "clusters": 40,
+        "point": 2.2263683807987213,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "control",
+      "iou_current": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "clusters": 40,
+        "median": 1.0,
+        "point": 1.0,
+        "replicates": 10000
+      },
+      "level": 1.0,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 53.352691848439974,
+        "MiDl": 44.39178770447522,
+        "MiDn": 43.68877431091725,
+        "MiDs": 35.72285486164365,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 42.71298296001119,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 46.20125858425233
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            50.21079773097104,
+            56.25396840114974
+          ],
+          "l": [
+            42.93533884620259,
+            46.04116962298938
+          ],
+          "n": [
+            41.85183773947503,
+            45.68923669185403
+          ],
+          "s": [
+            34.208184113489224,
+            37.316702150176
+          ]
+        },
+        "band_point": {
+          "c": 53.352691848439974,
+          "l": 44.39178770447523,
+          "n": 43.688774310917246,
+          "s": 35.722854861643654
+        },
+        "ci95_high": 47.984046656662755,
+        "ci95_low": 44.24094063925434,
+        "clusters": 40,
+        "point": 46.20125858425234,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 0.3760955194877232,
+        "ci95_low": 0.3422301077844269,
+        "clusters": 40,
+        "point": 0.35909673209936616,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": true
+    },
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 2.778210589398589,
+        "ci95_low": 2.5042772490923633,
+        "clusters": 40,
+        "point": 2.6396612776509882,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "constant_track",
+      "iou_current": {
+        "ci95_high": 0.4707130383409597,
+        "ci95_low": 0.46626016048747526,
+        "clusters": 40,
+        "median": 0.4444444444444444,
+        "point": 0.46846961651923363,
+        "replicates": 10000
+      },
+      "level": 1.5,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 74.54720422131018,
+        "MiDl": 45.48836475969531,
+        "MiDn": 62.39970391835473,
+        "MiDs": 38.93908032353585,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 53.947327560431226,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 59.74413307552085
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            69.9433843115669,
+            79.64676976482235
+          ],
+          "l": [
+            43.812494547555794,
+            47.38332078668461
+          ],
+          "n": [
+            59.03701790564623,
+            65.70316719632086
+          ],
+          "s": [
+            37.110343280676474,
+            40.863317425458575
+          ]
+        },
+        "band_point": {
+          "c": 74.54720422131017,
+          "l": 45.48836475969531,
+          "n": 62.39970391835473,
+          "s": 38.93908032353585
+        },
+        "ci95_high": 62.4201923041461,
+        "ci95_low": 57.24101094493691,
+        "clusters": 40,
+        "point": 59.744133075520836,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 0.5133077819036403,
+        "ci95_low": 0.44994545092278,
+        "clusters": 40,
+        "point": 0.48110000103418116,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": true
+    },
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 3.457810381380926,
+        "ci95_low": 3.057097210798166,
+        "clusters": 40,
+        "point": 3.2583804470414233,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "constant_track",
+      "iou_current": {
+        "ci95_high": 0.28474645266164067,
+        "ci95_low": 0.27924477199161485,
+        "clusters": 40,
+        "median": 0.25,
+        "point": 0.28197295886360524,
+        "replicates": 10000
+      },
+      "level": 2.0,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 99.18447524433697,
+        "MiDl": 47.83104027288408,
+        "MiDn": 81.71324700422329,
+        "MiDs": 42.469954145590705,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 66.14575106271697,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 75.28765259355643
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            92.24031877875117,
+            106.83277836464116
+          ],
+          "l": [
+            46.021053366517364,
+            49.843185701547796
+          ],
+          "n": [
+            77.05948517753863,
+            86.22998460645422
+          ],
+          "s": [
+            40.394869880339776,
+            44.620028466482374
+          ]
+        },
+        "band_point": {
+          "c": 99.18447524433695,
+          "l": 47.83104027288409,
+          "n": 81.71324700422329,
+          "s": 42.469954145590705
+        },
+        "ci95_high": 79.19245127913985,
+        "ci95_low": 71.71986591204114,
+        "clusters": 40,
+        "point": 75.28765259355643,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 0.6882589681385767,
+        "ci95_low": 0.5884423459742815,
+        "clusters": 40,
+        "point": 0.6379420588005356,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": true
+    },
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 5.301234211746931,
+        "ci95_low": 4.561357019741065,
+        "clusters": 40,
+        "point": 4.938311098190048,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "constant_track",
+      "iou_current": {
+        "ci95_high": 0.14770730978348667,
+        "ci95_low": 0.14238469280723182,
+        "clusters": 40,
+        "median": 0.1306484240806275,
+        "point": 0.1450122708597324,
+        "replicates": 10000
+      },
+      "level": 3.0,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 132.2283007083229,
+        "MiDl": 53.73992793641659,
+        "MiDn": 109.6084206298047,
+        "MiDs": 48.14729886787739,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 84.1472226996814,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 96.89317487114681
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            123.66915363954779,
+            140.95864433457612
+          ],
+          "l": [
+            51.61726349788466,
+            55.98625580717872
+          ],
+          "n": [
+            103.20453850710165,
+            116.0065549370558
+          ],
+          "s": [
+            46.13412064175987,
+            50.26183397949782
+          ]
+        },
+        "band_point": {
+          "c": 132.2283007083229,
+          "l": 53.73992793641659,
+          "n": 109.60842062980467,
+          "s": 48.14729886787737
+        },
+        "ci95_high": 101.24893559069788,
+        "ci95_low": 92.53541441756694,
+        "clusters": 40,
+        "point": 96.89317487114678,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 1.0565765907334166,
+        "ci95_low": 0.8909908004683992,
+        "clusters": 40,
+        "point": 0.9744860096004754,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": false
+    },
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 4.064393501607998,
+        "ci95_low": 3.775083403031173,
+        "clusters": 40,
+        "point": 3.918300156233743,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "independent_frame",
+      "iou_current": {
+        "ci95_high": 0.9696469880879671,
+        "ci95_low": 0.969343459948975,
+        "clusters": 40,
+        "median": 0.9740372862941779,
+        "point": 0.969500833845475,
+        "replicates": 10000
+      },
+      "level": 0.02,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 90.89941381234772,
+        "MiDl": 70.58799420881782,
+        "MiDn": 64.60200961422869,
+        "MiDs": 58.08802588736432,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 66.90298991846637,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 76.3951150546878
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            86.79541752837693,
+            95.15873327341848
+          ],
+          "l": [
+            68.79613394418587,
+            72.51929107694062
+          ],
+          "n": [
+            62.335604715331016,
+            66.94799168549073
+          ],
+          "s": [
+            56.19664468491156,
+            60.10042558938472
+          ]
+        },
+        "band_point": {
+          "c": 90.89941381234773,
+          "l": 70.5879942088178,
+          "n": 64.60200961422869,
+          "s": 58.0880258873643
+        },
+        "ci95_high": 78.97011495658188,
+        "ci95_low": 73.94479827922261,
+        "clusters": 40,
+        "point": 76.3951150546878,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 0.6742546397014179,
+        "ci95_low": 0.6258237735269311,
+        "clusters": 40,
+        "point": 0.6495266558787313,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": true
+    },
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 7.720366295662772,
+        "ci95_low": 7.231186709654886,
+        "clusters": 40,
+        "point": 7.484841684039286,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "independent_frame",
+      "iou_current": {
+        "ci95_high": 0.9268419373099112,
+        "ci95_low": 0.9261280802124987,
+        "clusters": 40,
+        "median": 0.9363835969489129,
+        "point": 0.9264971425534213,
+        "replicates": 10000
+      },
+      "level": 0.05,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 154.07781471761976,
+        "MiDl": 142.79449798270363,
+        "MiDn": 121.69479677641118,
+        "MiDs": 110.99592840118679,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 126.53613060697975,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 136.7866153550774
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            146.4147766667767,
+            161.43137940255366
+          ],
+          "l": [
+            139.1069209680241,
+            146.77916308768405
+          ],
+          "n": [
+            118.05469385462261,
+            125.40904443500943
+          ],
+          "s": [
+            108.0479593673672,
+            114.12378571834948
+          ]
+        },
+        "band_point": {
+          "c": 154.0778147176197,
+          "l": 142.79449798270363,
+          "n": 121.69479677641117,
+          "s": 110.99592840118677
+        },
+        "ci95_high": 141.03157136127646,
+        "ci95_low": 132.46697561949148,
+        "clusters": 40,
+        "point": 136.78661535507737,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 1.3018656174651524,
+        "ci95_low": 1.2244239677871929,
+        "clusters": 40,
+        "point": 1.2643864355162948,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": false
+    },
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 9.134510126787786,
+        "ci95_low": 8.682057920897737,
+        "clusters": 40,
+        "point": 8.911101535318005,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "independent_frame",
+      "iou_current": {
+        "ci95_high": 0.8620881183082986,
+        "ci95_low": 0.8607981694546737,
+        "clusters": 40,
+        "median": 0.8772025372361523,
+        "point": 0.8614643069794716,
+        "replicates": 10000
+      },
+      "level": 0.1,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 260.74254537155235,
+        "MiDl": 278.22495578855717,
+        "MiDn": 227.99972347782057,
+        "MiDs": 205.2590907905048,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 235.40195217787442,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 242.5714678495654
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            246.9470099241871,
+            273.8351446901948
+          ],
+          "l": [
+            270.4826945755284,
+            286.6255833365058
+          ],
+          "n": [
+            220.57405163858846,
+            235.53204588772428
+          ],
+          "s": [
+            199.49250340290232,
+            211.2635801734389
+          ]
+        },
+        "band_point": {
+          "c": 260.74254537155247,
+          "l": 278.2249557885572,
+          "n": 227.99972347782068,
+          "s": 205.25909079050476
+        },
+        "ci95_high": 250.31784074812853,
+        "ci95_low": 234.5316099107523,
+        "clusters": 40,
+        "point": 242.57146784956547,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 1.6356282271402718,
+        "ci95_low": 1.5585012953709763,
+        "clusters": 40,
+        "point": 1.5972961174497622,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": false
+    },
+    {
+      "absolute_error_seconds": {
+        "ci95_high": 8.710684186251067,
+        "ci95_low": 8.388780787090372,
+        "clusters": 40,
+        "point": 8.551962323881064,
+        "replicates": 10000
+      },
+      "box_disagreements": 0,
+      "failed_predictions": 0,
+      "family": "independent_frame",
+      "iou_current": {
+        "ci95_high": 0.7534247501521992,
+        "ci95_low": 0.7512940693593128,
+        "clusters": 40,
+        "median": 0.7701098944785932,
+        "point": 0.7523936712387285,
+        "replicates": 10000
+      },
+      "level": 0.2,
+      "official_metrics": {
+        "FRc": 0.0,
+        "FRl": 0.0,
+        "FRn": 0.0,
+        "FRs": 0.0,
+        "MiDc": 468.08957162993875,
+        "MiDl": 538.0155907210975,
+        "MiDn": 432.7577092711405,
+        "MiDs": 386.00636251267423,
+        "failed_rate": 0.0,
+        "invalid_mid": 0.0,
+        "mean_MiD": 444.86458504409165,
+        "n_c": 9741.0,
+        "n_l": 17709.0,
+        "n_n": 37043.0,
+        "n_s": 24251.0,
+        "num_samples": 88744.0,
+        "overall_MiD": 446.9240245679954
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            442.16300873931596,
+            493.2240928508826
+          ],
+          "l": [
+            523.3904253544937,
+            553.9508616377808
+          ],
+          "n": [
+            417.6060119341901,
+            448.61988526626897
+          ],
+          "s": [
+            374.7333482096014,
+            397.866484133027
+          ]
+        },
+        "band_point": {
+          "c": 468.08957162993875,
+          "l": 538.0155907210976,
+          "n": 432.7577092711405,
+          "s": 386.006362512674
+        },
+        "ci95_high": 461.7389786292463,
+        "ci95_low": 431.4153125896204,
+        "clusters": 40,
+        "point": 446.9240245679954,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_absolute_error": {
+        "ci95_high": 1.6542476958476982,
+        "ci95_low": 1.598242465733759,
+        "clusters": 40,
+        "point": 1.6270096184424516,
+        "replicates": 10000
+      },
+      "rows": 88744,
+      "sequences": 40,
+      "usable": false
+    }
+  ],
+  "control_max_geometry_abs_gap": 0.0,
+  "development_only": true,
+  "elapsed_seconds": 1191.883623600006,
+  "head_reproduction_audit": {
+    "max_abs_ttc_difference_seconds": 0.0,
+    "refit_performed": false,
+    "source": "operational/matched_outer/run/fold*/box_head_seed7.state.pt",
+    "weight_sha256_by_fold": {
+      "0": "f26a41389b97299ea3a2b7544b9ee7adf09f02cab5cc326e0d548b482ede01a2",
+      "1": "b637a432d1d14d183df72a12e8593fcff73567f8be6903cae075fe00ad31f373",
+      "2": "da060942f6f1e7e5b7b2e6e17b87bbc66cd516f5b1984642f111f50e7ff59aa9",
+      "3": "028f2ab8881b86dd0eac1aef0e077f1b3be3cd919e3e0ebd263013575c203a51",
+      "4": "b9ef8a126e430d5e292fac3c8bcf07a619ecf3b74e15fe3c516c2d76f7c909f2"
+    }
+  },
+  "inputs": {
+    "train_data_sha256": "03dd3022db4b5f43bb10244fc8778476d74351e764f73a90c8566af949c17fd6",
+    "train_inputs_sha256": "1af688cf3da1faa71ae71b0be18421d2c35f11a43ecc2b346534ad567bd9b65d"
+  },
+  "population": {
+    "folds": 5,
+    "rows": 88744,
+    "sequences": 40
+  },
+  "private_test_read": false,
+  "protocol_sha256": "1d79c7880e922b69c92910a46f346ca9011434eb4c8cee94e39de8e8b768be44",
+  "schema": "wp6_box_tolerance_focused_v1",
+  "scope": "GEO_LEARNED seed-7 OOF; constant track scale vs independent frame scale noise",
+  "seeds": {
+    "bootstrap": 20261128,
+    "head": 7,
+    "perturbation": 20261128
+  },
+  "threads": {
+    "mkl": 2,
+    "omp": 2,
+    "torch": 2
+  },
+  "threshold_overall_mid": 93.7
+}

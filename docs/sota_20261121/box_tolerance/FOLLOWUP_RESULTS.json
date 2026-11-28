@@ -1,0 +1,352 @@
+{
+  "alpha": 0.35,
+  "arms": [
+    {
+      "arm": "clean_control",
+      "iou_current": {
+        "mean": 1.0,
+        "median": 1.0
+      },
+      "mae_seconds": {
+        "ci95_high": 2.33728014067489,
+        "ci95_low": 2.103886998792279,
+        "clusters": 32,
+        "point": 2.2202485713148747,
+        "replicates": 10000
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            50.17040255311272,
+            56.53041764811394
+          ],
+          "l": [
+            42.74430715343957,
+            46.40547287362304
+          ],
+          "n": [
+            41.58638139801417,
+            45.91527936209079
+          ],
+          "s": [
+            34.18089633797552,
+            37.60274463022673
+          ]
+        },
+        "band_point": {
+          "c": 53.40456847390808,
+          "l": 44.50056402814567,
+          "n": 43.68638534496752,
+          "s": 35.864864586691105
+        },
+        "ci95_high": 48.1686186111356,
+        "ci95_low": 44.33971043581076,
+        "clusters": 32,
+        "point": 46.28043855027269,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_error": {
+        "ci95_high": 0.3766541972024676,
+        "ci95_low": 0.3397484394748061,
+        "clusters": 32,
+        "point": 0.358740858043416,
+        "replicates": 10000
+      },
+      "rows": 69448
+    },
+    {
+      "arm": "clean_ema",
+      "iou_current": {
+        "mean": 0.9215524612783608,
+        "median": 0.9328698949808188
+      },
+      "mae_seconds": {
+        "ci95_high": 3.4263087956380307,
+        "ci95_low": 3.036073776664864,
+        "clusters": 32,
+        "point": 3.2325636884732987,
+        "replicates": 10000
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            119.9067593990876,
+            148.12049369352707
+          ],
+          "l": [
+            82.571552079511,
+            98.38495341000456
+          ],
+          "n": [
+            67.91566023803149,
+            80.33027614488542
+          ],
+          "s": [
+            45.67296411302721,
+            54.721612062816305
+          ]
+        },
+        "band_point": {
+          "c": 134.55009552834758,
+          "l": 90.3410646788031,
+          "n": 73.99543585808561,
+          "s": 50.10331917792016
+        },
+        "ci95_high": 106.49678197618512,
+        "ci95_low": 90.6774287332644,
+        "clusters": 32,
+        "point": 98.7396935712387,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_error": {
+        "ci95_high": 0.6435349556018994,
+        "ci95_low": 0.5536099340916285,
+        "clusters": 32,
+        "point": 0.5974872742570757,
+        "replicates": 10000
+      },
+      "rows": 69448
+    },
+    {
+      "arm": "jitter5_control",
+      "iou_current": {
+        "mean": 0.9263260182004287,
+        "median": 0.9362535473549478
+      },
+      "mae_seconds": {
+        "ci95_high": 7.657461388086118,
+        "ci95_low": 7.085548536286587,
+        "clusters": 32,
+        "point": 7.3772399613953095,
+        "replicates": 10000
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            145.88270554913845,
+            163.2569317523484
+          ],
+          "l": [
+            139.3299840536406,
+            147.8113133791068
+          ],
+          "n": [
+            119.9838728078275,
+            126.53649153773316
+          ],
+          "s": [
+            108.05267286757305,
+            114.27199299977154
+          ]
+        },
+        "band_point": {
+          "c": 154.89480482071315,
+          "l": 143.38828489356533,
+          "n": 123.25320834883732,
+          "s": 111.11683655505286
+        },
+        "ci95_high": 142.1333055915778,
+        "ci95_low": 132.5796472064334,
+        "clusters": 32,
+        "point": 137.44660270111268,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_error": {
+        "ci95_high": 1.3012679144129584,
+        "ci95_low": 1.2098090343750685,
+        "clusters": 32,
+        "point": 1.2555180776545962,
+        "replicates": 10000
+      },
+      "rows": 69448
+    },
+    {
+      "arm": "jitter5_ema",
+      "iou_current": {
+        "mean": 0.9153433806564316,
+        "median": 0.9262465494696528
+      },
+      "mae_seconds": {
+        "ci95_high": 5.23279901281295,
+        "ci95_low": 4.821473242113728,
+        "clusters": 32,
+        "point": 5.025506076655568,
+        "replicates": 10000
+      },
+      "overall": {
+        "band_ci95": {
+          "c": [
+            136.79372732091676,
+            163.072896337416
+          ],
+          "l": [
+            112.66650815759725,
+            127.24331020316828
+          ],
+          "n": [
+            88.25787614705332,
+            99.18182006877765
+          ],
+          "s": [
+            73.35243316347918,
+            82.65415499666433
+          ]
+        },
+        "band_point": {
+          "c": 150.39383204988422,
+          "l": 119.77998840073165,
+          "n": 93.69530303589917,
+          "s": 77.85620054430068
+        },
+        "ci95_high": 127.1825766550719,
+        "ci95_low": 112.36192255561767,
+        "clusters": 32,
+        "point": 119.9013053318954,
+        "replicates": 10000,
+        "seed": 20261128,
+        "undefined_replicates": 0
+      },
+      "relative_error": {
+        "ci95_high": 0.9366857418978903,
+        "ci95_low": 0.8515691205451816,
+        "clusters": 32,
+        "point": 0.8933056162238645,
+        "replicates": 10000
+      },
+      "rows": 69448
+    }
+  ],
+  "decision": {
+    "max_clean_degradation": 3.0,
+    "required_jitter_improvement": 20.0,
+    "success": false
+  },
+  "development_sequence_ids": [
+    "2JkLL5W891",
+    "2Y46OkK3ff",
+    "2cyv0Oedzg",
+    "5ilM1PX2vz",
+    "6WCDpro5rE",
+    "6h5yRW2LGc",
+    "8SdieOgbva",
+    "9ITOs4twfk",
+    "A1Nhv0KtmL",
+    "ClXqVoZOFu",
+    "CzyQ8HKP6X",
+    "DGqicHUGWb",
+    "EllUE6bwVp",
+    "EuFGqTcqIz",
+    "GjMYZjmSQb",
+    "JaGC4Q9pgU",
+    "L36QTEoVkB",
+    "LMHPShQkaU",
+    "OBneIVg4Cw",
+    "OYgB6RGWcq",
+    "Po6ePjWYAz",
+    "Z30i8WuL2N",
+    "eX8t2nGd6O",
+    "nRcwUlHyAd",
+    "pakWgyPNTL",
+    "pzJcg1OCfc",
+    "q2k6O0X6JY",
+    "qGsgzl4Q8B",
+    "qoohcdtLDH",
+    "t79dBxj1WS",
+    "vWp9XNYQ9V",
+    "xkiVthsGwf"
+  ],
+  "elapsed_seconds": 228.45434069633484,
+  "exploratory": true,
+  "head_weight_sha256_by_fold": {
+    "0": "f26a41389b97299ea3a2b7544b9ee7adf09f02cab5cc326e0d548b482ede01a2",
+    "1": "b637a432d1d14d183df72a12e8593fcff73567f8be6903cae075fe00ad31f373",
+    "2": "da060942f6f1e7e5b7b2e6e17b87bbc66cd516f5b1984642f111f50e7ff59aa9",
+    "3": "028f2ab8881b86dd0eac1aef0e077f1b3be3cd919e3e0ebd263013575c203a51",
+    "4": "b9ef8a126e430d5e292fac3c8bcf07a619ecf3b74e15fe3c516c2d76f7c909f2"
+  },
+  "heads_may_have_seen_sealed_sequences_during_historical_training": true,
+  "paired_deltas_candidate_minus_control": {
+    "clean": {
+      "band_ci95": {
+        "c": [
+          68.78146542674516,
+          93.00657924868186
+        ],
+        "l": [
+          38.419035209233044,
+          53.685084996129646
+        ],
+        "n": [
+          25.599268088020434,
+          35.16774326564767
+        ],
+        "s": [
+          10.970695382442846,
+          17.802126516365608
+        ]
+      },
+      "band_point": {
+        "c": 81.14552705443953,
+        "l": 45.84050065065741,
+        "n": 30.30905051311807,
+        "s": 14.23845459122904
+      },
+      "ci95_high": 58.858339203463494,
+      "ci95_low": 45.764067577081235,
+      "clusters": 32,
+      "point": 52.45925502096602,
+      "replicates": 10000,
+      "seed": 20261128,
+      "undefined_replicates": 0
+    },
+    "jitter5": {
+      "band_ci95": {
+        "c": [
+          -12.329450409910017,
+          3.5277489443140686
+        ],
+        "l": [
+          -30.307044728588238,
+          -16.440803269046306
+        ],
+        "n": [
+          -33.05338532074632,
+          -26.152931982546065
+        ],
+        "s": [
+          -36.10842618451267,
+          -30.077622826552155
+        ]
+      },
+      "band_point": {
+        "c": -4.500972770828939,
+        "l": -23.608296492833677,
+        "n": -29.557905312938217,
+        "s": -33.26063601075214
+      },
+      "ci95_high": -13.333850178630037,
+      "ci95_low": -21.804648521186728,
+      "clusters": 32,
+      "point": -17.5452973692173,
+      "replicates": 10000,
+      "seed": 20261128,
+      "undefined_replicates": 0
+    }
+  },
+  "partition_sha256": "aec49789dc372d5368aef6f7a974bacd83583bb519456637813d7d6e8ea952c9",
+  "population": {
+    "rows": 69448,
+    "sequences": 32
+  },
+  "private_test_read": false,
+  "protocol_sha256": "b3285751839bf5d407228b93d28714c082cd6767d221f11e2bb7330847ec0cb2",
+  "schema": "wp6_jitter_followup_ema_v1",
+  "sealed_overlap": 0,
+  "sealed_data_sequence_ids_read": []
+}

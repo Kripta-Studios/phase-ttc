@@ -1,0 +1,74 @@
+{
+  "aborted_refit_quarantine": {
+    "excluded_from_execution": true,
+    "files": {
+      "GEO_LEARNED__F0__S7.state.pt": "6bba216c1cb819a21550754a23ab532d63d7fd62383058bdd2c2f02121e1f770",
+      "GEO_LEARNED__F1__S7.state.pt": "c572db94005f8ba36444cf150db968db3cca0817beee4082a8a656e430d39579",
+      "GEO_LEARNED__F2__S7.state.pt": "151b2a04f00b696eb33c349e6654bcd6989e0f484bfbf842587a0003626a8404",
+      "GEO_LEARNED__F3__S7.state.pt": "d07e219636ca0f73e3ac3b64b2749c7db9283e257b9742e91f0993740b520c4d"
+    }
+  },
+  "environment_at_post_audit": {
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "torch": "2.11.0+cu128",
+    "torch_threads": 2
+  },
+  "evidence_index": {
+    "path": "docs/sota_20261121/matched_outer/EVIDENCE_INDEX.json",
+    "sha256": "b86b8d6085b02b27be249dfeeec10fd2a248aa9e9fde52a1c6b2385f5f98f7ec"
+  },
+  "execution_receipt_unchanged": true,
+  "heads": {
+    "0": {
+      "historical_oof_npz": "operational/matched_outer/run/fold0/box_head_seed7.npz",
+      "historical_oof_npz_sha256": "1d459f8bdafc2aa054ed221b9d1a9bfddcda95e1514a3492bb4c47fd91d5b614",
+      "state": "operational/matched_outer/run/fold0/box_head_seed7.state.pt",
+      "state_sha256": "f26a41389b97299ea3a2b7544b9ee7adf09f02cab5cc326e0d548b482ede01a2"
+    },
+    "1": {
+      "historical_oof_npz": "operational/matched_outer/run/fold1/box_head_seed7.npz",
+      "historical_oof_npz_sha256": "60b5e3b8c5e819b95e3ea90648bcbf86307ad19821e932d4191a64d6bd669ce6",
+      "state": "operational/matched_outer/run/fold1/box_head_seed7.state.pt",
+      "state_sha256": "b637a432d1d14d183df72a12e8593fcff73567f8be6903cae075fe00ad31f373"
+    },
+    "2": {
+      "historical_oof_npz": "operational/matched_outer/run/fold2/box_head_seed7.npz",
+      "historical_oof_npz_sha256": "54e6d1b147259a835f220e83570655158472f4a9c36410711e5a0000ad2d7a09",
+      "state": "operational/matched_outer/run/fold2/box_head_seed7.state.pt",
+      "state_sha256": "da060942f6f1e7e5b7b2e6e17b87bbc66cd516f5b1984642f111f50e7ff59aa9"
+    },
+    "3": {
+      "historical_oof_npz": "operational/matched_outer/run/fold3/box_head_seed7.npz",
+      "historical_oof_npz_sha256": "9d429ee5284234e7854684abf9164033dc9b99e4e5b41f6190219e6834763a55",
+      "state": "operational/matched_outer/run/fold3/box_head_seed7.state.pt",
+      "state_sha256": "028f2ab8881b86dd0eac1aef0e077f1b3be3cd919e3e0ebd263013575c203a51"
+    },
+    "4": {
+      "historical_oof_npz": "operational/matched_outer/run/fold4/box_head_seed7.npz",
+      "historical_oof_npz_sha256": "cd4398a008d1cee74d1d2a73d8fd0e6331b1bd819fd6912d73b5fb0ff810acdf",
+      "state": "operational/matched_outer/run/fold4/box_head_seed7.state.pt",
+      "state_sha256": "b9ef8a126e430d5e292fac3c8bcf07a619ecf3b74e15fe3c516c2d76f7c909f2"
+    }
+  },
+  "historical_oof_prediction_parity_max_abs_seconds": 0.0,
+  "metric_semantics": {
+    "constant_scale_clipping": "sensor clipping may vary effective scale by frame",
+    "iou": "last causal box per query"
+  },
+  "outputs": {
+    "CURVES.csv": "9072b3b8c9f8c90e9a904ed67c04d67aabe5107854235c8584f54a879c22066f",
+    "RESULTS.json": "f27a5921ab1ee3c29bd5892e92b7ef34d79f5426132ec43a34e46c136feeadf9",
+    "predictions.npz": "12f7db5cf4de739945eef1d134c60717e4fac3710447c20e5338f67f34ec1567"
+  },
+  "schema": "wp6_box_tolerance_post_audit_v1",
+  "sources": {
+    "operational/box_tolerance/perturb.py": "3bed7d813652c33a20bcba0fd75935954b465d420eb9568db2b84c6f667c8218",
+    "operational/box_tolerance/run.py": "f4314f0e097e9872730aa35a7a4d8a5b2d63295ac91e4648de43ccd23faa0c38",
+    "operational/phase_geometry/geometry.py": "c5e0bda5ed8b20fd0104c85c612ea7eb757fb18e93c48af7f4633d059e3d0a37",
+    "operational/phase_geometry/heads.py": "b94bdfa134e262021351fcea633535deb47ee8a792764748cf3527085536d478",
+    "operational/phase_geometry/metrics.py": "8dc9fabfc655ba9f4b11db5cbc393e3955ca9b7695e692509366c5d4d217f187",
+    "operational/phase_geometry/variants.py": "6b97ce3929b204332e0c8a171097b54fd0a0a4c2457b6463df629307c7c4bcf6"
+  },
+  "supplementary_only": true
+}
