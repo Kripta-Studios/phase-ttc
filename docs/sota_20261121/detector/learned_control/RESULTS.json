@@ -1,0 +1,186 @@
+{
+  "artifact_type": "phase_ttc_wp7_learned_control_results_v1",
+  "claim_boundary": "checkpoint-unseen dev12 only; historically exposed; not OOF32",
+  "inference_cost": {
+    "adapter_cpu_seconds": 437.85975960001815,
+    "checkpoint_bytes": 498531791,
+    "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "forward_seconds_median": 0.5980272499946295,
+    "loop_seconds": 179.9294096000085,
+    "peak_allocated_bytes": 311915008,
+    "peak_reserved_bytes": 375390208,
+    "projected_regions": 6144,
+    "samples": 192
+  },
+  "inference_sha256": "c3bb13a1b621d4d0cb21dc9b58e60446609249c3d2e4267c1e2e7d1a3a41c410",
+  "paired_bootstrap": {
+    "0.3": {
+      "motion": {
+        "ci95_percentage_points": [
+          48.14814814814815,
+          75.0
+        ],
+        "point_percentage_points": 60.0,
+        "replicates": 10000,
+        "seed": 20261128,
+        "unit": "sequence"
+      },
+      "pilot": {
+        "ci95_percentage_points": [
+          49.72670048002898,
+          76.56333111702126
+        ],
+        "point_percentage_points": 61.81818181818181,
+        "replicates": 10000,
+        "seed": 20261128,
+        "unit": "sequence"
+      }
+    },
+    "0.5": {
+      "motion": {
+        "ci95_percentage_points": [
+          18.75,
+          53.503184713375795
+        ],
+        "point_percentage_points": 33.939393939393945,
+        "replicates": 10000,
+        "seed": 20261128,
+        "unit": "sequence"
+      },
+      "pilot": {
+        "ci95_percentage_points": [
+          19.684934662422513,
+          53.847402597402585
+        ],
+        "point_percentage_points": 34.54545454545455,
+        "replicates": 10000,
+        "seed": 20261128,
+        "unit": "sequence"
+      }
+    }
+  },
+  "prediction_sha256": "d53e3da3ddc9aaa545fd2f3fd58ed92c7dc89c2ba485831fe992540767209523",
+  "protocol_sha256": "97a8e12e1a6b9e21186ebade466ad3800fdcc7405e0d92662c029af068ec0b84",
+  "reserved_block_opened": false,
+  "scores": {
+    "0.3": {
+      "learned": {
+        "adjacent_pairs": 119,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 9.292354414479195,
+            "with_ttc": 59
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 8.585241712643013,
+            "with_ttc": 59
+          }
+        },
+        "id_switches": 84,
+        "instants": 96,
+        "matched": 141,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 3072
+      },
+      "motion": {
+        "adjacent_pairs": 13,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 6.1628297076545415,
+            "with_ttc": 15
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 6.397836565407252,
+            "with_ttc": 15
+          }
+        },
+        "id_switches": 3,
+        "instants": 96,
+        "matched": 42,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 1951
+      },
+      "pilot": {
+        "adjacent_pairs": 12,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 6.323637214853055,
+            "with_ttc": 12
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 11.54702218771358,
+            "with_ttc": 12
+          }
+        },
+        "id_switches": 4,
+        "instants": 96,
+        "matched": 39,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 1838
+      }
+    },
+    "0.5": {
+      "learned": {
+        "adjacent_pairs": 58,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 6.444753869248698,
+            "with_ttc": 29
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 5.681571679741082,
+            "with_ttc": 29
+          }
+        },
+        "id_switches": 43,
+        "instants": 96,
+        "matched": 73,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 3072
+      },
+      "motion": {
+        "adjacent_pairs": 5,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 3.602563879371977,
+            "with_ttc": 7
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 4.152670936977448,
+            "with_ttc": 7
+          }
+        },
+        "id_switches": 0,
+        "instants": 96,
+        "matched": 17,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 1951
+      },
+      "pilot": {
+        "adjacent_pairs": 3,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 5.155318633720843,
+            "with_ttc": 3
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 4.794425394143231,
+            "with_ttc": 3
+          }
+        },
+        "id_switches": 0,
+        "instants": 96,
+        "matched": 16,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 1838
+      }
+    }
+  },
+  "status": "complete_checkpoint_unseen_dev12_descriptive"
+}
