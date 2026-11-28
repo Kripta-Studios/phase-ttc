@@ -1,0 +1,10 @@
+{
+  "schema": "phase_ttc_garl_p_epoch_errata_v1",
+  "runner_sha256": "ff7526634d8fa303e593c4b3f0091847370cd7de852d65b79138b8e6e10d392e",
+  "field": "update_contract.equivalence",
+  "original_text": "same upstream model, forward_train, optimizer factory and order",
+  "interpretation": "order means the within-batch forward, loss, backward, Adam update sequence only",
+  "sample_order": "seeded shard-local shuffle; differs from the upstream global DataLoader shuffle",
+  "scope": "port-specific one-epoch cost pilot only; not an official endpoint score or score reproduction",
+  "executable_changed": false
+}

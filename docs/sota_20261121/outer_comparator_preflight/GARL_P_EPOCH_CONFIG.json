@@ -1,0 +1,46 @@
+{
+  "schema": "phase_ttc_garl_p_one_epoch_cost_config_v1",
+  "status": "ADMITTED_INPUTS_GPU_BLOCKED",
+  "consumer": "official_GARL_visual_only_visual_lhr",
+  "release_commit": "256661242b8a7f5e56aa3c1c02348b30f6e89de6",
+  "release_config": "configs/ablation/visual_lhr.yaml",
+  "variant": "visual_only",
+  "role": "P",
+  "sequence_count": 24,
+  "population_size": 53890,
+  "sample_token_set_sha256": "c1f8cb1dd6328b94065dab202b324c9ffe5803ad0d33371806a8162dcdfdfeb5",
+  "epochs": 1,
+  "batch_size": 128,
+  "expected_gpu": "NVIDIA RTX 4090",
+  "measured_runtime": "PHASE modern port: Python 3.11, torch 2.11.0+cu128",
+  "upstream_declared_runtime": "Python >=3.8,<3.11, torch 1.12.1+cu113",
+  "timing_claim": "port-specific; not comparable to upstream cu113 wall time",
+  "optimizer": "official Adam lr=0.001 weight_decay=0",
+  "seed": 7,
+  "input": {
+    "shape_per_sample": [2, 3, 128, 128],
+    "endpoint_delta_s": 0.1,
+    "crop": "official shared max-edge square centered on endpoint two",
+    "normalization": "ImageNet normalization before official grid_sample",
+    "source": "public GarlTTC data/train.parquet plus local eAP companion media"
+  },
+  "supervision": {
+    "ttc": "public GarlTTC annotations/train.parquet frame_ttc endpoint two",
+    "visible_height": "box3d_h and box3d_Fcam projected with official fy and square scale"
+  },
+  "expected_optimizer_updates": 422,
+  "validation_enabled": false,
+  "precision_evaluated": false,
+  "training_started": false,
+  "requires": [
+    "dedicated CUDA availability",
+    "exclusive RTX 4090 window",
+    "visual-only official rematerialization for exact P tokens",
+    "train-only cost runner with no validation or selection"
+  ],
+  "forbidden_substitutions": [
+    "R_A5 prepared RGB crops",
+    "2D bbox heights for official 3D visible-height targets",
+    "visual_baseline in place of visual_lhr"
+  ]
+}

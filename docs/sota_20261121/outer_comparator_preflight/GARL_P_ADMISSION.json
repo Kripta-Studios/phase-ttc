@@ -1,0 +1,163 @@
+{
+  "bounded_official_probe": {
+    "delta_t_recomputed_equal": true,
+    "gpu_used": false,
+    "model_input_excludes_supervision": true,
+    "p_token_subset": true,
+    "probe_manifest_sha256": "89336c464cc4687d5a0b23db5c7988cda489ff988ad4a81d96a7c5bbb83549de",
+    "probe_shard_bytes_with_event": 8833792,
+    "probe_shard_sha256": "0be690c1505af7e494bd415079a856fe03f944d2430acaa8a677d5920f6d7b22",
+    "projection_is_not_measured_full_cache": true,
+    "rgb_finite": true,
+    "rgb_shape": [
+      16,
+      2,
+      3,
+      128,
+      128
+    ],
+    "rows": 16,
+    "schema": "phase_ttc_garl_p_official_probe_v1",
+    "status": "PASS_RAW_OFFICIAL_INPUT_AND_TARGETS",
+    "supervision_origin": {
+      "ttc": "GarlTTC annotations/train.parquet frame_ttc at selected endpoint",
+      "visible_height": "GarlTTC annotations/train.parquet box3d_h and box3d_Fcam with official fy and official square scale"
+    },
+    "training_started": false,
+    "ttc_recomputed_equal": true,
+    "visible_height_recomputed_equal": true,
+    "visual_only_full_cache_bytes_linear_projection": 7992153082,
+    "visual_only_probe_npz_bytes": 2372879
+  },
+  "contract": {
+    "admission": "PREPARED_P_CACHE_REJECTED",
+    "crop": {
+      "different_rows": 53890,
+      "official_operation": "normalize full RGB; shared square centered at endpoint two using the maximum endpoint edge; grid_sample 128x128 with zero padding",
+      "official_square_equal_rows": 0,
+      "prepared_cache_reusable": false,
+      "r_a5_operation": "25%-margin shared current ROI; clip to sensor; PIL bilinear uint8 crop 128x128"
+    },
+    "sample_identity": {
+      "exact_cache_token_match": true,
+      "exact_manifest_match": true,
+      "rows": 53890,
+      "sequences": 24,
+      "unique_tokens": 53890
+    },
+    "supervision": {
+      "official_epoch_1_loss": "SmoothL1(two predicted heights, 3D-projected heights)",
+      "official_variant": "visual_lhr",
+      "p_cache_visible_heights_are_2d_bbox_heights": true,
+      "p_metadata_has_official_3d_height_fields": false,
+      "substitution_allowed": false
+    },
+    "temporal": {
+      "exact_last_pair_cadence": true,
+      "last_pair_within_100ms_tolerance_rows": 53890,
+      "t2_rows": 2406,
+      "t3_rows": 51484
+    }
+  },
+  "gpu_available_checked": false,
+  "inputs": {
+    "cache_manifest_sha256": "5b4484d62906b8839b361837eae2fb370f090bd35c37bdc774f017409bdcf9cb",
+    "labels_read_by_admission": false,
+    "media_read_by_admission": false,
+    "p_manifest_sha256": "6f22b070c53c96aa851d90ae2c6836b604e8280965f4887ba6ef3a0cd6d3727c",
+    "p_rows_sha256": "d0341f7aedede35e47ba2e8afa1452478fd39ba43615a85627804ab1fa183b94"
+  },
+  "official": {
+    "config": "configs/ablation/visual_lhr.yaml",
+    "config_sha256": "fe281849d742425d5f8d0705e75b68ac78cbf169918ff8d1ca05a002bb789938",
+    "endpoint_delta_s": 0.1,
+    "input_shape": [
+      6,
+      128,
+      128
+    ],
+    "observed_release_commit": "256661242b8a7f5e56aa3c1c02348b30f6e89de6",
+    "release_commit": "256661242b8a7f5e56aa3c1c02348b30f6e89de6",
+    "resolved_model_mode": "height_ratio",
+    "source_sha256": {
+      "dataset": "d21eaf3928528c2d5b9a7c2787a64e248bbf49bc60756a3156034b9d8ac5b592",
+      "entry_point": "91bcbd7f6b26b38f15b8e6db32184a1c4eb5f619ad6428e756c262f67075fd10",
+      "model": "7927946d4b9af608f1ed2e57c6cc8b498d3c4be8b9c84305647199ef812d9c14",
+      "rematerializer": "b0de978daeeed6edb1fcb4521bd0093f291f6fe13455dfdbe058a8f1b2902d68",
+      "trainer": "b22d170b339da5af016116e6da6d7d205f90821addb507ea9d656af1b60b001d"
+    },
+    "variant": "visual_only"
+  },
+  "official_source": {
+    "annotations_exact_token_match": true,
+    "annotations_sha256": "64e9a81232643ecce1d2f66e906c7cff6ea1e9e6958f81588b95e112693b11ad",
+    "data_exact_token_match": true,
+    "data_sha256": "03dd3022db4b5f43bb10244fc8778476d74351e764f73a90c8566af949c17fd6",
+    "label_values_read": false,
+    "media_origin": "authorized local NAIL-HNU/eAP-dataset companion",
+    "official_supervision_fields_present": true,
+    "rows": 53890,
+    "sample_token_set_sha256": "c1f8cb1dd6328b94065dab202b324c9ffe5803ad0d33371806a8162dcdfdfeb5",
+    "sequences": 24,
+    "status": "EXACT_P_SOURCE_AVAILABLE",
+    "supervision_origin": "public GarlTTC annotations/train.parquet"
+  },
+  "real_probe": {
+    "allclose": false,
+    "checks": [
+      {
+        "allclose": false,
+        "frame_count_source": 2,
+        "labels_read": false,
+        "maximum_absolute_difference": 4.127065539360046,
+        "mean_absolute_difference": 0.2596887641379458,
+        "official_tensor_sha256": "e0ab6fd2d17a10b52d9f6231ffabd2d65f95eea69edaa866813612e51e1eac1a",
+        "prepared_tensor_sha256": "503bc853c32d3c39dd77d132de60bdbe0b4ab6a4eb72ba9e03c37d101fd0cc52",
+        "sample_token_sha256": "04590fbb056ce7bd5e3d00251cdb2b85d1a4fb80a83b45df296c9930ba01b37c",
+        "shape": [
+          2,
+          3,
+          128,
+          128
+        ]
+      },
+      {
+        "allclose": false,
+        "frame_count_source": 3,
+        "labels_read": false,
+        "maximum_absolute_difference": 4.061093807220459,
+        "mean_absolute_difference": 0.3386469449991729,
+        "official_tensor_sha256": "a50f0b3c8cdea5dcb41b968d10e09b36e89299ef470353f1f3c4602e2fe57771",
+        "prepared_tensor_sha256": "a40dae4847d2fb29467da7f759c9374794107fd24e871938c135931b1dfbc23b",
+        "sample_token_sha256": "614947402a7cb015eb97a263924c78ce50f19241d99908a50e5dbf944a12fd9b",
+        "shape": [
+          2,
+          3,
+          128,
+          128
+        ]
+      }
+    ],
+    "labels_read": false,
+    "raw_media_rows_read": 2,
+    "rows": 2,
+    "status": "FAIL_PREPARED_RGB_INPUT_PARITY",
+    "t2_rows": 1,
+    "t3_rows": 1
+  },
+  "runnable_training_manifest_created": true,
+  "schema": "phase_ttc_garl_p_epoch_admission_v1",
+  "status": "READY_RAW_OFFICIAL_MATERIALIZATION_GPU_BLOCKED",
+  "storage": {
+    "official_batch_size": 128,
+    "optimizer_updates_per_epoch": 422,
+    "rgb_float16_full_bytes": 10595205120,
+    "rgb_float16_rotating_shard_bytes": 50331648,
+    "rgb_uint8_full_bytes": 5297602560,
+    "roi_height": 128,
+    "roi_width": 128,
+    "rows": 53890
+  },
+  "training_config_created": true,
+  "training_started": false
+}

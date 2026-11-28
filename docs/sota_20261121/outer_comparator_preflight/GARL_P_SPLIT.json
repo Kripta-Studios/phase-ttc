@@ -1,0 +1,36 @@
+{
+  "schema": "phase_ttc_garl_p_split_v1",
+  "status": "FROZEN_ADMISSION_ONLY",
+  "assignments": {
+    "train": [
+      "2Y46OkK3ff",
+      "6WCDpro5rE",
+      "8SdieOgbva",
+      "8mNnrXjpVB",
+      "9ITOs4twfk",
+      "A1Nhv0KtmL",
+      "ClXqVoZOFu",
+      "DGqicHUGWb",
+      "EllUE6bwVp",
+      "EuFGqTcqIz",
+      "GjMYZjmSQb",
+      "LMHPShQkaU",
+      "OBneIVg4Cw",
+      "OYgB6RGWcq",
+      "Po6ePjWYAz",
+      "VLA3oBKFyX",
+      "eX8t2nGd6O",
+      "nRcwUlHyAd",
+      "pakWgyPNTL",
+      "q2k6O0X6JY",
+      "qoohcdtLDH",
+      "vWp9XNYQ9V",
+      "wE9MZUmiJP",
+      "xkiVthsGwf"
+    ],
+    "validation": []
+  },
+  "expected_train_rows": 53890,
+  "sample_token_set_sha256": "c1f8cb1dd6328b94065dab202b324c9ffe5803ad0d33371806a8162dcdfdfeb5",
+  "scope": "one-epoch cost measurement only; no validation, selection, or precision"
+}

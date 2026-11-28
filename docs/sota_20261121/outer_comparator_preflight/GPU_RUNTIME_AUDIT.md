@@ -61,6 +61,16 @@ Solo GARL B128 supera el preflight estático para un probe. Debe vivir fuera de 
 
 Este probe no puede considerarse preparado como evidencia hasta ejecutarse en la misma RTX 4090/versión Torch del piloto. La ganancia potencial depende de que el forward/backward sea launch-bound; ni el código ni los recibos actuales demuestran esa condición.
 
+### Estado del probe opt-in
+
+Se implementó posteriormente `operational/outer_comparator_preflight/garl_cuda_graph_probe.py`, separado del runner sellado. El primer intento en la RTX 4090 del 28 de noviembre falló en preflight antes de construir el modelo o usar GPU: el checkout Linux tenía el YAML oficial con LF (`ff09557e…`) mientras la constante inicial correspondía al mismo contenido con CRLF (`fe281849…`). El recibo remoto registra `scientific_optimizer_steps=0`, ningún checkpoint y error de identidad de configuración; no se relanzó en esa ventana.
+
+La corrección ancla la procedencia al commit `25666124…` y a los blobs Git de configuración (`9462d7e…`) y modelo (`0674310…`), aceptando solo normalización LF/CRLF. El preflight CPU posterior pasó sobre las primeras 128 filas reales del shard sellado `shard-00000`: SHA del shard `21bba711…`, input `[128,2,3,128,128]`, 24.567.554 parámetros, 53 BatchNorm, cero Dropout, Adam `lr=0.001`, `weight_decay=0`, y forward real B2 finito. [Recibo CPU](GARL_GRAPH_CPU_PREFLIGHT_LOCAL.json).
+
+El probe GPU definitivo se ejecutó después de la época GARL en una RTX 4090, Python 3.11.11, Torch 2.11.0+cu128. **Decisión: `NO_ADMITIR_CUDA_GRAPH`.** Output y loss fueron exactamente iguales, pero la comparación de 163 gradientes falló el contrato `atol=1e-6`, `rtol=1e-5`: máximo absoluto `9,536743e-6` en `backbone.conv1.weight`. Aunque los 322 parámetros/buffers posteriores a Adam y los 489 tensores de estado del optimizador quedaron dentro de tolerancia, el criterio prerregistrado exigía que pasaran todas las comparaciones. No se relaja a posteriori.
+
+El beneficio tampoco compensa reabrir el contrato: diez repeticiones residentes B128 midieron 51,516 ms wall eager frente a 50,783 ms graph, speedup descriptivo **1,0144×**; por eventos CUDA, 51,452 frente a 50,457 ms, **1,0197×**. La captura costó 0,233 s. El probe emitió además una advertencia de mismatch de stream en `AccumulateGrad`, coherente con que la captura forward/backward no sea transparente en esta ruta. [Recibo GPU](../../../artifacts/runpod_pilot_4090/returns/garl_cuda_graph_probe/RESULTS.json), SHA-256 `d9953eca1e2aaddde042e8c14544fc1a12baa2d73adb35f1d9003021de5b919f`.
+
 ## Siguiente medición de bajo riesgo
 
 Antes de CUDA Graphs, medir fuera del piloto 32 batches consecutivos con eventos CUDA y reloj host, separando: espera del loader/prefetch, pin+H2D, forward, backward y optimizer. Comparar eager actual contra prefetch depth 2, con orden de tokens, losses, gradientes y pesos iguales. Solo si el tiempo GPU domina y la latencia de lanzamiento es apreciable se justifica ejecutar el probe B128 anterior. La medición del piloto oficial debe continuar usando el runner congelado hasta que un recibo de paridad admita expresamente el cambio.

@@ -1,0 +1,30 @@
+{
+  "delta_t_recomputed_equal": true,
+  "gpu_used": false,
+  "model_input_excludes_supervision": true,
+  "p_token_subset": true,
+  "probe_manifest_sha256": "89336c464cc4687d5a0b23db5c7988cda489ff988ad4a81d96a7c5bbb83549de",
+  "probe_shard_bytes_with_event": 8833792,
+  "probe_shard_sha256": "0be690c1505af7e494bd415079a856fe03f944d2430acaa8a677d5920f6d7b22",
+  "projection_is_not_measured_full_cache": true,
+  "rgb_finite": true,
+  "rgb_shape": [
+    16,
+    2,
+    3,
+    128,
+    128
+  ],
+  "rows": 16,
+  "schema": "phase_ttc_garl_p_official_probe_v1",
+  "status": "PASS_RAW_OFFICIAL_INPUT_AND_TARGETS",
+  "supervision_origin": {
+    "ttc": "GarlTTC annotations/train.parquet frame_ttc at selected endpoint",
+    "visible_height": "GarlTTC annotations/train.parquet box3d_h and box3d_Fcam with official fy and official square scale"
+  },
+  "training_started": false,
+  "ttc_recomputed_equal": true,
+  "visible_height_recomputed_equal": true,
+  "visual_only_full_cache_bytes_linear_projection": 7992153082,
+  "visual_only_probe_npz_bytes": 2372879
+}

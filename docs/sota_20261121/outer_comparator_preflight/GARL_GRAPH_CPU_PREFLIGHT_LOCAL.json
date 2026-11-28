@@ -1,0 +1,53 @@
+{
+  "schema": "phase_ttc_garl_cuda_graph_b128_probe_v1",
+  "status": "CPU_PREFLIGHT_PASS",
+  "executed_utc": "2026-11-28T22:07:40.488116+00:00",
+  "scientific_optimizer_steps": 0,
+  "technical_optimizer_steps": 0,
+  "checkpoint_written": false,
+  "release_commit": "256661242b8a7f5e56aa3c1c02348b30f6e89de6",
+  "release_config": {
+    "raw_sha256": "fe281849d742425d5f8d0705e75b68ac78cbf169918ff8d1ca05a002bb789938",
+    "canonical_lf_sha256": "ff09557e8526c94b1a654d03e4291adb0dfa8e0e1877ff6709a56e6b45af12b4",
+    "canonical_crlf_sha256": "fe281849d742425d5f8d0705e75b68ac78cbf169918ff8d1ca05a002bb789938",
+    "expected_sha256": "ff09557e8526c94b1a654d03e4291adb0dfa8e0e1877ff6709a56e6b45af12b4",
+    "raw_match": false,
+    "line_ending_normalized_match": true
+  },
+  "release_config_git_blob": "9462d7e06210e38426f731a3837eb65bcba30aeb",
+  "release_model_git_blob": "0674310808fe0281a43e9dc97ab3c7c65059a25a",
+  "shard_sha256": "21bba7114c57d9ced8caa8136a144aafb9a42662e11a74ad1efb43bd8c67acdc",
+  "shard_receipt_sha256": "0c25f3489440c229852c9c178c38736e770d52466becc9893505cedb7c100ea0",
+  "shard_receipt_tokens_sha256": "ec30b9029cbfc26ac326bf66291afa5c7983f800e139528ca2ba967601ce3226",
+  "full_batch_shapes": {
+    "rgb": [
+      128,
+      2,
+      3,
+      128,
+      128
+    ],
+    "ttc": [
+      128
+    ],
+    "visible_height": [
+      128,
+      2
+    ]
+  },
+  "model_parameter_count": 24567554,
+  "batchnorm_modules": 53,
+  "dropout_modules": 0,
+  "optimizer": "Adam",
+  "optimizer_lr": 0.001,
+  "optimizer_weight_decay": 0.0,
+  "smoke_rows": 2,
+  "smoke_output_shape": [
+    2,
+    2
+  ],
+  "smoke_loss_keys": [
+    "visible_height"
+  ],
+  "smoke_total": 112.6844253540039
+}

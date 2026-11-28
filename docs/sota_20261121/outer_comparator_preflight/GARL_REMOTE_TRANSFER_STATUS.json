@@ -1,0 +1,44 @@
+{
+  "schema": "phase_ttc_garl_remote_transfer_status_v1",
+  "observed_utc": "2026-11-28T21:47:51.4222042Z",
+  "status": "INCREMENTAL_REMOTE_POPULATION_ACTIVE",
+  "remote_snapshot": {
+    "first_shard": 0,
+    "last_shard": 96,
+    "npz_count": 97,
+    "receipt_count": 97,
+    "partial_file_count": 0,
+    "contiguous": true
+  },
+  "transfer_contract": {
+    "receipt_published_after_npz": true,
+    "required_status": "COMPLETE",
+    "required_fields": ["rows", "start", "stop", "bytes", "sha256", "tokens_sha256"],
+    "remote_sha256_checked_before_local_spool_removal": true,
+    "source_files_deleted": false,
+    "partial_manifest_published": false
+  },
+  "backfill": [
+    {
+      "shard": 17,
+      "bytes": 34666577,
+      "sha256": "d2f5bff0dac7b8a17c3b71b752d4243f8e5a41e072290202b586e1812d0f5b0d"
+    },
+    {
+      "shard": 18,
+      "bytes": 35089337,
+      "sha256": "9dc4dc948e98a69f662c8500c7d361dc04b7ef560da5c1da0d75173b8286c744"
+    },
+    {
+      "shard": 19,
+      "bytes": 33934677,
+      "sha256": "b3cc77f49ad7b85597d80b25802b5c3ee0e086b8f9bc7b984f9610ce921fb036"
+    },
+    {
+      "shard": 47,
+      "bytes": 39694427,
+      "sha256": "08353bcd512c80c7844e42b89ef8424ebe52d08f770e96bec2defb05951f9842"
+    }
+  ],
+  "limit": "This is an incremental transfer snapshot, not the final complete GARL cache manifest."
+}
