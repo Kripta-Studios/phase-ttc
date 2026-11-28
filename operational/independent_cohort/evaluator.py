@@ -11,6 +11,8 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from typing import Any, Literal
 
+import numpy as np
+
 BoxMode = Literal["supplied_immediate", "supplied_delayed_50ms", "detector_real"]
 BOX_MODES: tuple[BoxMode, ...] = (
     "supplied_immediate",
@@ -319,6 +321,232 @@ def score_sealed(
     }
 
 
+def _confirmatory_prediction_index(
+    payload: bytes, seal_receipt: Mapping[str, Any]
+) -> tuple[str, dict[str, dict[str, Mapping[str, Any]]]]:
+    """Reuse the v1 seal checks, then expose its validated three-mode row index."""
+    score_sealed(payload, seal_receipt, {}, truth_file_sha256="0" * 64)
+    document = json.loads(payload)
+    by_mode: dict[str, dict[str, Mapping[str, Any]]] = {mode: {} for mode in BOX_MODES}
+    for row in document["rows"]:
+        by_mode[str(row["mode"])][str(row["query_id"])] = row
+    return str(seal_receipt["prediction_sha256"]), by_mode
+
+
+def _parse_confirmatory_truth(
+    truth_payload: bytes,
+    query_ids: set[str],
+    by_mode: Mapping[str, Mapping[str, Mapping[str, Any]]],
+) -> dict[str, Mapping[str, Any]]:
+    """Validate the v2 truth population, eligibility, strata, and query identities."""
+    try:
+        document = json.loads(truth_payload)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("truth payload is not valid UTF-8 JSON") from exc
+    if document.get("schema") != "phase_ttc_independent_truth_v2":
+        raise ValueError("unsupported confirmatory truth schema")
+    raw_rows = document.get("rows")
+    if not isinstance(raw_rows, list):
+        raise ValueError("confirmatory truth rows are missing")
+    truths: dict[str, Mapping[str, Any]] = {}
+    allowed_eligibility = {
+        "regression_eligible",
+        "censored_near_zero_speed",
+        "truth_ineligible",
+    }
+    allowed_occlusion = {"occluded", "not_occluded", "unknown"}
+    allowed_saturation = {"saturated", "not_saturated"}
+    reference_mode = BOX_MODES[0]
+    for row in raw_rows:
+        if not isinstance(row, Mapping):
+            raise ValueError("confirmatory truth row must be an object")
+        query_id = str(row.get("query_id"))
+        if query_id in truths:
+            raise ValueError(f"duplicate confirmatory truth row: {query_id}")
+        eligibility = str(row.get("eligibility"))
+        if eligibility not in allowed_eligibility:
+            raise ValueError(f"unknown truth eligibility: {eligibility}")
+        if row.get("occlusion") not in allowed_occlusion:
+            raise ValueError("truth row lacks a valid occlusion stratum")
+        if row.get("saturation") not in allowed_saturation:
+            raise ValueError("truth row lacks a valid saturation stratum")
+        value = row.get("truth_ttc_s")
+        if eligibility == "regression_eligible":
+            if value is None or not math.isfinite(float(value)) or float(value) == 0.0:
+                raise ValueError("regression-eligible truth must carry finite nonzero TTC")
+        elif value is not None:
+            raise ValueError(f"{eligibility} truth must not carry TTC")
+        if query_id in query_ids:
+            prediction_identity = by_mode[reference_mode][query_id]
+            if str(row.get("session_id")) != str(prediction_identity["session_id"]):
+                raise ValueError(f"truth session differs from prediction seal: {query_id}")
+        truths[query_id] = row
+    if set(truths) != query_ids:
+        raise ValueError("confirmatory truth must cover the exact query population")
+    return truths
+
+
+def _session_macro(
+    query_ids: set[str],
+    rows: Mapping[str, Mapping[str, Any]],
+    truths: Mapping[str, Mapping[str, Any]],
+) -> tuple[dict[str, float], float]:
+    by_session: dict[str, list[float]] = {}
+    for query_id in sorted(query_ids):
+        truth = float(truths[query_id]["truth_ttc_s"])
+        prediction = float(rows[query_id]["prediction_ttc_s"])
+        rte = 100.0 * abs(prediction - truth) / abs(truth)
+        by_session.setdefault(str(truths[query_id]["session_id"]), []).append(rte)
+    session_rte = {
+        session: float(sum(values) / len(values)) for session, values in sorted(by_session.items())
+    }
+    macro = float(sum(session_rte.values()) / len(session_rte)) if session_rte else math.nan
+    return session_rte, macro
+
+
+def _session_bootstrap(
+    session_rte: Mapping[str, float], *, replicates: int, seed: int
+) -> list[float]:
+    if replicates < 1:
+        raise ValueError("bootstrap_replicates must be positive")
+    values = np.asarray(list(session_rte.values()), dtype=np.float64)
+    if not len(values):
+        return [math.nan, math.nan]
+    draws = np.random.default_rng(seed).integers(0, len(values), (replicates, len(values)))
+    distribution = values[draws].mean(axis=1)
+    return [float(value) for value in np.quantile(distribution, [0.025, 0.975])]
+
+
+def _stratum_session_macros(
+    common: set[str],
+    rows: Mapping[str, Mapping[str, Any]],
+    truths: Mapping[str, Mapping[str, Any]],
+) -> dict[str, dict[str, dict[str, Any]]]:
+    output: dict[str, dict[str, dict[str, Any]]] = {}
+    for field, values in (
+        ("occlusion", ("occluded", "not_occluded", "unknown")),
+        ("saturation", ("saturated", "not_saturated")),
+    ):
+        output[field] = {}
+        for value in values:
+            selected = {query_id for query_id in common if truths[query_id][field] == value}
+            session_rte, macro = _session_macro(selected, rows, truths)
+            output[field][value] = {
+                "queries": len(selected),
+                "sessions": len(session_rte),
+                "macro_session_rte": macro,
+            }
+    return output
+
+
+def score_sealed_confirmatory(
+    payload: bytes,
+    seal_receipt: Mapping[str, Any],
+    truth_payload: bytes,
+    *,
+    bootstrap_replicates: int = 10_000,
+    bootstrap_seed: int = 20261128,
+) -> dict[str, Any]:
+    """Score the v2 confirmatory scope using real truth bytes and session-level inference.
+
+    This route intentionally does not accept a caller-declared truth digest. Coverage is
+    target-independent; regression eligibility and near-zero-speed censoring come from the
+    exact truth payload and are reported separately.
+    """
+    prediction_sha256, by_mode = _confirmatory_prediction_index(payload, seal_receipt)
+    query_ids = set(by_mode[BOX_MODES[0]])
+    truths = _parse_confirmatory_truth(truth_payload, query_ids, by_mode)
+    operationally_eligible = {
+        query_id for query_id in query_ids if bool(by_mode[BOX_MODES[0]][query_id]["eligible"])
+    }
+    regression_eligible = {
+        query_id
+        for query_id in operationally_eligible
+        if truths[query_id]["eligibility"] == "regression_eligible"
+    }
+    censored = {
+        query_id
+        for query_id in operationally_eligible
+        if truths[query_id]["eligibility"] == "censored_near_zero_speed"
+    }
+    truth_ineligible = {
+        query_id for query_id in query_ids if truths[query_id]["eligibility"] == "truth_ineligible"
+    }
+    emitted = {
+        mode: {
+            query_id
+            for query_id in operationally_eligible
+            if by_mode[mode][query_id]["prediction_ttc_s"] is not None
+        }
+        for mode in BOX_MODES
+    }
+    common = regression_eligible.intersection(*(emitted[mode] for mode in BOX_MODES))
+    modes: dict[str, Any] = {}
+    for mode in BOX_MODES:
+        rows = by_mode[mode]
+        regression_emitted = regression_eligible & emitted[mode]
+        failures = Counter(
+            rows[query_id]["failure"]
+            for query_id in operationally_eligible
+            if rows[query_id]["failure"] is not None
+        )
+        session_rte, macro = _session_macro(common, rows, truths)
+        modes[mode] = {
+            "coverage": {
+                "denominator": len(operationally_eligible),
+                "emitted_queries": len(emitted[mode]),
+                "rate": (
+                    len(emitted[mode]) / len(operationally_eligible)
+                    if operationally_eligible
+                    else math.nan
+                ),
+            },
+            "regression": {
+                "eligible_queries": len(regression_eligible),
+                "emitted_queries": len(regression_emitted),
+                "coverage": (
+                    len(regression_emitted) / len(regression_eligible)
+                    if regression_eligible
+                    else math.nan
+                ),
+                "common_support_queries": len(common),
+                "session_rte": session_rte,
+                "macro_session_rte": macro,
+                "ci95": _session_bootstrap(
+                    session_rte, replicates=bootstrap_replicates, seed=bootstrap_seed
+                ),
+                "bootstrap_unit": "session",
+                "bootstrap_replicates": bootstrap_replicates,
+                "bootstrap_seed": bootstrap_seed,
+                "strata": _stratum_session_macros(common, rows, truths),
+            },
+            "failures": dict(sorted(failures.items())),
+        }
+    population = {
+        "offered_queries": len(query_ids),
+        "operationally_eligible_queries": len(operationally_eligible),
+        "regression_eligible_queries": len(regression_eligible),
+        "censored_queries": len(censored),
+        "truth_ineligible_queries": len(truth_ineligible),
+        "occlusion": dict(
+            sorted(Counter(str(row["occlusion"]) for row in truths.values()).items())
+        ),
+        "saturation": dict(
+            sorted(Counter(str(row["saturation"]) for row in truths.values()).items())
+        ),
+    }
+    return {
+        "schema": "phase_ttc_independent_results_v2",
+        "scope": "confirmatory_session_macro_rte",
+        "prediction_sha256": prediction_sha256,
+        "prediction_seal": dict(seal_receipt),
+        "truth_payload_sha256": hashlib.sha256(truth_payload).hexdigest(),
+        "population": population,
+        "common_regression_support_queries": len(common),
+        "modes": modes,
+    }
+
+
 __all__ = [
     "BOX_MODES",
     "BoxObservation",
@@ -327,5 +555,6 @@ __all__ = [
     "available_history",
     "run_predictions",
     "score_sealed",
+    "score_sealed_confirmatory",
     "seal_predictions",
 ]

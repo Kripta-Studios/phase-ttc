@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -225,6 +226,181 @@ def test_scoring_rejects_modes_with_different_query_populations() -> None:
     )
     with pytest.raises(ValueError, match="identical query populations"):
         evaluator.score_sealed(payload, receipt, {"q1": 2.5}, truth_file_sha256="5" * 64)
+
+
+def _confirmatory_rows(
+    definitions: list[tuple[str, str, float | None]],
+) -> tuple[bytes, dict[str, object]]:
+    rows = []
+    for query_id, session_id, prediction in definitions:
+        for mode in evaluator.BOX_MODES:
+            emitted = prediction is not None
+            rows.append(
+                evaluator.PredictionRow(
+                    query_id,
+                    session_id,
+                    1_000_000,
+                    mode,
+                    True,
+                    prediction if emitted else None,
+                    None if emitted else "insufficient_history",
+                    2 if emitted else 0,
+                    900_000 if emitted else None,
+                    900_000 if emitted else None,
+                    (
+                        950_000
+                        if emitted and mode == "supplied_delayed_50ms"
+                        else 900_000
+                        if emitted
+                        else None
+                    ),
+                )
+            )
+    return evaluator.seal_predictions(
+        rows,
+        manifest_sha256="1" * 64,
+        model_sha256="2" * 64,
+        evaluator_sha256="3" * 64,
+        delay_policy_sha256="4" * 64,
+    )
+
+
+def _truth_bytes(rows: list[dict[str, object]], *, indent: int | None = None) -> bytes:
+    return json.dumps(
+        {"schema": "phase_ttc_independent_truth_v2", "rows": rows},
+        sort_keys=True,
+        indent=indent,
+    ).encode()
+
+
+def _truth_row(
+    query_id: str,
+    session_id: str,
+    eligibility: str,
+    truth: float | None,
+    *,
+    occlusion: str = "not_occluded",
+    saturation: str = "not_saturated",
+) -> dict[str, object]:
+    return {
+        "query_id": query_id,
+        "session_id": session_id,
+        "eligibility": eligibility,
+        "truth_ttc_s": truth,
+        "occlusion": occlusion,
+        "saturation": saturation,
+    }
+
+
+def test_confirmatory_scoring_hashes_the_actual_truth_bytes() -> None:
+    """Catches trusting a caller-provided digest instead of the truth payload scored."""
+    payload, receipt = _confirmatory_rows([("q1", "s1", 2.0)])
+    rows = [_truth_row("q1", "s1", "regression_eligible", 2.5)]
+    compact = _truth_bytes(rows)
+    indented = _truth_bytes(rows, indent=2)
+
+    compact_result = evaluator.score_sealed_confirmatory(
+        payload, receipt, compact, bootstrap_replicates=32, bootstrap_seed=7
+    )
+    indented_result = evaluator.score_sealed_confirmatory(
+        payload, receipt, indented, bootstrap_replicates=32, bootstrap_seed=7
+    )
+
+    assert compact_result["truth_payload_sha256"] == hashlib.sha256(compact).hexdigest()
+    assert indented_result["truth_payload_sha256"] == hashlib.sha256(indented).hexdigest()
+    assert compact_result["truth_payload_sha256"] != indented_result["truth_payload_sha256"]
+
+
+def test_confirmatory_scoring_uses_session_macro_rte_and_session_bootstrap() -> None:
+    """Catches query-weighted RTE and query-level bootstrap in the confirmatory route."""
+    definitions = [
+        ("a1", "session-a", 2.0),
+        ("b1", "session-b", 2.0),
+        ("b2", "session-b", 2.0),
+        ("b3", "session-b", 2.0),
+    ]
+    payload, receipt = _confirmatory_rows(definitions)
+    truths = _truth_bytes(
+        [
+            _truth_row("a1", "session-a", "regression_eligible", 1.0),
+            _truth_row("b1", "session-b", "regression_eligible", 2.0),
+            _truth_row("b2", "session-b", "regression_eligible", 2.0),
+            _truth_row("b3", "session-b", "regression_eligible", 2.0),
+        ]
+    )
+
+    result = evaluator.score_sealed_confirmatory(
+        payload, receipt, truths, bootstrap_replicates=1_000, bootstrap_seed=11
+    )
+
+    mode = result["modes"]["supplied_immediate"]
+    assert mode["regression"]["session_rte"] == {
+        "session-a": 100.0,
+        "session-b": 0.0,
+    }
+    assert mode["regression"]["macro_session_rte"] == pytest.approx(50.0)
+    assert mode["regression"]["bootstrap_unit"] == "session"
+    assert mode["regression"]["bootstrap_replicates"] == 1_000
+    assert mode["regression"]["ci95"] == pytest.approx([0.0, 100.0])
+
+
+def test_confirmatory_scoring_separates_operational_coverage_from_censored_regression() -> None:
+    """Catches treating a censored truth as a detector failure or a regression label."""
+    payload, receipt = _confirmatory_rows([("q1", "s1", 2.0), ("q2", "s1", None)])
+    truths = _truth_bytes(
+        [
+            _truth_row(
+                "q1",
+                "s1",
+                "regression_eligible",
+                2.5,
+                occlusion="occluded",
+                saturation="saturated",
+            ),
+            _truth_row("q2", "s1", "censored_near_zero_speed", None),
+        ]
+    )
+
+    result = evaluator.score_sealed_confirmatory(
+        payload, receipt, truths, bootstrap_replicates=32, bootstrap_seed=3
+    )
+
+    assert result["population"] == {
+        "offered_queries": 2,
+        "operationally_eligible_queries": 2,
+        "regression_eligible_queries": 1,
+        "censored_queries": 1,
+        "truth_ineligible_queries": 0,
+        "occlusion": {"not_occluded": 1, "occluded": 1},
+        "saturation": {"not_saturated": 1, "saturated": 1},
+    }
+    mode = result["modes"]["detector_real"]
+    assert mode["coverage"] == {
+        "denominator": 2,
+        "emitted_queries": 1,
+        "rate": 0.5,
+    }
+    assert mode["regression"]["eligible_queries"] == 1
+    assert mode["regression"]["emitted_queries"] == 1
+    assert mode["regression"]["coverage"] == 1.0
+    assert mode["failures"] == {"insufficient_history": 1}
+
+
+def test_confirmatory_scoring_rejects_truth_population_or_eligibility_mismatch() -> None:
+    """Catches silently dropping offers or accepting numeric labels for censored rows."""
+    payload, receipt = _confirmatory_rows([("q1", "s1", 2.0), ("q2", "s1", 2.0)])
+    missing = _truth_bytes([_truth_row("q1", "s1", "regression_eligible", 2.5)])
+    with pytest.raises(ValueError, match="exact query population"):
+        evaluator.score_sealed_confirmatory(payload, receipt, missing)
+
+    mislabeled = _truth_bytes(
+        [
+            _truth_row("q1", "s1", "regression_eligible", 2.5),
+            _truth_row("q2", "s1", "censored_near_zero_speed", 100.0),
+        ]
+    )
+    with pytest.raises(ValueError, match="must not carry TTC"):
+        evaluator.score_sealed_confirmatory(payload, receipt, mislabeled)
 
 
 def test_fcwd_audit_preserves_630_597_33_and_content_failures() -> None:
