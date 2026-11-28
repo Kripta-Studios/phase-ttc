@@ -105,7 +105,9 @@ class PreparedStackInputs:
     cache_keys: tuple[str, ...]
     producer_weight_sha256: tuple[str, ...]
     producer_component: str
+    protocol_id: str
     protocol_sha256: str
+    freeze_receipt_sha256: str
     outer_fold: int
     seed: int
     modality: str
@@ -313,7 +315,9 @@ def prepare_stack_inputs(
             str(manifest["producer_weight_sha256"]) for manifest in manifests
         ),
         producer_component=next(iter(components)),
+        protocol_id=str(protocol.get("protocol_id", "")),
         protocol_sha256=str(protocol["protocol_sha256"]),
+        freeze_receipt_sha256=str(protocol.get("freeze_receipt_sha256", "")),
         outer_fold=outer_fold,
         seed=seed,
         modality=modality,
@@ -326,6 +330,7 @@ def generate_outer_predictions(
     output: Path,
     *,
     updates: int | None = None,
+    arm: str | None = None,
 ) -> dict[str, Any]:
     """Fit the common head on inner OOF rows and predict outer rows without labels."""
     import torch
@@ -334,6 +339,9 @@ def generate_outer_predictions(
 
     if prepared.outer_labels_read:
         raise ContractError("outer labels were exposed before prediction generation")
+    comparison_arm = prepared.producer_component if arm is None else arm
+    if not comparison_arm:
+        raise ContractError("comparison arm must be non-empty")
     mass = band_mass(prepared.target_ttc)
     fit = fit_head(
         prepared.train_features,
@@ -364,10 +372,15 @@ def generate_outer_predictions(
     )
     receipt = {
         "schema": PREDICTION_SCHEMA,
+        "protocol_id": prepared.protocol_id,
         "protocol_sha256": prepared.protocol_sha256,
+        "freeze_receipt_sha256": prepared.freeze_receipt_sha256,
         "outer_fold": prepared.outer_fold,
         "seed": prepared.seed,
+        "arm": comparison_arm,
         "producer_component": prepared.producer_component,
+        "modality": prepared.modality,
+        "history_budget_ms": prepared.history_budget_ms,
         "producer_weight_sha256": list(prepared.producer_weight_sha256),
         "input_cache_keys": list(prepared.cache_keys),
         "head_weight_sha256": head_hash,
@@ -402,13 +415,45 @@ def score_five_folds(
     prediction_paths: list[Path],
     label_path: Path,
     output: Path | None = None,
+    *,
+    protocol_path: Path = Path("docs/sota_20261121/matched_outer/PROTOCOL.json"),
+    freeze_receipt_path: Path = Path("docs/sota_20261121/matched_outer/FREEZE_RECEIPT.json"),
+    evidence_index_path: Path | None = Path("docs/sota_20261121/matched_outer/EVIDENCE_INDEX.json"),
 ) -> dict[str, Any]:
     """Score only a complete five-fold prediction set against an explicit label table."""
     if len(prediction_paths) != 5:
         raise ContractError("scoring requires exactly five exterior prediction folds")
+    protocol = load_frozen_protocol(protocol_path, freeze_receipt_path)
+    design = protocol["outer_design"]
+    if int(design["folds"]) != 5:
+        raise ContractError("scoring requires the frozen five-fold outer protocol")
+    if (
+        protocol.get("protocol_id") == "PHASE_TTC_MATCHED_OUTER_V1_20261121"
+        and int(design["held_out_sequences_per_fold"]) != 8
+    ):
+        raise ContractError("frozen matched-outer protocol must retain eight sequences per fold")
+    all_sequences = {str(sequence) for fold in range(5) for sequence in design[f"fold_{fold}"]}
+    expected_rows: int | None = None
+    aliases_expected: int | None = None
+    evidence_hash: str | None = None
+    if evidence_index_path is not None:
+        evidence = json.loads(evidence_index_path.read_text(encoding="utf-8"))
+        if evidence.get("protocol_sha256") != protocol["protocol_sha256"]:
+            raise ContractError("evidence index is not bound to the frozen protocol")
+        validation = evidence.get("query_contract_validation", {})
+        if validation.get("status") != "pass":
+            raise ContractError("evidence index query universe did not pass validation")
+        expected_rows = int(validation.get("physical_queries", -1))
+        aliases_expected = int(validation.get("aliases", -1))
+        if expected_rows <= 0 or aliases_expected < 0:
+            raise ContractError("evidence index has no valid expected universe")
+        evidence_hash = _sha256(evidence_index_path)
     loaded: list[tuple[int, dict[str, NDArray[Any]]]] = []
     folds: set[int] = set()
-    protocol_hashes: set[str] = set()
+    metadata: dict[str, set[Any]] = {
+        name: set()
+        for name in ("seed", "modality", "history_budget_ms", "producer_component", "arm")
+    }
     for path in prediction_paths:
         receipt_path = path.with_suffix(".receipt.json")
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
@@ -419,11 +464,34 @@ def score_five_folds(
             raise ContractError(f"{path.name}: invalid label-free prediction receipt")
         if receipt.get("prediction_sha256") != _sha256(path):
             raise ContractError(f"{path.name}: prediction SHA-256 mismatch")
+        if (
+            receipt.get("protocol_id") != protocol.get("protocol_id")
+            or receipt.get("protocol_sha256") != protocol.get("protocol_sha256")
+            or receipt.get("freeze_receipt_sha256") != protocol.get("freeze_receipt_sha256")
+        ):
+            raise ContractError(f"{path.name}: frozen protocol receipt mismatch")
+        for name in metadata:
+            value = receipt.get(name)
+            if value is None or value == "":
+                raise ContractError(f"{path.name}: receipt misses {name} metadata")
+            metadata[name].add(value)
         fold = int(receipt.get("outer_fold", -1))
         if fold in folds:
             raise ContractError("duplicate exterior fold in prediction set")
         folds.add(fold)
-        protocol_hashes.add(str(receipt.get("protocol_sha256", "")))
+        if fold not in range(5):
+            raise ContractError(f"{path.name}: invalid exterior fold {fold}")
+        expected_outer = set(map(str, design[f"fold_{fold}"]))
+        expected_training = all_sequences - expected_outer
+        if set(map(str, receipt.get("outer_sequences", []))) != expected_outer:
+            raise ContractError(f"{path.name}: outer sequences do not match frozen fold {fold}")
+        if set(map(str, receipt.get("training_sequences", []))) != expected_training:
+            raise ContractError(f"{path.name}: training sequences do not match frozen fold {fold}")
+        if (
+            len(receipt.get("input_cache_keys", [])) != 5
+            or len(receipt.get("producer_weight_sha256", [])) != 5
+        ):
+            raise ContractError(f"{path.name}: incomplete common-head input lineage")
         table = _npz(path)
         if "target_ttc" in table:
             raise ContractError(f"{path.name}: prediction artifact contains labels")
@@ -431,6 +499,8 @@ def score_five_folds(
         if missing:
             raise ContractError(f"{path.name}: prediction fields missing {missing}")
         rows = len(np.asarray(table["ttc"]))
+        if rows == 0:
+            raise ContractError(f"{path.name}: exterior fold is empty")
         if int(receipt.get("rows", -1)) != rows or any(
             len(np.asarray(table[name])) != rows for name in (*IDENTITY_FIELDS, "outer_fold")
         ):
@@ -441,9 +511,18 @@ def score_five_folds(
             raise ContractError(f"{path.name}: prediction identity order mismatch")
         if not np.isfinite(np.asarray(table["ttc"], dtype=np.float64)).all():
             raise ContractError(f"{path.name}: predictions must be finite")
+        table_sequences = set(np.asarray(table["sequence_id"]).astype(str).tolist())
+        if table_sequences != expected_outer:
+            raise ContractError(f"{path.name}: prediction rows do not cover frozen fold sequences")
         loaded.append((fold, table))
-    if folds != set(range(5)) or len(protocol_hashes) != 1:
-        raise ContractError("prediction set does not cover one frozen protocol across folds 0..4")
+    if folds != set(range(5)):
+        raise ContractError("prediction set does not cover frozen folds 0..4")
+    mixed = sorted(name for name, values in metadata.items() if len(values) != 1)
+    if mixed:
+        raise ContractError(f"prediction receipts mix incompatible metadata: {mixed}")
+    seed = int(next(iter(metadata["seed"])))
+    if seed not in set(map(int, design["seeds"])):
+        raise ContractError(f"prediction seed {seed} is outside frozen protocol")
     loaded.sort(key=lambda pair: pair[0])
     prediction = {
         name: np.concatenate([np.asarray(table[name]) for _, table in loaded])
@@ -453,6 +532,14 @@ def score_five_folds(
         prediction["ttc"]
     ):
         raise ContractError("five-fold predictions duplicate physical queries")
+    if expected_rows is not None and len(prediction["ttc"]) != expected_rows:
+        raise ContractError(
+            f"prediction universe has {len(prediction['ttc'])} rows, expected {expected_rows}"
+        )
+    if aliases_expected == 0 and len(
+        set(np.asarray(prediction["official_alias"]).astype(str).tolist())
+    ) != len(prediction["ttc"]):
+        raise ContractError("zero-alias evidence requires unique official aliases")
 
     # This is the first label read in the scoring path, after completeness checks above.
     labels = _npz(label_path)
@@ -463,7 +550,15 @@ def score_five_folds(
     result = {
         "schema": "matched_outer_stack_score_v1",
         "status": "five_folds_scored",
-        "protocol_sha256": next(iter(protocol_hashes)),
+        "protocol_id": protocol["protocol_id"],
+        "protocol_sha256": protocol["protocol_sha256"],
+        "freeze_receipt_sha256": protocol["freeze_receipt_sha256"],
+        "evidence_index_sha256": evidence_hash,
+        "seed": seed,
+        "modality": next(iter(metadata["modality"])),
+        "history_budget_ms": int(next(iter(metadata["history_budget_ms"]))),
+        "producer_component": next(iter(metadata["producer_component"])),
+        "arm": next(iter(metadata["arm"])),
         "rows": len(truth),
         "sequences": len(set(groups.tolist())),
         "metrics": summarize(truth, ttc),
@@ -497,11 +592,27 @@ def main() -> None:
     generate.add_argument("--seed", type=int, required=True)
     generate.add_argument("--modality", default="rgb")
     generate.add_argument("--history-budget-ms", type=int, default=600)
+    generate.add_argument("--arm", required=True)
     generate.add_argument("--output", type=Path, required=True)
     score = sub.add_parser("score", help="open labels only after five prediction folds exist")
     score.add_argument("--prediction", type=Path, action="append", required=True)
     score.add_argument("--labels", type=Path, required=True)
     score.add_argument("--output", type=Path, required=True)
+    score.add_argument(
+        "--protocol",
+        type=Path,
+        default=Path("docs/sota_20261121/matched_outer/PROTOCOL.json"),
+    )
+    score.add_argument(
+        "--freeze-receipt",
+        type=Path,
+        default=Path("docs/sota_20261121/matched_outer/FREEZE_RECEIPT.json"),
+    )
+    score.add_argument(
+        "--evidence-index",
+        type=Path,
+        default=Path("docs/sota_20261121/matched_outer/EVIDENCE_INDEX.json"),
+    )
     args = parser.parse_args()
     if args.command == "generate":
         protocol = load_frozen_protocol(args.protocol, args.freeze_receipt)
@@ -514,9 +625,16 @@ def main() -> None:
             modality=args.modality,
             history_budget_ms=args.history_budget_ms,
         )
-        result = generate_outer_predictions(prepared, args.output)
+        result = generate_outer_predictions(prepared, args.output, arm=args.arm)
     else:
-        result = score_five_folds(args.prediction, args.labels, args.output)
+        result = score_five_folds(
+            args.prediction,
+            args.labels,
+            args.output,
+            protocol_path=args.protocol,
+            freeze_receipt_path=args.freeze_receipt,
+            evidence_index_path=args.evidence_index,
+        )
     print(json.dumps(json_safe(result), indent=2, sort_keys=True))
 
 

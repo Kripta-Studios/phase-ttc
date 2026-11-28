@@ -32,7 +32,16 @@ def _protocol(tmp_path: Path) -> tuple[Path, Path]:
 
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     receipt = tmp_path / "FREEZE_RECEIPT.json"
-    receipt.write_text(json.dumps({"protocol_sha256": digest}), encoding="utf-8")
+    receipt.write_text(
+        json.dumps(
+            {
+                "artifact_type": "phase_ttc_matched_outer_protocol_freeze_v1",
+                "protocol_id": "fixture",
+                "protocol_sha256": digest,
+            }
+        ),
+        encoding="utf-8",
+    )
     return path, receipt
 
 

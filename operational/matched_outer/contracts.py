@@ -27,6 +27,10 @@ def load_frozen_protocol(path: Path, receipt_path: Path) -> dict[str, Any]:
             f"got {actual}"
         )
     protocol = json.loads(path.read_text(encoding="utf-8"))
+    if receipt.get("artifact_type") != "phase_ttc_matched_outer_protocol_freeze_v1":
+        raise ContractError("freeze receipt has the wrong artifact type")
+    if receipt.get("protocol_id") != protocol.get("protocol_id"):
+        raise ContractError("freeze receipt protocol_id does not match protocol")
     design = protocol.get("outer_design", {})
     folds = int(design.get("folds", 0))
     held_out = int(design.get("held_out_sequences_per_fold", 0))
@@ -42,6 +46,7 @@ def load_frozen_protocol(path: Path, receipt_path: Path) -> dict[str, Any]:
     if not design.get("seeds"):
         raise ContractError("outer protocol has no seeds")
     protocol["protocol_sha256"] = actual
+    protocol["freeze_receipt_sha256"] = _sha256(receipt_path)
     return protocol
 
 

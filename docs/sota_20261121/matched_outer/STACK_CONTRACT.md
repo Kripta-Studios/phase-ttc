@@ -33,7 +33,10 @@ Antes de ajustar la cabeza se comprueba que:
 
 La salida de generación es un NPZ exterior sin labels, un checkpoint de cabeza y un receipt
 que liga hashes de los cinco inputs, pesos productores, peso de cabeza, identidad y predicción.
-El receipt declara `outer_labels_read=false` y `score_computed=false`.
+El receipt declara `outer_labels_read=false` y `score_computed=false`, e incluye obligatoriamente
+`protocol_id`, hashes del protocolo y de su recibo de congelación, `seed`, `modality`,
+`history_budget_ms`, `producer_component` y `arm`. Los receipts antiguos que no identifican
+componente y brazo no son puntuables y deben regenerarse, no completarse a mano.
 
 ## Barrera de scoring
 
@@ -42,6 +45,13 @@ que no tenga exactamente los folds 0--4, folds duplicados, protocolos distintos,
 label-free, hashes/identidades alterados o targets incrustados. Los folds se ordenan de forma
 canónica y el join con labels exige coincidencia exacta y ordenada de los cuatro campos de
 identidad. Solo entonces calcula métricas y bootstrap por secuencia.
+
+Además, los cinco receipts deben ser homogéneos en semilla, modalidad, presupuesto temporal,
+componente productor y brazo comparado. Cada fold debe ser no vacío y contener exactamente las
+ocho secuencias retenidas que fija `PROTOCOL.json`; sus 32 secuencias de entrenamiento también
+deben coincidir. En la integración real, `EVIDENCE_INDEX.json` liga el universo a 88.744
+consultas físicas y cero aliases: el scorer exige ese total y aliases oficiales únicos antes de
+abrir labels.
 
 ## Límites actuales
 
