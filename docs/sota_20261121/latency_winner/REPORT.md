@@ -2,7 +2,7 @@
 
 Informe generado desde la traza por `python -m operational.latency_winner.report`.
 Protocolo previo SHA-256: `ca9230dec2d7ec8dba5be020d9ecbbdd855ff2430cfe4b0bd55a9785c0e7bb79`. 
-Traza comprimida SHA-256: `8952b7cf3c18eb78c484abbfcf2f9b7a926d75e00e3106a2fff0856c3c9cba2f`.
+Traza comprimida SHA-256: `d3edb47090886260fc8d1367821262c5f69fed0b1f3153b24e36c765ec4f967e`.
 
 ## Estado de la campaña
 

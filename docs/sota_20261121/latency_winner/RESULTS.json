@@ -28,6 +28,7 @@
     "torch_threads": 2
   },
   "generated_by": "python -m operational.latency_winner.report",
+  "generator_sha256": "5adcb3a6bebf84f72f06cbb6d77281d1e0a9c1ee2a3734e09a256c4f596a29f5",
   "gpu_isolation_confirmed": false,
   "interference": {
     "arms": {
@@ -1276,8 +1277,16 @@
     }
   },
   "trace_archive": {
-    "name": "traces.zip",
-    "sha256": "8952b7cf3c18eb78c484abbfcf2f9b7a926d75e00e3106a2fff0856c3c9cba2f"
+    "member_sha256": {
+      "records.jsonl": "33e63ffb1c6b43d66aa3c1575a3d72110539efdd06290ce8cf1f532ae72a5069",
+      "run.public.json": "8d7898d0398183c417fe333f4a493578567b327794c2a9a10fbef487845e419f"
+    },
+    "members": [
+      "records.jsonl",
+      "run.public.json"
+    ],
+    "name": "traces.public.zip",
+    "sha256": "d3edb47090886260fc8d1367821262c5f69fed0b1f3153b24e36c765ec4f967e"
   },
   "weights": {
     "E_A5": "a82e5b65ec9c3d302981438527f2cfccabbbf25c75f574946bd1e9dc97795758",

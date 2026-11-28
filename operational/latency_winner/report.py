@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import ntpath
+import re
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -22,12 +23,120 @@ def _public_gpu_process(line: str) -> dict[str, str]:
     return {"process": process, "used_memory": used_memory}
 
 
+def _sanitize_public(value: object, key: str | None = None) -> object:
+    """Recursively remove process identifiers and host paths from a public receipt."""
+    if isinstance(value, dict):
+        return {
+            str(child_key): _sanitize_public(child_value, str(child_key))
+            for child_key, child_value in value.items()
+            if str(child_key).casefold() not in {"pid", "process_id"}
+        }
+    if isinstance(value, list):
+        if key is not None and key.startswith("gpu_processes"):
+            return [_public_gpu_process(str(item)) for item in value]
+        return [_sanitize_public(item, key) for item in value]
+    if isinstance(value, str) and re.search(
+        r"(?i)(?:[a-z]:\\|\\\\|/users/|/home/)", value
+    ):
+        return "[redacted-host-path]"
+    return value
+
+
+def _assert_public_bytes(name: str, payload: bytes) -> None:
+    """Fail closed when a distributable member contains path or JSON Unicode escapes."""
+    forbidden = (
+        rb"(?i)[a-z]:\\",
+        rb"(?i)\\users\\",
+        rb"(?i)/users/",
+        rb"(?i)/home/",
+        rb'(?i)"(?:pid|process_id)"\s*:',
+        rb"\\u[0-9a-fA-F]{4}",
+    )
+    for pattern in forbidden:
+        if re.search(pattern, payload):
+            raise ValueError(f"public archive member {name} contains forbidden host data")
+
+
+def _write_public_archive(
+    archive: Path, run: dict[str, Any], records_path: Path
+) -> dict[str, Any]:
+    """Write a deterministic, validated archive without the raw local run receipt."""
+    public_run = json.dumps(
+        _sanitize_public(run), indent=2, sort_keys=True, ensure_ascii=False
+    ).encode("utf-8") + b"\n"
+    payloads = {
+        "records.jsonl": records_path.read_bytes(),
+        "run.public.json": public_run,
+    }
+    for name, payload in payloads.items():
+        _assert_public_bytes(name, payload)
+    with zipfile.ZipFile(archive, "w") as bundle:
+        for name in sorted(payloads):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o600 << 16
+            bundle.writestr(info, payloads[name], compresslevel=9)
+    with zipfile.ZipFile(archive) as bundle:
+        if bundle.testzip() is not None:
+            raise ValueError("public trace archive failed CRC validation")
+        for name in bundle.namelist():
+            _assert_public_bytes(name, bundle.read(name))
+    return {
+        "members": sorted(payloads),
+        "member_sha256": {
+            name: hashlib.sha256(payload).hexdigest() for name, payload in sorted(payloads.items())
+        },
+    }
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _validate_trace(
+    run: dict[str, Any], records_path: Path
+) -> tuple[dict[str, list[dict[str, Any]]], int]:
+    """Bind records to the run receipt and validate population, order and parity."""
+    if _sha256(records_path) != str(run.get("records_sha256")):
+        raise ValueError("records.jsonl SHA-256 differs from run.json")
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    with records_path.open(encoding="utf-8") as stream:
+        for line in stream:
+            record = json.loads(line)
+            grouped[str(record["arm"])].append(record)
+    arms = {"10hz", "50hz", "consecutive"}
+    if set(grouped) != arms:
+        raise ValueError("measurement arms are incomplete")
+    expected = 600 if run.get("limit") is None else int(run["limit"])
+    expected_rows = [int(row) for row in run.get("measured_rows", [])]
+    if len(expected_rows) != expected:
+        raise ValueError("run population does not match the expected query count")
+    for arm in arms:
+        records = grouped[arm]
+        if len(records) != expected:
+            raise ValueError("measurement population is incomplete")
+        if [int(record["position"]) for record in records] != list(range(expected)):
+            raise ValueError(f"{arm} position order differs from the run population")
+        if [int(record["row"]) for record in records] != expected_rows:
+            raise ValueError(f"{arm} row order differs from the run population")
+    for position in range(expected):
+        outputs = {str(grouped[arm][position]["output_sha256"]) for arm in arms}
+        if len(outputs) != 1:
+            raise ValueError(f"cross-arm output hash differs at position {position}")
+    graph_parity = run.get("graph_vs_eager_parity", [])
+    parity_passed = bool(graph_parity) and float(
+        run.get("cross_arm_output_parity_max_abs", float("inf"))
+    ) <= 1e-6 and all(
+        max(float(value["raw_max_abs"]), float(value["experts_max_abs"])) <= 1e-6
+        for value in graph_parity
+    )
+    if not parity_passed:
+        raise ValueError("run parity did not pass before publication")
+    return dict(grouped), expected
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -41,17 +150,8 @@ def main(argv: list[str] | None = None) -> int:
     docs.mkdir(parents=True, exist_ok=True)
 
     run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
-    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    with (run_dir / "records.jsonl").open(encoding="utf-8") as stream:
-        for line in stream:
-            record = json.loads(line)
-            grouped[str(record["arm"])].append(record)
-    expected = 600 if run["limit"] is None else int(run["limit"])
+    grouped, expected = _validate_trace(run, run_dir / "records.jsonl")
     publishable = run["limit"] is None and args.invalid_reason is None
-    if set(grouped) != {"10hz", "50hz", "consecutive"}:
-        raise ValueError("measurement arms are incomplete")
-    if any(len(records) != expected for records in grouped.values()):
-        raise ValueError("measurement population is incomplete")
 
     receipts = {str(item["arm"]): item for item in run["arms"]}
     summaries: dict[str, Any] = {}
@@ -71,13 +171,12 @@ def main(argv: list[str] | None = None) -> int:
         }
         summaries[name] = summary
 
-    archive = run_dir / "traces.zip"
-    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        zf.write(run_dir / "records.jsonl", arcname="records.jsonl")
-        zf.write(run_dir / "run.json", arcname="run.json")
+    archive = run_dir / "traces.public.zip"
+    archive_manifest = _write_public_archive(archive, run, run_dir / "records.jsonl")
     results = {
         "schema": "latency_winner_results_v1",
         "generated_by": "python -m operational.latency_winner.report",
+        "generator_sha256": _sha256(Path(__file__)),
         "campaign_status": "measured" if publishable else "excluded_smoke",
         "publishable_performance_measurement": publishable,
         "dedicated_gpu_claim": False,
@@ -87,7 +186,11 @@ def main(argv: list[str] | None = None) -> int:
         "protocol_sha256": run["protocol_sha256"],
         "run_json_sha256": _sha256(run_dir / "run.json"),
         "records_jsonl_sha256": _sha256(run_dir / "records.jsonl"),
-        "trace_archive": {"name": archive.name, "sha256": _sha256(archive)},
+        "trace_archive": {
+            "name": archive.name,
+            "sha256": _sha256(archive),
+            **archive_manifest,
+        },
         "summaries": summaries,
         "parity": {
             "graph_vs_eager": run["graph_vs_eager_parity"],
