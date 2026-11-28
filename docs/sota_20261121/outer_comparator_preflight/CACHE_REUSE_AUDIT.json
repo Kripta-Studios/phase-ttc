@@ -1,0 +1,223 @@
+{
+  "artifact_type": "phase_ttc_outer_cache_reuse_audit_v1",
+  "event_cache": {
+    "fold_plan": {
+      "mixed_shards": [
+        "shard_00159.npz",
+        "shard_00207.npz",
+        "shard_00255.npz",
+        "shard_00321.npz",
+        "shard_00395.npz",
+        "shard_00461.npz",
+        "shard_01686.npz",
+        "shard_01831.npz",
+        "shard_02236.npz",
+        "shard_02287.npz",
+        "shard_02433.npz",
+        "shard_02570.npz"
+      ],
+      "outer_rows": 16432,
+      "outer_sequence_count": 8,
+      "outer_shard_count": 507,
+      "outer_shards_sha256": "1f44471d0814c627b40ba24f91216f329e7d17936f03bd81aaf67b99705a3849",
+      "row_level_filter_required": true,
+      "train_rows": 72312,
+      "train_sequence_count": 32,
+      "train_sequences_disjoint_from_outer": true,
+      "train_shard_count": 2255,
+      "train_shards_sha256": "c86eb5aac93e9949ced1342ca098d930e3e59eb7b00be502f569e995b2e896b9"
+    },
+    "inventory_sha256": "da545155a0ee968f72e836c34093c2bfb3367f89d2b03f11032990c14da29cef",
+    "learned_descriptor_fields_present": false,
+    "manifest_count": 2774,
+    "real_fields_read": [
+      "boxes",
+      "delta",
+      "events",
+      "motion",
+      "ordinals",
+      "square",
+      "tokens",
+      "visible_heights"
+    ],
+    "real_rows_read": 2,
+    "rows": 88744,
+    "selected_shard_sha256": "604d034d3b31096018523a28e41e316057c33739b4a43f3339b28570e73aee8b",
+    "sequences": 40,
+    "status": "FILTERED_RAW_EVENT_INTAKE_READY",
+    "target_field_present": true,
+    "target_values_read": false
+  },
+  "event_filtered_intake_ready": true,
+  "event_producer_training_ready": false,
+  "gpu_training_started": false,
+  "outer_fold": 0,
+  "outer_target_values_read": false,
+  "protocol_sha256": "c5a6260e033760909834dcc32ffe3bbefda480087c640f4fc8198c1785a76508",
+  "rgb_cache": {
+    "blockers": [
+      "prepared RGB exists only for the historical P role (24/40 sequences)",
+      "H and V observations are metadata-only, not prepared RGB tensors",
+      "DINO teacher targets are unavailable for all 88744 metadata rows"
+    ],
+    "dino_teacher_available_rows": 0,
+    "learned_descriptor_fields_present": false,
+    "metadata_rows": 88744,
+    "metadata_sequences": 40,
+    "prepared": {
+      "T2": {
+        "manifest_count": 76,
+        "rows": 2406,
+        "sequences": 24,
+        "token_identity_sha256": "c1d6859539c708ce892ad7d0af845672299367fa6098536ff69938e151261dc4"
+      },
+      "T3": {
+        "manifest_count": 1609,
+        "rows": 51484,
+        "sequences": 24,
+        "token_identity_sha256": "527c1564c348d60ab624d835618c55a7f7ff6f6bb8eb906eb72ec013b678c592"
+      }
+    },
+    "prepared_roles": [
+      "P"
+    ],
+    "prepared_sequences": 24,
+    "real_rgb_rows_read": 2,
+    "rgb_available_rows": 88744,
+    "role_rows": {
+      "H": 18422,
+      "P": 53890,
+      "V": 16432
+    },
+    "role_sequences": {
+      "H": 8,
+      "P": 24,
+      "V": 8
+    },
+    "sample_fields": {
+      "annotation_frame_times_us": {
+        "dtype": "int64",
+        "shape": [
+          32,
+          2
+        ]
+      },
+      "boxes_in_crop_xyxy": {
+        "dtype": "float32",
+        "shape": [
+          32,
+          2,
+          4
+        ]
+      },
+      "delta_t_s": {
+        "dtype": "float32",
+        "shape": [
+          32,
+          1
+        ]
+      },
+      "foreground_mask": {
+        "dtype": "bool",
+        "shape": [
+          32,
+          2,
+          1,
+          128,
+          128
+        ]
+      },
+      "frame_times_us": {
+        "dtype": "int64",
+        "shape": [
+          32,
+          2
+        ]
+      },
+      "frame_valid": {
+        "dtype": "bool",
+        "shape": [
+          32,
+          2
+        ]
+      },
+      "indices": {
+        "dtype": "int64",
+        "shape": [
+          32
+        ]
+      },
+      "log_visible_heights": {
+        "dtype": "float32",
+        "shape": [
+          32,
+          2
+        ]
+      },
+      "requested_roi_xyxy": {
+        "dtype": "float32",
+        "shape": [
+          32,
+          4
+        ]
+      },
+      "rgb_uint8": {
+        "dtype": "uint8",
+        "shape": [
+          32,
+          2,
+          3,
+          128,
+          128
+        ]
+      },
+      "roi_xyxy": {
+        "dtype": "int32",
+        "shape": [
+          32,
+          4
+        ]
+      },
+      "sensor_frame_times_us": {
+        "dtype": "int64",
+        "shape": [
+          32,
+          2
+        ]
+      },
+      "tokens": {
+        "dtype": "<U28",
+        "shape": [
+          32
+        ]
+      },
+      "visible_heights_px": {
+        "dtype": "float32",
+        "shape": [
+          32,
+          2
+        ]
+      }
+    },
+    "status": "INCOMPLETE_FOR_OUTER_RGB_ROTATION",
+    "target_values_read": false
+  },
+  "rgb_producer_training_ready": false,
+  "status": "PARTIAL_EVENT_ONLY_INTAKE",
+  "teacher_cache": {
+    "blockers": [
+      "the verified manifest is a full TRAIN40 source, not an outer-fold role receipt",
+      "the existing safe loader is bound to the historical fold contract and rotation roles",
+      "the fixed E_A5 runner requires historical rotation 0, 35048 rows, and 18 epochs"
+    ],
+    "manifest_sha256": "646d5569671e9d8af9b21c84c12a55584be675ccfc77dc5e996ccea6fb8d38de",
+    "optimizer_updates": 0,
+    "outer_role_loader_available": false,
+    "rows": 88744,
+    "sequences": 40,
+    "shards": 2774,
+    "status": "SOURCE_ONLY_NO_OUTER_ROLE_BINDING",
+    "teacher_target_values_read": false,
+    "teacher_weights_sha256": "96ad081d5863ba14707d2e3bb734b7fa8dfbf3248cb67ddfcc74d86dd160d628"
+  }
+}

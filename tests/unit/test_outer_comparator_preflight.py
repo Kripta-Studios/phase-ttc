@@ -3,8 +3,23 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
+from operational.outer_comparator_preflight.cache_reuse_audit import (
+    RAW_EVENT_FIELDS,
+    audit_teacher_manifest,
+    build_event_fold_plan,
+    select_fold_indices,
+    summarize_event_fold_plan,
+)
+from operational.outer_comparator_preflight.outer_role_consumer import (
+    EXPECTED_FREEZE_SCHEMA,
+    EXPECTED_MODEL_REVISION,
+    EXPECTED_WEIGHT_SHA256,
+    train_indices,
+    validate_frozen_teacher_lineage,
+)
 from operational.outer_comparator_preflight.preflight import (
     StorageCandidate,
     assess_preflight,
@@ -259,3 +274,119 @@ def test_real_materializer_receipt_requires_exact_entry_point_and_shard_hash() -
     assert validate_probe_receipt(receipt, shard_sha256="e" * 64, shard_bytes=123)
     receipt["entry_point"] = "operational.matched_outer.io_probe.materialize_records_current"
     assert not validate_probe_receipt(receipt, shard_sha256="e" * 64, shard_bytes=123)
+
+
+def test_event_cache_fold_plan_excludes_outer_before_npz_access() -> None:
+    manifests = [
+        {
+            "name": "shard_00000.npz",
+            "rows": 2,
+            "ordinals": [0, 1],
+            "status": "VERIFIED",
+            "raw_sha256": {"train-a": "a" * 64},
+            "sha256": "b" * 64,
+        },
+        {
+            "name": "shard_00001.npz",
+            "rows": 1,
+            "ordinals": [2],
+            "status": "VERIFIED",
+            "raw_sha256": {"outer-a": "c" * 64},
+            "sha256": "d" * 64,
+        },
+    ]
+
+    plan = build_event_fold_plan(manifests, outer_sequences={"outer-a"})
+
+    assert plan["train_shards"] == ["shard_00000.npz"]
+    assert plan["outer_shards"] == ["shard_00001.npz"]
+    assert plan["train_rows"] == 2
+    assert plan["outer_rows"] == 1
+    assert "target_ttc" not in RAW_EVENT_FIELDS
+
+
+def test_event_cache_fold_plan_marks_mixed_shard_for_row_level_filtering() -> None:
+    mixed = [
+        {
+            "name": "shard_00000.npz",
+            "rows": 2,
+            "ordinals": [0, 1],
+            "status": "VERIFIED",
+            "raw_sha256": {"train-a": "a" * 64, "outer-a": "b" * 64},
+            "sha256": "c" * 64,
+        }
+    ]
+
+    plan = build_event_fold_plan(mixed, outer_sequences={"outer-a"})
+
+    assert plan["mixed_shards"] == ["shard_00000.npz"]
+    assert select_fold_indices(
+        np.asarray(["train-a_0", "outer-a_0", "train-b_0"]),
+        outer_sequences={"outer-a"},
+    ) == ([0, 2], [1])
+
+    summary = summarize_event_fold_plan(plan)
+    assert summary["row_level_filter_required"] is True
+    assert summary["mixed_shards"] == ["shard_00000.npz"]
+    assert "train_shards" not in summary
+
+
+def test_teacher_audit_never_promotes_full_source_to_outer_role(tmp_path: Path) -> None:
+    manifest = tmp_path / "TEACHER_MANIFEST.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "status": "COMPLETE_VERIFIED",
+                "row_count": 88_744,
+                "sequence_count": 40,
+                "ordered_shards": [{}] * 2_774,
+                "teacher_weights_sha256": "a" * 64,
+                "optimizer_updates": 0,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    audit = audit_teacher_manifest(manifest)
+
+    assert audit["status"] == "SOURCE_ONLY_NO_OUTER_ROLE_BINDING"
+    assert audit["outer_role_loader_available"] is False
+    assert audit["teacher_target_values_read"] is False
+
+
+def test_outer_role_lineage_requires_frozen_zero_update_teacher() -> None:
+    manifest = {
+        "status": "COMPLETE_VERIFIED",
+        "kind": "TEACHER",
+        "row_count": 88_744,
+        "sequence_count": 40,
+        "teacher_weights_sha256": EXPECTED_WEIGHT_SHA256,
+        "optimizer_updates": 0,
+    }
+    freeze = {
+        "schema": EXPECTED_FREEZE_SCHEMA,
+        "model_revision": EXPECTED_MODEL_REVISION,
+        "ordered_tensor_weights_sha256": EXPECTED_WEIGHT_SHA256,
+        "optimizer_updates": 0,
+        "TTC_targets_read_by_teacher": False,
+    }
+    admission = {
+        "status": "PASSED",
+        "complete_rows": 88_744,
+        "optimizer_updates": 0,
+        "TTC_targets_read": False,
+        "ordered_teacher_weights_sha256": EXPECTED_WEIGHT_SHA256,
+    }
+
+    result = validate_frozen_teacher_lineage(manifest, freeze, admission)
+
+    assert result["optimizer_updates_on_train40"] == 0
+    bad = dict(freeze, optimizer_updates=1)
+    with pytest.raises(ValueError, match="lineage"):
+        validate_frozen_teacher_lineage(manifest, bad, admission)
+
+
+def test_outer_role_indices_filter_mixed_shard_before_array_use() -> None:
+    tokens = np.asarray(["train-a_1", "outer-a_2", "train-b_3"])
+
+    assert train_indices(tokens, {"outer-a"}) == [0, 2]

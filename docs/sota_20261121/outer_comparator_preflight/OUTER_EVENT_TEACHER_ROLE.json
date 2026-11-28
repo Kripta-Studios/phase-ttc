@@ -1,0 +1,122 @@
+{
+  "cpu_probe": {
+    "event_shapes": {
+      "boxes": [
+        2,
+        3,
+        4
+      ],
+      "delta": [
+        2
+      ],
+      "events": [
+        2,
+        3,
+        12,
+        128,
+        128
+      ],
+      "motion": [
+        2,
+        18
+      ],
+      "ordinals": [
+        2
+      ],
+      "square": [
+        2,
+        4
+      ],
+      "tokens": [
+        2
+      ],
+      "visible_heights": [
+        2,
+        2
+      ]
+    },
+    "gpu_used": false,
+    "outer_rows_observed": 0,
+    "precision_evaluated": false,
+    "row_keys_sha256": "e6efba3c68e08f082fa7df5af8acfc80e5b9539c53af2bb3a92a96fef3bd60b2",
+    "rows": 2,
+    "status": "PASS_BOUNDED_REAL_CPU_CONSUMER",
+    "target_ttc_values_read": false,
+    "teacher_shapes": {
+      "relation_targets": [
+        2,
+        2,
+        6,
+        32,
+        32
+      ],
+      "relation_valid": [
+        2,
+        2,
+        6,
+        32,
+        32
+      ]
+    },
+    "training_started": false
+  },
+  "role_receipt": {
+    "config_sha256": "2a0fbc77288f5e0177e9e085b61244612440d552292a6769f2cee3d9686b67fd",
+    "consumer": "E_A5_event_auxiliary_dinov3_relational",
+    "epoch_data_consumer_ready": true,
+    "filter_order": "tokens_then_train_indices_then_observations_and_teacher_targets",
+    "lineage": {
+      "kind": "frozen_external_dinov3_relational_extractor",
+      "optimizer_updates_on_train40": 0,
+      "ordered_weights_sha256": "96ad081d5863ba14707d2e3bb734b7fa8dfbf3248cb67ddfcc74d86dd160d628",
+      "repository": "facebook/dinov3-convnext-large-pretrain-lvd1689m",
+      "revision": "e959efa74c867491dcfe3ec3e4f97382e39025b3",
+      "ttc_targets_read": false
+    },
+    "mixed_shards": [
+      "shard_00159.npz",
+      "shard_00207.npz",
+      "shard_00255.npz",
+      "shard_00321.npz",
+      "shard_00395.npz",
+      "shard_00461.npz",
+      "shard_01686.npz",
+      "shard_01831.npz",
+      "shard_02236.npz",
+      "shard_02287.npz",
+      "shard_02433.npz",
+      "shard_02570.npz"
+    ],
+    "not_a_claim_for": [
+      "R_A5_RGB",
+      "PHASE_RGB_BOX",
+      "outer_accuracy"
+    ],
+    "ordered_train_row_key_sha256": "c4cd872ebdc664b5f86546f84e420284fb155a198a5b514fb52cf2cb428a198f",
+    "outer_fold": 0,
+    "outer_rows_excluded": 16432,
+    "outer_sequences": [
+      "2cyv0Oedzg",
+      "5ilM1PX2vz",
+      "6h5yRW2LGc",
+      "WbCh1DRerJ",
+      "Z30i8WuL2N",
+      "pzJcg1OCfc",
+      "rhYxPcU29n",
+      "t79dBxj1WS"
+    ],
+    "protocol_sha256": "c5a6260e033760909834dcc32ffe3bbefda480087c640f4fc8198c1785a76508",
+    "role_key_sha256": "e6b5091f4d10f0283fd997c0f99906635b9bba4e85fb8778788d296219f6cb0f",
+    "schema": "phase_ttc_outer_event_teacher_role_v1",
+    "seed": 7,
+    "status": "PASS_EXACT_OUTER_ROLE_FILTER",
+    "target_ttc_values_read": false,
+    "teacher_admission_sha256": "7c770a0526b43d815b9327dbb01666bf40b329469b091ca40cf7aa43be5a0733",
+    "teacher_freeze_sha256": "a80896b73b241b5570861c381497585348196ff06dac180dd9e343af4d753fbb",
+    "teacher_manifest_sha256": "646d5569671e9d8af9b21c84c12a55584be675ccfc77dc5e996ccea6fb8d38de",
+    "teacher_targets_are_label_free": true,
+    "train_row_key_set_sha256": "0dfcfdfaa6b4905e3729137a027fbdbb94c39ce5443f54719c5d160728f894ad",
+    "train_rows": 72312,
+    "training_ready": false
+  }
+}
