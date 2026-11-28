@@ -1,0 +1,1297 @@
+{
+  "campaign_status": "measured",
+  "dedicated_gpu_claim": false,
+  "environment": {
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+    "cuda_visible_devices_env": null,
+    "cudnn": 91900,
+    "cudnn_benchmark": false,
+    "device": "cuda",
+    "git_commit": "9ce11da7f3a4c7d93f9ba84c17555eb3e5cf6409",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "gpu_total_memory_bytes": 12820480000,
+    "logical_processors": 32,
+    "mkl_num_threads_env": "2",
+    "numpy": "2.4.6",
+    "omp_num_threads_env": "2",
+    "pandas": "3.0.3",
+    "physical_cores": 16,
+    "platform": "Windows-10-10.0.26200-SP0",
+    "precision": "FP32",
+    "python": "3.11.15",
+    "ram_total_bytes": 33483378688,
+    "tf32_cudnn": false,
+    "tf32_matmul": false,
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "torch_interop_threads": 16,
+    "torch_threads": 2
+  },
+  "generated_by": "python -m operational.latency_winner.report",
+  "gpu_isolation_confirmed": false,
+  "interference": {
+    "arms": {
+      "10hz": {
+        "gpu_processes_after_arm": [
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "CrossDeviceResume.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "explorer.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "StartMenuExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "SearchHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedgewebview2.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PhoneExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.QuickAccess.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "Microsoft.CmdPal.UI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "TextInputHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "AMDRSSrcExt.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "jabra-direct.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "RadeonSoftware.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "LockApp.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WidgetBoard.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WindowsTerminal.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.FancyZones.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.ColorPickerUI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.PowerLauncher.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedge.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "python.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          }
+        ],
+        "gpu_processes_after_idle": [
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "CrossDeviceResume.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "explorer.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "StartMenuExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "SearchHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedgewebview2.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PhoneExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.QuickAccess.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "Microsoft.CmdPal.UI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "TextInputHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "AMDRSSrcExt.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "jabra-direct.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "RadeonSoftware.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "LockApp.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WidgetBoard.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WindowsTerminal.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.FancyZones.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.ColorPickerUI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.PowerLauncher.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedge.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "python.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          }
+        ],
+        "gpu_processes_before_idle": [
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "CrossDeviceResume.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "explorer.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "StartMenuExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "SearchHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedgewebview2.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PhoneExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.QuickAccess.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "Microsoft.CmdPal.UI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "TextInputHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "AMDRSSrcExt.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "jabra-direct.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "RadeonSoftware.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "LockApp.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WidgetBoard.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WindowsTerminal.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.FancyZones.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.ColorPickerUI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.PowerLauncher.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedge.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "python.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          }
+        ],
+        "system_cpu_percent_after_arm": 24.3,
+        "system_memory_percent_after_arm": 63.0
+      },
+      "50hz": {
+        "gpu_processes_after_arm": [
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "CrossDeviceResume.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "explorer.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "StartMenuExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "SearchHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedgewebview2.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PhoneExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.QuickAccess.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "Microsoft.CmdPal.UI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "TextInputHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "AMDRSSrcExt.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "jabra-direct.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "RadeonSoftware.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "LockApp.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WidgetBoard.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WindowsTerminal.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.FancyZones.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.ColorPickerUI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.PowerLauncher.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedge.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "python.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          }
+        ],
+        "gpu_processes_after_idle": [
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "CrossDeviceResume.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "explorer.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "StartMenuExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "SearchHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedgewebview2.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PhoneExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.QuickAccess.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "Microsoft.CmdPal.UI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "TextInputHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "AMDRSSrcExt.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "jabra-direct.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "RadeonSoftware.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "LockApp.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WidgetBoard.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WindowsTerminal.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.FancyZones.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.ColorPickerUI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.PowerLauncher.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedge.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "python.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          }
+        ],
+        "gpu_processes_before_idle": [
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "CrossDeviceResume.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "explorer.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "StartMenuExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "SearchHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedgewebview2.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PhoneExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.QuickAccess.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "Microsoft.CmdPal.UI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "TextInputHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "AMDRSSrcExt.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "jabra-direct.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "RadeonSoftware.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "LockApp.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WidgetBoard.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WindowsTerminal.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.FancyZones.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.ColorPickerUI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.PowerLauncher.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedge.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "python.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          }
+        ],
+        "system_cpu_percent_after_arm": 53.2,
+        "system_memory_percent_after_arm": 67.5
+      },
+      "consecutive": {
+        "gpu_processes_after_arm": [
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "CrossDeviceResume.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "explorer.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "StartMenuExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "SearchHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedgewebview2.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PhoneExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.QuickAccess.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "Microsoft.CmdPal.UI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "TextInputHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "AMDRSSrcExt.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "jabra-direct.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "RadeonSoftware.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "LockApp.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WidgetBoard.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WindowsTerminal.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.FancyZones.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.ColorPickerUI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.PowerLauncher.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedge.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "python.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          }
+        ],
+        "gpu_processes_after_idle": [
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "CrossDeviceResume.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "explorer.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "StartMenuExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "SearchHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedgewebview2.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PhoneExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.QuickAccess.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "Microsoft.CmdPal.UI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "TextInputHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "AMDRSSrcExt.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "jabra-direct.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "RadeonSoftware.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "LockApp.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WidgetBoard.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WindowsTerminal.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.FancyZones.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.ColorPickerUI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.PowerLauncher.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedge.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "python.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          }
+        ],
+        "gpu_processes_before_idle": [
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "CrossDeviceResume.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "explorer.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "StartMenuExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "SearchHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedgewebview2.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PhoneExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.QuickAccess.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "Microsoft.CmdPal.UI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "TextInputHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "AMDRSSrcExt.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "jabra-direct.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "RadeonSoftware.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellExperienceHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "LockApp.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WidgetBoard.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "WindowsTerminal.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.FancyZones.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.ColorPickerUI.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "PowerToys.PowerLauncher.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "msedge.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "ShellHost.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "python.exe",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          },
+          {
+            "process": "[Insufficient Permissions]",
+            "used_memory": "[N/A]"
+          }
+        ],
+        "system_cpu_percent_after_arm": 68.1,
+        "system_memory_percent_after_arm": 69.6
+      }
+    },
+    "scope": "Windows WDDM desktop remained active; process inventories and point telemetry are evidence, not a guarantee of absence between samples"
+  },
+  "invalid_reason": null,
+  "limitations": [
+    "shared Windows/WDDM host; GPU isolation was not continuously observable",
+    "fixed arm order 10hz -> 50hz -> consecutive can carry thermal state forward",
+    "other host processes remained active; CPU samples varied across arms",
+    "single campaign; no between-run uncertainty estimate"
+  ],
+  "parity": {
+    "cross_arm_max_abs": 0.0,
+    "graph_vs_eager": [
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 33788,
+        "sequence": "EuFGqTcqIz"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 18463,
+        "sequence": "8mNnrXjpVB"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 76375,
+        "sequence": "qoohcdtLDH"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 12847,
+        "sequence": "6h5yRW2LGc"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 23230,
+        "sequence": "A1Nhv0KtmL"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 5324,
+        "sequence": "2cyv0Oedzg"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 42604,
+        "sequence": "LMHPShQkaU"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 26085,
+        "sequence": "ClXqVoZOFu"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 45726,
+        "sequence": "OBneIVg4Cw"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 72740,
+        "sequence": "pzJcg1OCfc"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 22578,
+        "sequence": "9ITOs4twfk"
+      },
+      {
+        "experts_max_abs": 0.0,
+        "raw_max_abs": 0.0,
+        "row": 29704,
+        "sequence": "DGqicHUGWb"
+      }
+    ],
+    "passed": true,
+    "tolerance": 1e-06
+  },
+  "population": {
+    "queries_per_arm": 600,
+    "sequences": [
+      "2cyv0Oedzg",
+      "6h5yRW2LGc",
+      "8mNnrXjpVB",
+      "9ITOs4twfk",
+      "A1Nhv0KtmL",
+      "ClXqVoZOFu",
+      "DGqicHUGWb",
+      "EuFGqTcqIz",
+      "LMHPShQkaU",
+      "OBneIVg4Cw",
+      "pzJcg1OCfc",
+      "qoohcdtLDH"
+    ],
+    "targets_read": false
+  },
+  "protocol_sha256": "ca9230dec2d7ec8dba5be020d9ecbbdd855ff2430cfe4b0bd55a9785c0e7bb79",
+  "publishable_performance_measurement": true,
+  "records_jsonl_sha256": "33e63ffb1c6b43d66aa3c1575a3d72110539efdd06290ce8cf1f532ae72a5069",
+  "resources": {
+    "cuda_max_memory_allocated_bytes": 81695232,
+    "peak_rss_bytes": 2936397824
+  },
+  "run_json_sha256": "6bd8a5ddaa2da6c96796de7ed2a347106c6768dca957fac486a21e600256f1a4",
+  "schema": "latency_winner_results_v1",
+  "scope": {
+    "excluded": "disk, PNG decode, crop/normalize, R_CTX, geometry, TTC head, detector, tracker, queue and sensor",
+    "measured": "H2D + frozen RGB producers + CUDA synchronization",
+    "precision_gate_applicable": false,
+    "reason": "diagnostic only; no numerical optimization or model change"
+  },
+  "summaries": {
+    "10hz": {
+      "early_half_median_ms": 15.1798,
+      "ge_20ms": 89,
+      "late_half_median_ms": 15.7582,
+      "max_ms": 35.2642,
+      "max_schedule_lateness_ms": 0.209,
+      "mean_ms": 16.696866999999997,
+      "median_ms": 15.45175,
+      "median_schedule_lateness_ms": 0.0013,
+      "n": 600,
+      "p95_ms": 23.144199999999987,
+      "p95_schedule_lateness_ms": 0.0019,
+      "p99_ms": 29.83233299999999,
+      "post_idle_first_ms": 16.4698,
+      "strictly_under_20ms": 511,
+      "telemetry": {
+        "telemetry_after_arm": {
+          "clocks.mem": "14001 MHz",
+          "clocks.sm": "1830 MHz",
+          "driver_version": "591.86",
+          "memory.total": "12227 MiB",
+          "memory.used": "2767 MiB",
+          "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "power.draw": "33.63 W",
+          "pstate": "P0",
+          "temperature.gpu": "77",
+          "utilization.gpu": "7 %"
+        },
+        "telemetry_after_idle": {
+          "clocks.mem": "9001 MHz",
+          "clocks.sm": "247 MHz",
+          "driver_version": "591.86",
+          "memory.total": "12227 MiB",
+          "memory.used": "2149 MiB",
+          "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "power.draw": "21.02 W",
+          "pstate": "P4",
+          "temperature.gpu": "74",
+          "utilization.gpu": "1 %"
+        },
+        "telemetry_before_idle": {
+          "clocks.mem": "9001 MHz",
+          "clocks.sm": "2745 MHz",
+          "driver_version": "591.86",
+          "memory.total": "12227 MiB",
+          "memory.used": "2148 MiB",
+          "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "power.draw": "55.20 W",
+          "pstate": "P4",
+          "temperature.gpu": "78",
+          "utilization.gpu": "13 %"
+        }
+      }
+    },
+    "50hz": {
+      "early_half_median_ms": 68.85114999999999,
+      "ge_20ms": 600,
+      "late_half_median_ms": 67.03145,
+      "max_ms": 167.9304,
+      "max_schedule_lateness_ms": 29696.9495,
+      "mean_ms": 68.2803685,
+      "median_ms": 67.7308,
+      "median_schedule_lateness_ms": 15076.369750000002,
+      "n": 600,
+      "p95_ms": 82.44810999999999,
+      "p95_schedule_lateness_ms": 28142.664404999996,
+      "p99_ms": 95.833654,
+      "post_idle_first_ms": 72.104,
+      "strictly_under_20ms": 0,
+      "telemetry": {
+        "telemetry_after_arm": {
+          "clocks.mem": "9001 MHz",
+          "clocks.sm": "2647 MHz",
+          "driver_version": "591.86",
+          "memory.total": "12227 MiB",
+          "memory.used": "3025 MiB",
+          "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "power.draw": "65.80 W",
+          "pstate": "P4",
+          "temperature.gpu": "85",
+          "utilization.gpu": "6 %"
+        },
+        "telemetry_after_idle": {
+          "clocks.mem": "9001 MHz",
+          "clocks.sm": "2542 MHz",
+          "driver_version": "591.86",
+          "memory.total": "12227 MiB",
+          "memory.used": "3025 MiB",
+          "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "power.draw": "52.49 W",
+          "pstate": "P4",
+          "temperature.gpu": "79",
+          "utilization.gpu": "7 %"
+        },
+        "telemetry_before_idle": {
+          "clocks.mem": "14001 MHz",
+          "clocks.sm": "1830 MHz",
+          "driver_version": "591.86",
+          "memory.total": "12227 MiB",
+          "memory.used": "2767 MiB",
+          "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "power.draw": "33.63 W",
+          "pstate": "P0",
+          "temperature.gpu": "77",
+          "utilization.gpu": "7 %"
+        }
+      }
+    },
+    "consecutive": {
+      "early_half_median_ms": 62.1805,
+      "ge_20ms": 600,
+      "late_half_median_ms": 68.38589999999999,
+      "max_ms": 145.1349,
+      "max_schedule_lateness_ms": 0.0,
+      "mean_ms": 66.20396316666667,
+      "median_ms": 65.31425,
+      "median_schedule_lateness_ms": 0.0,
+      "n": 600,
+      "p95_ms": 80.61946999999998,
+      "p95_schedule_lateness_ms": 0.0,
+      "p99_ms": 100.05960499999999,
+      "post_idle_first_ms": 71.1615,
+      "strictly_under_20ms": 0,
+      "telemetry": {
+        "telemetry_after_arm": {
+          "clocks.mem": "14001 MHz",
+          "clocks.sm": "2655 MHz",
+          "driver_version": "591.86",
+          "memory.total": "12227 MiB",
+          "memory.used": "3025 MiB",
+          "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "power.draw": "69.07 W",
+          "pstate": "P0",
+          "temperature.gpu": "89",
+          "utilization.gpu": "34 %"
+        },
+        "telemetry_after_idle": {
+          "clocks.mem": "9001 MHz",
+          "clocks.sm": "780 MHz",
+          "driver_version": "591.86",
+          "memory.total": "12227 MiB",
+          "memory.used": "2772 MiB",
+          "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "power.draw": "28.94 W",
+          "pstate": "P4",
+          "temperature.gpu": "79",
+          "utilization.gpu": "4 %"
+        },
+        "telemetry_before_idle": {
+          "clocks.mem": "9001 MHz",
+          "clocks.sm": "2242 MHz",
+          "driver_version": "591.86",
+          "memory.total": "12227 MiB",
+          "memory.used": "3025 MiB",
+          "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "power.draw": "60.35 W",
+          "pstate": "P4",
+          "temperature.gpu": "85",
+          "utilization.gpu": "10 %"
+        }
+      }
+    }
+  },
+  "trace_archive": {
+    "name": "traces.zip",
+    "sha256": "8952b7cf3c18eb78c484abbfcf2f9b7a926d75e00e3106a2fff0856c3c9cba2f"
+  },
+  "weights": {
+    "E_A5": "a82e5b65ec9c3d302981438527f2cfccabbbf25c75f574946bd1e9dc97795758",
+    "E_C2F": "2b337dd76bd405c63ac9f96023a82196ee32e8180b86fe0015bfd67f0e2aeb57",
+    "E_CTX_MATCHED": "fec0ca9f2433a913ae1047cd0b47715a1dce39c4c2e4eecb9539f796434d137e",
+    "MODEL_SEAL.json": "cf5f4eac22e572679c77cd0f6a16425f978600597d4be77f0b1e576c226165a4",
+    "OOF_RECIPE.json": "e5ade2e986f30dbe672a13155b45a4288aa069b2b94a474951e4940900f0bd00",
+    "PAIR_E": "ccdd694f5d812a458c396fdb19bbffe439eff78fe38d57a7b288d4a4fd232680",
+    "PAIR_R": "dba94f1ae807d8e84ef68f50c93882a766a92cfc0b9a08da53c30fedbf509bc1",
+    "PHASE_ONLY_EVENT_S7_TRAIN40": "a24bfc72ca7f53a93d53db806b6866c6a5a4b6abde074b5dfec50436b7005408",
+    "R_A5": "3f09a2e06d4ff6aebaa64d8c1a8ccc0ade54eaa25b54bc11700fd70bd9701f29",
+    "R_C2F": "d5fa8fd9ed80df6141c3df8bd2ed8ac013c87e5e5bde7367a3b588c5b09e5a35",
+    "R_CTX": "a19f8188b859dcac7fb0cd4c68d0cd5c5c9a839ad84c0ac7ee1b3d61181d1852",
+    "event_normalizer": "19f9bf704de53a938e955ef1919e51881ec1f9c85c1d3e2cfd54aa6d76045f9f",
+    "rgb_normalizer": "d902dba58dc9738ed268e56fe57291fda1cf0dfb2e03be4da1171668e689bd59"
+  }
+}
