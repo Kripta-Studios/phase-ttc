@@ -200,19 +200,29 @@ La ruta confirmatoria es
 salida `phase_ttc_independent_results_v2` y `scope=confirmatory_session_macro_rte`.
 `score_sealed` v1 se conserva solo por compatibilidad con recibos de desarrollo.
 
-1. Verificar hashes de medios y artefactos.
-2. Ejecutar los tres modos (`supplied_immediate`, `supplied_delayed_50ms`,
+1. Antes de predecir, producir un recibo canónico
+   `phase_ttc_confirmatory_freeze_v1`, con estado `APPROVED`, que contenga el SHA-256
+   del manifest aprobado —calculado fuera del sello de predicciones—, la lista no
+   vacía de modelos esperados y las huellas de detector, tracker/asociación, política
+   temporal y evaluador. El sello debe enlazar el SHA-256 canónico de este recibo.
+   `score_sealed_confirmatory` exige el recibo esperado, lo valida contra el sello y
+   rechaza cualquier alteración o dependencia ausente.
+2. Verificar hashes de medios y artefactos.
+3. Ejecutar los tres modos (`supplied_immediate`, `supplied_delayed_50ms`,
    `detector_real`) en todas las ofertas y guardar fallos explícitos.
-3. Crear `predictions.seal.json` con hashes por fragmento y hash raíz.
-4. Un proceso distinto, sin acceso a pesos ni configuración de ajuste, construye los
+   Cada fila contiene exactamente una predicción o un fallo con motivo no vacío.
+4. Crear `predictions.seal.json` con hashes por fragmento y hash raíz.
+5. Un proceso distinto, sin acceso a pesos ni configuración de ajuste, construye los
    bytes de verdad v2, verifica el sello y registra el SHA-256 calculado sobre esos
    bytes reales; la ruta confirmatoria no acepta una huella declarada por el llamador.
-5. Calcular una sola vez RTE macro por sesión y remuestrear sesiones completas. La
+6. Calcular una sola vez RTE macro por sesión y remuestrear sesiones completas. La
    cobertura operacional usa todas las ofertas elegibles y no depende de TTC finito.
    La regresión usa solo `regression_eligible`; `censored_near_zero_speed` y
    `truth_ineligible` se cuentan aparte. El error primario usa soporte común de
-   regresión entre los tres modos.
-6. Aplicar la regla vigente: margen práctico de 3 puntos de RTE y objetivo de
+   regresión entre los tres modos. La salida reconcilia `offered` en una tabla cruzada
+   de elegibilidad operacional por estado de verdad; ambas marginales deben sumar el
+   mismo denominador o la evaluación falla.
+7. Aplicar la regla vigente: margen práctico de 3 puntos de RTE y objetivo de
    semianchura 2 puntos. Informar aproximación y alejamiento por separado.
 
 Cualquier cambio posterior a la apertura convierte el resultado en desarrollo y exige

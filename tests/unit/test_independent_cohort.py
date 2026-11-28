@@ -262,6 +262,35 @@ def _confirmatory_rows(
         model_sha256="2" * 64,
         evaluator_sha256="3" * 64,
         delay_policy_sha256="4" * 64,
+        freeze_receipt=_freeze_receipt(),
+    )
+
+
+def _freeze_receipt() -> dict[str, object]:
+    return {
+        "schema": "phase_ttc_confirmatory_freeze_v1",
+        "status": "APPROVED",
+        "approved_manifest_sha256": "1" * 64,
+        "model_sha256s": ["2" * 64, "6" * 64],
+        "detector_sha256": "7" * 64,
+        "tracker_association_sha256": "8" * 64,
+        "policy_sha256": "4" * 64,
+        "evaluator_sha256": "3" * 64,
+    }
+
+
+def _confirmatory_score(
+    payload: bytes,
+    receipt: dict[str, object],
+    truths: bytes,
+    **kwargs: object,
+) -> dict[str, object]:
+    return evaluator.score_sealed_confirmatory(
+        payload,
+        receipt,
+        truths,
+        expected_freeze_receipt=_freeze_receipt(),
+        **kwargs,
     )
 
 
@@ -299,10 +328,10 @@ def test_confirmatory_scoring_hashes_the_actual_truth_bytes() -> None:
     compact = _truth_bytes(rows)
     indented = _truth_bytes(rows, indent=2)
 
-    compact_result = evaluator.score_sealed_confirmatory(
+    compact_result = _confirmatory_score(
         payload, receipt, compact, bootstrap_replicates=32, bootstrap_seed=7
     )
-    indented_result = evaluator.score_sealed_confirmatory(
+    indented_result = _confirmatory_score(
         payload, receipt, indented, bootstrap_replicates=32, bootstrap_seed=7
     )
 
@@ -329,7 +358,7 @@ def test_confirmatory_scoring_uses_session_macro_rte_and_session_bootstrap() -> 
         ]
     )
 
-    result = evaluator.score_sealed_confirmatory(
+    result = _confirmatory_score(
         payload, receipt, truths, bootstrap_replicates=1_000, bootstrap_seed=11
     )
 
@@ -361,16 +390,37 @@ def test_confirmatory_scoring_separates_operational_coverage_from_censored_regre
         ]
     )
 
-    result = evaluator.score_sealed_confirmatory(
+    result = _confirmatory_score(
         payload, receipt, truths, bootstrap_replicates=32, bootstrap_seed=3
     )
 
     assert result["population"] == {
         "offered_queries": 2,
         "operationally_eligible_queries": 2,
+        "operationally_ineligible_queries": 0,
         "regression_eligible_queries": 1,
         "censored_queries": 1,
         "truth_ineligible_queries": 0,
+        "operational_regression_eligible_queries": 1,
+        "operational_censored_queries": 1,
+        "operational": {"eligible": 2, "ineligible": 0},
+        "truth": {
+            "regression_eligible": 1,
+            "censored_near_zero_speed": 1,
+            "truth_ineligible": 0,
+        },
+        "operational_by_truth": {
+            "eligible": {
+                "regression_eligible": 1,
+                "censored_near_zero_speed": 1,
+                "truth_ineligible": 0,
+            },
+            "ineligible": {
+                "regression_eligible": 0,
+                "censored_near_zero_speed": 0,
+                "truth_ineligible": 0,
+            },
+        },
         "occlusion": {"not_occluded": 1, "occluded": 1},
         "saturation": {"not_saturated": 1, "saturated": 1},
     }
@@ -391,7 +441,7 @@ def test_confirmatory_scoring_rejects_truth_population_or_eligibility_mismatch()
     payload, receipt = _confirmatory_rows([("q1", "s1", 2.0), ("q2", "s1", 2.0)])
     missing = _truth_bytes([_truth_row("q1", "s1", "regression_eligible", 2.5)])
     with pytest.raises(ValueError, match="exact query population"):
-        evaluator.score_sealed_confirmatory(payload, receipt, missing)
+        _confirmatory_score(payload, receipt, missing)
 
     mislabeled = _truth_bytes(
         [
@@ -400,7 +450,87 @@ def test_confirmatory_scoring_rejects_truth_population_or_eligibility_mismatch()
         ]
     )
     with pytest.raises(ValueError, match="must not carry TTC"):
-        evaluator.score_sealed_confirmatory(payload, receipt, mislabeled)
+        _confirmatory_score(payload, receipt, mislabeled)
+
+
+def test_confirmatory_scoring_requires_exact_independent_freeze_receipt() -> None:
+    payload, receipt = _confirmatory_rows([("q1", "s1", 2.0)])
+    truths = _truth_bytes([_truth_row("q1", "s1", "regression_eligible", 2.5)])
+
+    with pytest.raises(TypeError, match="expected_freeze_receipt"):
+        evaluator.score_sealed_confirmatory(payload, receipt, truths)
+
+    tampered = _freeze_receipt()
+    tampered["detector_sha256"] = "9" * 64
+    with pytest.raises(ValueError, match="freeze receipt"):
+        evaluator.score_sealed_confirmatory(
+            payload, receipt, truths, expected_freeze_receipt=tampered
+        )
+
+    incomplete = _freeze_receipt()
+    incomplete.pop("tracker_association_sha256")
+    with pytest.raises(ValueError, match="tracker_association_sha256"):
+        evaluator.score_sealed_confirmatory(
+            payload, receipt, truths, expected_freeze_receipt=incomplete
+        )
+
+
+@pytest.mark.parametrize(
+    ("prediction", "failure"),
+    [(2.0, "insufficient_history"), (None, None), (None, "")],
+)
+def test_confirmatory_scoring_rejects_ambiguous_prediction_rows(
+    prediction: float | None, failure: str | None
+) -> None:
+    payload, receipt = _confirmatory_rows([("q1", "s1", 2.0)])
+    document = json.loads(payload)
+    document["rows"][0]["prediction_ttc_s"] = prediction
+    document["rows"][0]["failure"] = failure
+    tampered_payload = json.dumps(
+        document, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode()
+    receipt["prediction_sha256"] = hashlib.sha256(tampered_payload).hexdigest()
+    truths = _truth_bytes([_truth_row("q1", "s1", "regression_eligible", 2.5)])
+
+    with pytest.raises(ValueError, match="prediction row"):
+        _confirmatory_score(tampered_payload, receipt, truths)
+
+
+def test_confirmatory_population_reconciles_truth_and_operational_denominators() -> None:
+    payload, receipt = _confirmatory_rows([("q1", "s1", 2.0), ("q2", "s1", 2.0), ("q3", "s2", 2.0)])
+    document = json.loads(payload)
+    for row in document["rows"]:
+        if row["query_id"] == "q3":
+            row["eligible"] = False
+    payload = json.dumps(document, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    receipt["prediction_sha256"] = hashlib.sha256(payload).hexdigest()
+    truths = _truth_bytes(
+        [
+            _truth_row("q1", "s1", "regression_eligible", 2.5),
+            _truth_row("q2", "s1", "censored_near_zero_speed", None),
+            _truth_row("q3", "s2", "truth_ineligible", None),
+        ]
+    )
+
+    population = _confirmatory_score(payload, receipt, truths)["population"]
+    assert population["operational"] == {"eligible": 2, "ineligible": 1}
+    assert population["truth"] == {
+        "regression_eligible": 1,
+        "censored_near_zero_speed": 1,
+        "truth_ineligible": 1,
+    }
+    assert population["operational_by_truth"] == {
+        "eligible": {
+            "regression_eligible": 1,
+            "censored_near_zero_speed": 1,
+            "truth_ineligible": 0,
+        },
+        "ineligible": {
+            "regression_eligible": 0,
+            "censored_near_zero_speed": 0,
+            "truth_ineligible": 1,
+        },
+    }
 
 
 def test_fcwd_audit_preserves_630_597_33_and_content_failures() -> None:

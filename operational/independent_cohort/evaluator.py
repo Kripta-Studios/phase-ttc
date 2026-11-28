@@ -150,6 +150,65 @@ def _require_sha256(value: object, label: str) -> str:
     return text
 
 
+def _canonical_sha256(document: Mapping[str, Any]) -> str:
+    payload = json.dumps(document, sort_keys=True, separators=(",", ":"), allow_nan=False).encode(
+        "utf-8"
+    )
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _validate_confirmatory_freeze(
+    receipt: Mapping[str, Any],
+    *,
+    manifest_sha256: str | None = None,
+    model_sha256: str | None = None,
+    evaluator_sha256: str | None = None,
+    policy_sha256: str | None = None,
+) -> str:
+    """Validate and canonically hash the independently approved v2 freeze receipt."""
+    if (
+        receipt.get("schema") != "phase_ttc_confirmatory_freeze_v1"
+        or receipt.get("status") != "APPROVED"
+    ):
+        raise ValueError("confirmatory freeze receipt is not approved")
+    approved_manifest = _require_sha256(
+        receipt.get("approved_manifest_sha256"),
+        "freeze_receipt.approved_manifest_sha256",
+    )
+    models = receipt.get("model_sha256s")
+    if (
+        not isinstance(models, list)
+        or not models
+        or any(not isinstance(value, str) for value in models)
+    ):
+        raise ValueError("freeze_receipt.model_sha256s must be a nonempty list")
+    model_hashes = [
+        _require_sha256(value, f"freeze_receipt.model_sha256s[{index}]")
+        for index, value in enumerate(models)
+    ]
+    if len(set(model_hashes)) != len(model_hashes):
+        raise ValueError("freeze_receipt.model_sha256s contains duplicates")
+    detector = _require_sha256(receipt.get("detector_sha256"), "freeze_receipt.detector_sha256")
+    tracker = _require_sha256(
+        receipt.get("tracker_association_sha256"),
+        "freeze_receipt.tracker_association_sha256",
+    )
+    evaluator = _require_sha256(receipt.get("evaluator_sha256"), "freeze_receipt.evaluator_sha256")
+    policy = _require_sha256(receipt.get("policy_sha256"), "freeze_receipt.policy_sha256")
+    # Reading the fields above is intentional: detector/tracker have no legacy v1
+    # counterparts, so the freeze hash is what binds them to the prediction seal.
+    _ = detector, tracker
+    if manifest_sha256 is not None and approved_manifest != manifest_sha256:
+        raise ValueError("freeze receipt approved manifest differs from prediction seal")
+    if model_sha256 is not None and model_sha256 not in model_hashes:
+        raise ValueError("prediction model is absent from freeze receipt")
+    if evaluator_sha256 is not None and evaluator != evaluator_sha256:
+        raise ValueError("freeze receipt evaluator differs from prediction seal")
+    if policy_sha256 is not None and policy != policy_sha256:
+        raise ValueError("freeze receipt policy differs from prediction seal")
+    return _canonical_sha256(receipt)
+
+
 def _validate_sealed_row_clock(row: Mapping[str, Any]) -> None:
     """Require the sealed effective clock to match its policy and precede the query."""
     count = int(row["box_count"])
@@ -182,6 +241,7 @@ def seal_predictions(
     model_sha256: str,
     evaluator_sha256: str,
     delay_policy_sha256: str,
+    freeze_receipt: Mapping[str, Any] | None = None,
 ) -> tuple[bytes, dict[str, Any]]:
     """Serialize target-free rows and bind them to the frozen inference dependencies."""
     ordered = sorted(
@@ -196,17 +256,29 @@ def seal_predictions(
         separators=(",", ":"),
         allow_nan=False,
     ).encode("utf-8")
+    manifest_digest = _require_sha256(manifest_sha256, "manifest_sha256")
+    model_digest = _require_sha256(model_sha256, "model_sha256")
+    evaluator_digest = _require_sha256(evaluator_sha256, "evaluator_sha256")
+    policy_digest = _require_sha256(delay_policy_sha256, "delay_policy_sha256")
     receipt = {
         "schema": "phase_ttc_independent_prediction_seal_v1",
         "status": "COMPLETE",
         "sealed_utc": datetime.now(UTC).isoformat(),
         "prediction_sha256": hashlib.sha256(payload).hexdigest(),
-        "manifest_sha256": _require_sha256(manifest_sha256, "manifest_sha256"),
-        "model_sha256": _require_sha256(model_sha256, "model_sha256"),
-        "evaluator_sha256": _require_sha256(evaluator_sha256, "evaluator_sha256"),
-        "delay_policy_sha256": _require_sha256(delay_policy_sha256, "delay_policy_sha256"),
+        "manifest_sha256": manifest_digest,
+        "model_sha256": model_digest,
+        "evaluator_sha256": evaluator_digest,
+        "delay_policy_sha256": policy_digest,
         "targets_read": False,
     }
+    if freeze_receipt is not None:
+        receipt["freeze_receipt_sha256"] = _validate_confirmatory_freeze(
+            freeze_receipt,
+            manifest_sha256=manifest_digest,
+            model_sha256=model_digest,
+            evaluator_sha256=evaluator_digest,
+            policy_sha256=policy_digest,
+        )
     return payload, receipt
 
 
@@ -333,6 +405,27 @@ def _confirmatory_prediction_index(
     return str(seal_receipt["prediction_sha256"]), by_mode
 
 
+def _validate_confirmatory_rows(
+    by_mode: Mapping[str, Mapping[str, Mapping[str, Any]]],
+) -> None:
+    """Reject ambiguous outcomes before any confirmatory metric is computed."""
+    for mode, rows in by_mode.items():
+        for query_id, row in rows.items():
+            prediction = row.get("prediction_ttc_s")
+            failure = row.get("failure")
+            if prediction is None:
+                if not isinstance(failure, str) or not failure.strip():
+                    raise ValueError(
+                        f"prediction row {query_id}/{mode} is absent without a failure reason"
+                    )
+            elif failure is not None:
+                raise ValueError(
+                    f"prediction row {query_id}/{mode} has both prediction and failure"
+                )
+            elif not math.isfinite(float(prediction)):
+                raise ValueError(f"prediction row {query_id}/{mode} is nonfinite")
+
+
 def _parse_confirmatory_truth(
     truth_payload: bytes,
     query_ids: set[str],
@@ -444,6 +537,7 @@ def score_sealed_confirmatory(
     seal_receipt: Mapping[str, Any],
     truth_payload: bytes,
     *,
+    expected_freeze_receipt: Mapping[str, Any],
     bootstrap_replicates: int = 10_000,
     bootstrap_seed: int = 20261128,
 ) -> dict[str, Any]:
@@ -453,7 +547,28 @@ def score_sealed_confirmatory(
     target-independent; regression eligibility and near-zero-speed censoring come from the
     exact truth payload and are reported separately.
     """
+    freeze_sha256 = _validate_confirmatory_freeze(
+        expected_freeze_receipt,
+        manifest_sha256=_require_sha256(
+            seal_receipt.get("manifest_sha256"), "seal_receipt.manifest_sha256"
+        ),
+        model_sha256=_require_sha256(seal_receipt.get("model_sha256"), "seal_receipt.model_sha256"),
+        evaluator_sha256=_require_sha256(
+            seal_receipt.get("evaluator_sha256"), "seal_receipt.evaluator_sha256"
+        ),
+        policy_sha256=_require_sha256(
+            seal_receipt.get("delay_policy_sha256"),
+            "seal_receipt.delay_policy_sha256",
+        ),
+    )
+    sealed_freeze_sha256 = _require_sha256(
+        seal_receipt.get("freeze_receipt_sha256"),
+        "seal_receipt.freeze_receipt_sha256",
+    )
+    if freeze_sha256 != sealed_freeze_sha256:
+        raise ValueError("expected freeze receipt does not match prediction seal")
     prediction_sha256, by_mode = _confirmatory_prediction_index(payload, seal_receipt)
+    _validate_confirmatory_rows(by_mode)
     query_ids = set(by_mode[BOX_MODES[0]])
     truths = _parse_confirmatory_truth(truth_payload, query_ids, by_mode)
     operationally_eligible = {
@@ -469,9 +584,13 @@ def score_sealed_confirmatory(
         for query_id in operationally_eligible
         if truths[query_id]["eligibility"] == "censored_near_zero_speed"
     }
-    truth_ineligible = {
-        query_id for query_id in query_ids if truths[query_id]["eligibility"] == "truth_ineligible"
-    }
+    truth_categories = (
+        "regression_eligible",
+        "censored_near_zero_speed",
+        "truth_ineligible",
+    )
+    truth_counts = Counter(str(truths[query_id]["eligibility"]) for query_id in query_ids)
+    operationally_ineligible = query_ids - operationally_eligible
     emitted = {
         mode: {
             query_id
@@ -522,12 +641,37 @@ def score_sealed_confirmatory(
             },
             "failures": dict(sorted(failures.items())),
         }
+    operational_by_truth = {
+        label: {
+            category: sum(
+                1 for query_id in population_ids if truths[query_id]["eligibility"] == category
+            )
+            for category in truth_categories
+        }
+        for label, population_ids in (
+            ("eligible", operationally_eligible),
+            ("ineligible", operationally_ineligible),
+        )
+    }
+    if sum(truth_counts.values()) != len(query_ids) or sum(
+        sum(counts.values()) for counts in operational_by_truth.values()
+    ) != len(query_ids):
+        raise ValueError("truth and operational denominators do not reconcile")
     population = {
         "offered_queries": len(query_ids),
         "operationally_eligible_queries": len(operationally_eligible),
-        "regression_eligible_queries": len(regression_eligible),
-        "censored_queries": len(censored),
-        "truth_ineligible_queries": len(truth_ineligible),
+        "operationally_ineligible_queries": len(operationally_ineligible),
+        "regression_eligible_queries": truth_counts["regression_eligible"],
+        "censored_queries": truth_counts["censored_near_zero_speed"],
+        "truth_ineligible_queries": truth_counts["truth_ineligible"],
+        "operational_regression_eligible_queries": len(regression_eligible),
+        "operational_censored_queries": len(censored),
+        "operational": {
+            "eligible": len(operationally_eligible),
+            "ineligible": len(operationally_ineligible),
+        },
+        "truth": {category: truth_counts[category] for category in truth_categories},
+        "operational_by_truth": operational_by_truth,
         "occlusion": dict(
             sorted(Counter(str(row["occlusion"]) for row in truths.values()).items())
         ),
@@ -540,6 +684,7 @@ def score_sealed_confirmatory(
         "scope": "confirmatory_session_macro_rte",
         "prediction_sha256": prediction_sha256,
         "prediction_seal": dict(seal_receipt),
+        "freeze_receipt_sha256": freeze_sha256,
         "truth_payload_sha256": hashlib.sha256(truth_payload).hexdigest(),
         "population": population,
         "common_regression_support_queries": len(common),
