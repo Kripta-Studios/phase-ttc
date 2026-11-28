@@ -3,6 +3,18 @@
   "protocol_id": "PHASE_TTC_WP7_PARTITION_V1_20261128",
   "status": "frozen_before_detector_training",
   "population": "eAP TRAIN40 sequence identities only",
+  "identity_sources": [
+    {
+      "path": "docs/sota_20261121/matched_outer/PROTOCOL.json",
+      "sha256": "c5a6260e033760909834dcc32ffe3bbefda480087c640f4fc8198c1785a76508",
+      "field": "outer_design.fold_0..fold_4"
+    },
+    {
+      "path": "docs/sota_20261121/per_object_events/predictions.json",
+      "sha256": "bb319566a37e04d78a918729eeb2bd97091ccefda914c72749b4ff62ae0ef5d8",
+      "field": "schedule keys only"
+    }
+  ],
   "selection": {
     "namespace": "PHASE_TTC_WP7_PARTITION_V1_20261128:sealed-rank",
     "rule": "Exclude the 12 historical pilot IDs from sealed eligibility; rank every remaining ID by SHA256(namespace + NUL + sequence_id), then take the first 8.",
@@ -121,5 +133,5 @@
     "claim_boundary": "This internal holdout is not a new independent cohort and cannot establish external generalization."
   },
   "regenerate": "python -m operational.detector.partition --output <path>",
-  "manifest_sha256": "57ce28868f98bf4faacbdc8fd08e9a762c6ca8c098e26d87bff58ffe6097fc1b"
+  "manifest_sha256": "8eb462f73857c38f21378e46d52b50e0b99d0d92a95d6450bb022b2793f231aa"
 }

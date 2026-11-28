@@ -17,6 +17,8 @@ from operational.detector.partition import (
 ROOT = Path(__file__).resolve().parents[2]
 VERSIONED_MANIFEST = ROOT / "docs/sota_20261121/detector/PARTITION.json"
 SOURCE = ROOT / "operational/detector/partition.py"
+TRAIN40_ID_SOURCE = ROOT / "docs/sota_20261121/matched_outer/PROTOCOL.json"
+PILOT_ID_SOURCE = ROOT / "docs/sota_20261121/per_object_events/predictions.json"
 
 
 def test_partition_is_deterministic_under_input_reordering() -> None:
@@ -26,6 +28,19 @@ def test_partition_is_deterministic_under_input_reordering() -> None:
     )
 
     assert forward == reverse
+
+
+def test_embedded_ids_equal_the_archived_identity_fields() -> None:
+    outer = json.loads(TRAIN40_ID_SOURCE.read_text(encoding="utf-8"))["outer_design"]
+    archived_universe = {
+        sequence_id
+        for fold in range(outer["folds"])
+        for sequence_id in outer[f"fold_{fold}"]
+    }
+    pilot_schedule = json.loads(PILOT_ID_SOURCE.read_text(encoding="utf-8"))["schedule"]
+
+    assert set(TRAIN40_SEQUENCE_IDS) == archived_universe
+    assert set(PILOT_SEQUENCE_IDS) == set(pilot_schedule)
 
 
 def test_partition_is_disjoint_exhaustive_32_8_and_keeps_pilot_in_development() -> None:
@@ -60,6 +75,18 @@ def test_versioned_manifest_is_exact_regeneration_and_self_validates() -> None:
     actual = json.loads(VERSIONED_MANIFEST.read_text(encoding="utf-8"))
 
     assert actual == expected
+    assert actual["identity_sources"] == [
+        {
+            "path": "docs/sota_20261121/matched_outer/PROTOCOL.json",
+            "sha256": "c5a6260e033760909834dcc32ffe3bbefda480087c640f4fc8198c1785a76508",
+            "field": "outer_design.fold_0..fold_4",
+        },
+        {
+            "path": "docs/sota_20261121/per_object_events/predictions.json",
+            "sha256": "bb319566a37e04d78a918729eeb2bd97091ccefda914c72749b4ff62ae0ef5d8",
+            "field": "schedule keys only",
+        },
+    ]
     validate_manifest(actual)
 
 

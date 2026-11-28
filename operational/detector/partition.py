@@ -131,6 +131,18 @@ def build_manifest() -> dict[str, Any]:
         "protocol_id": PROTOCOL_ID,
         "status": "frozen_before_detector_training",
         "population": "eAP TRAIN40 sequence identities only",
+        "identity_sources": [
+            {
+                "path": "docs/sota_20261121/matched_outer/PROTOCOL.json",
+                "sha256": "c5a6260e033760909834dcc32ffe3bbefda480087c640f4fc8198c1785a76508",
+                "field": "outer_design.fold_0..fold_4",
+            },
+            {
+                "path": "docs/sota_20261121/per_object_events/predictions.json",
+                "sha256": "bb319566a37e04d78a918729eeb2bd97091ccefda914c72749b4ff62ae0ef5d8",
+                "field": "schedule keys only",
+            },
+        ],
         "selection": {
             "namespace": RANK_NAMESPACE,
             "rule": (

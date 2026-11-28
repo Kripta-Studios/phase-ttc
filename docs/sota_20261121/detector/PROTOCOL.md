@@ -21,9 +21,11 @@ históricamente expuesta.
 La construcción usa exclusivamente:
 
 1. los 40 `sequence_id` ya congelados en
-   `docs/sota_20261121/matched_outer/PROTOCOL.json`;
+   `docs/sota_20261121/matched_outer/PROTOCOL.json`, SHA-256
+   `c5a6260e033760909834dcc32ffe3bbefda480087c640f4fc8198c1785a76508`;
 2. los 12 `sequence_id` del calendario ya sellado del piloto de
-   `docs/sota_20261121/per_object_events/`.
+   `docs/sota_20261121/per_object_events/predictions.json`, SHA-256
+   `bb319566a37e04d78a918729eeb2bd97091ccefda914c72749b4ff62ae0ef5d8`.
 
 No se usa ningún atributo del contenido, escenario, número de objetos, duración, target,
 imagen o stream. La implementación no importa librerías de acceso a datos.
@@ -102,3 +104,8 @@ La regeneración debe ser JSON-equivalente a `PARTITION.json` y conservar su
 `manifest_sha256`. La prueba comprueba determinismo, disjunción, exhaustividad, tamaños,
 inclusión de las doce secuencias del piloto, validación del manifest y ausencia de dependencias
 de datasets o medios en el constructor.
+
+La prueba también extrae exclusivamente los campos de identidad archivados
+`outer_design.fold_0..fold_4` y las claves de `schedule`, y exige igualdad exacta con las
+listas embebidas. Cualquier cambio de bytes en esas fuentes requiere una nueva identidad de
+protocolo; no se sustituuyen silenciosamente las huellas.
