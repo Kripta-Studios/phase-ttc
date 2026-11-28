@@ -42,6 +42,7 @@ from e_jepa_ttc.data.garlttc_lhr_cache import (  # noqa: E402  # noqa: E402
     _atomic_torch_save,
     _cache_row_identity,
     _init_cache_worker,
+    _MaskReader,
     _materialize_cache_worker,
     _materialize_row,
     _RGBTarReader,
@@ -265,6 +266,7 @@ def _materialize_records(
             eap_root=eap_root,
         )
         rgb_reader = _RGBTarReader(eap_root) if config.include_rgb else None
+        mask_reader = _MaskReader(eap_root) if config.include_masks else None
         results = []
         for order, row, first_timestamp in tasks:
             try:
@@ -274,6 +276,7 @@ def _materialize_records(
                     config=config,
                     event_readers=event_readers,
                     rgb_reader=rgb_reader,
+                    mask_reader=mask_reader,
                     calibration=calibration,
                     first_track_timestamp_us=first_timestamp,
                 )

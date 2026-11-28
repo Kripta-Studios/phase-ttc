@@ -1,18 +1,40 @@
 from __future__ import annotations
 
 from pathlib import Path
+from unittest.mock import patch
 
 import pandas as pd
 import pytest
 
 from e_jepa_ttc.data.garlttc_lhr_cache import GarlTTCLHRCacheConfig
 from scripts.materialize_garlttc_rotating_cache import (
+    _materialize_records,
     _planned_storage_bytes,
     _validate_plan,
     execute_rotating_cache,
     identity_hash,
     partition_selected_rows,
 )
+
+
+@pytest.mark.parametrize("include_masks", [False, True])
+def test_single_worker_passes_configured_mask_reader(tmp_path: Path, include_masks: bool) -> None:
+    config = GarlTTCLHRCacheConfig(include_rgb=False, include_masks=include_masks)
+    rows = [{"sequence_id": "a", "track_id": 1, "timestamp_us": 123}]
+    with patch(
+        "scripts.materialize_garlttc_rotating_cache._materialize_row",
+        autospec=True,
+        return_value={"sample_token": "a-1"},
+    ) as materialize:
+        records, errors = _materialize_records(
+            rows, eap_root=tmp_path, config=config, first_track_lookup={}, workers=1
+        )
+    assert (records, errors) == ([{"sample_token": "a-1"}], {})
+    reader = materialize.call_args.kwargs["mask_reader"]
+    if include_masks:
+        assert reader.root == tmp_path
+    else:
+        assert reader is None
 
 
 def _frame() -> pd.DataFrame:
