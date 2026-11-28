@@ -63,9 +63,13 @@ histórico `1016512`.
 Una variante preparada no se convierte en subida por tener ZIP o recibo. Se
 mantiene con estado `preparado, no subido` hasta que exista evidencia del acto de
 subida; los archivos de paquete, `prediction_result.zip` y `scoring_result.zip`
-de una misma submission tampoco cuentan como tres envíos. La confirmación del
-propietario del 2026-11-21 mantiene el total en dos (`1016512`, `1058935`) y A
-solo-cajas fuera de ese total. El índice P1 está en
+de una misma submission tampoco cuentan como tres envíos. El historial de la cuenta
+del 21 de noviembre documenta tres envíos puntuados, `1016512`, `1058935` y
+`1063261`. Para el tercero, el propietario identificó el ZIP local y el archivo de
+puntuación acredita el resultado. La última clasificación pública archivada es del
+18 de noviembre. Véanse el [registro acumulado](../sota_20261118/SUBMISSION_LEDGER.md)
+y el [registro del tercer envío](../sota_20261118/leaderboard/submission_1063261/RECORD.json).
+El índice P1 está en
 [`docs/sota_20261121/lineage`](../sota_20261121/lineage/README.md).
 
 ### 4. La puntuación del leaderboard nunca selecciona recetas

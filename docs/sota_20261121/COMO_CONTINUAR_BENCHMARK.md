@@ -76,6 +76,7 @@ RGB + geometría tarda 28,8 ms de mediana en cómputo aislado y no entregó ning
 |---|---|
 | Estado actual | Primer puesto en GarlTTC Test con regiones suministradas, a fecha de la clasificación archivada |
 | Paso 1 favorable | PHASE supera a Garl-TTC con la misma historia de cajas en pliegues exteriores completos |
-| Paso 1 nulo o adverso | La ventaja procede de usar la historia de cajas, no de la arquitectura |
+| Paso 1 con intervalo que incluye cero | La diferencia entre productores sigue sin resolverse a la precisión medida |
+| Paso 1 con intervalo completamente positivo | Garl RGB obtiene menor MiD que PHASE RGB con la misma información en los pliegues evaluados |
 | Paso 4 favorable | El resultado se transfiere a sesiones ajenas al diseño |
 | Paso 5 favorable | Cumple el plazo de 20 ms en el hardware medido |
