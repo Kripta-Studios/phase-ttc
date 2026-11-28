@@ -3,6 +3,8 @@
 # Preserve the exact result bytes bound by the 28 November measurement receipts.
 docs/sota_20261121/box_tolerance/RESULTS.json -text whitespace=cr-at-eol
 docs/sota_20261121/box_tolerance/CURVES.csv -text whitespace=cr-at-eol
+docs/sota_20261121/box_tolerance/FOLLOWUP_RESULTS.json -text whitespace=cr-at-eol
+docs/sota_20261121/detector/PARTITION.json -text whitespace=cr-at-eol
 docs/sota_20261121/head_ideas/RESULTS.json -text whitespace=cr-at-eol
 docs/sota_20261121/head_ideas/REPORT.md -text whitespace=cr-at-eol
 docs/sota_20261121/latency_winner/RESULTS.json -text whitespace=cr-at-eol
