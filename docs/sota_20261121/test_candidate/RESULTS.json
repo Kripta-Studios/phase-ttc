@@ -1,0 +1,622 @@
+{
+  "baseline_score": {
+    "FRc": 0.0,
+    "FRl": 0.0,
+    "FRn": 0.0,
+    "FRs": 0.0,
+    "MiDc": 50.29964894661987,
+    "MiDl": 34.04697959970745,
+    "MiDn": 33.58534482575344,
+    "MiDs": 29.99514669930882,
+    "failed_rate": 0.0,
+    "invalid_mid": 0.0,
+    "mean_MiD": 34.531022639339746,
+    "n_c": 9741.0,
+    "n_l": 17709.0,
+    "n_n": 37043.0,
+    "n_s": 24251.0,
+    "num_samples": 88744.0,
+    "overall_MiD": 40.91160092564867
+  },
+  "candidate": "RGB_ROBUST_CS_GATE",
+  "candidate_score": {
+    "FRc": 0.0,
+    "FRl": 0.005646846236376983,
+    "FRn": 0.0,
+    "FRs": 0.0,
+    "MiDc": 48.043794614468844,
+    "MiDl": 34.130787203024155,
+    "MiDn": 32.28005530700797,
+    "MiDs": 29.212979859431467,
+    "failed_rate": 0.0011268367438925448,
+    "invalid_mid": 0.0,
+    "mean_MiD": 33.54154396045327,
+    "n_c": 9741.0,
+    "n_l": 17709.0,
+    "n_n": 37043.0,
+    "n_s": 24251.0,
+    "num_samples": 88744.0,
+    "overall_MiD": 39.42687551606708
+  },
+  "comparator": "RGB_GEO_BAND",
+  "contrasts": {
+    "ALL": {
+      "band_ci95": {
+        "c": [
+          -3.0286953184508043,
+          -1.5009002518535204
+        ],
+        "l": [
+          -0.9419690959796191,
+          1.4310704676986186
+        ],
+        "n": [
+          -2.3057303275314656,
+          -0.12015960120832642
+        ],
+        "s": [
+          -1.1475782825255867,
+          -0.47641240051700223
+        ]
+      },
+      "band_point": {
+        "c": -2.2558543321510207,
+        "l": 0.08380760331671494,
+        "n": -1.3052895187454725,
+        "s": -0.7821668398773554
+      },
+      "ci95": [
+        -1.9102323359905358,
+        -1.0536422286069014
+      ],
+      "point": -1.4847254095815927,
+      "replicates": 10000,
+      "rows": 88744,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "BAND_c": {
+      "band_ci95": {
+        "c": [
+          -3.0286953184508043,
+          -1.5009002518535204
+        ],
+        "l": [
+          null,
+          null
+        ],
+        "n": [
+          null,
+          null
+        ],
+        "s": [
+          null,
+          null
+        ]
+      },
+      "band_point": {
+        "c": -2.2558543321510207,
+        "l": null,
+        "n": null,
+        "s": null
+      },
+      "ci95": [
+        -3.0286953184508043,
+        -1.5009002518535204
+      ],
+      "point": -2.2558543321510207,
+      "replicates": 10000,
+      "rows": 9741,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "BAND_l": {
+      "band_ci95": {
+        "c": [
+          null,
+          null
+        ],
+        "l": [
+          -0.9419690959796191,
+          1.4310704676986186
+        ],
+        "n": [
+          null,
+          null
+        ],
+        "s": [
+          null,
+          null
+        ]
+      },
+      "band_point": {
+        "c": null,
+        "l": 0.08380760331671494,
+        "n": null,
+        "s": null
+      },
+      "ci95": [
+        -0.9419690959796191,
+        1.4310704676986186
+      ],
+      "point": 0.08380760331671494,
+      "replicates": 10000,
+      "rows": 17709,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "BAND_n": {
+      "band_ci95": {
+        "c": [
+          null,
+          null
+        ],
+        "l": [
+          null,
+          null
+        ],
+        "n": [
+          -2.3057303275314656,
+          -0.12015960120832642
+        ],
+        "s": [
+          null,
+          null
+        ]
+      },
+      "band_point": {
+        "c": null,
+        "l": null,
+        "n": -1.3052895187454725,
+        "s": null
+      },
+      "ci95": [
+        -2.3057303275314656,
+        -0.12015960120832642
+      ],
+      "point": -1.3052895187454723,
+      "replicates": 10000,
+      "rows": 37043,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "BAND_s": {
+      "band_ci95": {
+        "c": [
+          null,
+          null
+        ],
+        "l": [
+          null,
+          null
+        ],
+        "n": [
+          null,
+          null
+        ],
+        "s": [
+          -1.1475782825255867,
+          -0.47641240051700223
+        ]
+      },
+      "band_point": {
+        "c": null,
+        "l": null,
+        "n": null,
+        "s": -0.7821668398773554
+      },
+      "ci95": [
+        -1.1475782825255867,
+        -0.4764124005170022
+      ],
+      "point": -0.7821668398773554,
+      "replicates": 10000,
+      "rows": 24251,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "DIFFICULT": {
+      "band_ci95": {
+        "c": [
+          -9.767930319669158,
+          -5.226920301890936
+        ],
+        "l": [
+          -15.01613009295947,
+          -5.054910414663019
+        ],
+        "n": [
+          -8.379598832572604,
+          -4.692979495067479
+        ],
+        "s": [
+          -3.9210882342663558,
+          -1.6753374528842753
+        ]
+      },
+      "band_point": {
+        "c": -7.532907364123917,
+        "l": -8.948539672828524,
+        "n": -6.575964232888342,
+        "s": -2.8060853076466437
+      },
+      "ci95": [
+        -7.506999475078176,
+        -4.815468211427114
+      ],
+      "point": -6.160729664927638,
+      "replicates": 10000,
+      "rows": 13307,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "FREE": {
+      "band_ci95": {
+        "c": [
+          -0.7110441756952737,
+          0.20524667819479273
+        ],
+        "l": [
+          -0.11520834187565389,
+          2.2446834169537953
+        ],
+        "n": [
+          -1.278039041351862,
+          0.9249404246824547
+        ],
+        "s": [
+          -0.8635684094421545,
+          -0.18529430477558606
+        ]
+      },
+      "band_point": {
+        "c": -0.23952291684128624,
+        "l": 0.8923510564231085,
+        "n": -0.2859641221926477,
+        "s": -0.47937059980720265
+      },
+      "ci95": [
+        -0.4831736903970125,
+        0.08500214031481272
+      ],
+      "point": -0.2029339449397578,
+      "replicates": 10000,
+      "rows": 75437,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "NOSAT": {
+      "band_ci95": {
+        "c": [
+          -3.1416886550458383,
+          -1.6419841655124505
+        ],
+        "l": [
+          -0.9419690959796191,
+          1.4310704676986186
+        ],
+        "n": [
+          -2.309100170045493,
+          -0.1584850655025746
+        ],
+        "s": [
+          -1.1736558006958029,
+          -0.5036484902264805
+        ]
+      },
+      "band_point": {
+        "c": -2.386074747773053,
+        "l": 0.08380760331671494,
+        "n": -1.3233804618791982,
+        "s": -0.8092997425061409
+      },
+      "ci95": [
+        -1.9757849762738535,
+        -1.1399036233231539
+      ],
+      "point": -1.559784582494617,
+      "replicates": 10000,
+      "rows": 88698,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "NOTRUNC": {
+      "band_ci95": {
+        "c": [
+          -0.7110441756952737,
+          0.20524667819479273
+        ],
+        "l": [
+          -0.11426823970735284,
+          2.246292606009101
+        ],
+        "n": [
+          -1.2843575265230827,
+          0.9299842076623474
+        ],
+        "s": [
+          -0.8605629101408956,
+          -0.18141088659897361
+        ]
+      },
+      "band_point": {
+        "c": -0.23952291684128624,
+        "l": 0.893348245320125,
+        "n": -0.28831834153254965,
+        "s": -0.4767625769047898
+      },
+      "ci95": [
+        -0.48267814547552884,
+        0.08661751819677323
+      ],
+      "point": -0.20228724111332247,
+      "replicates": 10000,
+      "rows": 75440,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "SAT_REAL": {
+      "band_ci95": {
+        "c": [
+          -37.9709007373821,
+          121.53436238572694
+        ],
+        "l": [
+          null,
+          null
+        ],
+        "n": [
+          12.176165091877749,
+          86.55689290904448
+        ],
+        "s": [
+          22.069271158689773,
+          69.25482610718123
+        ]
+      },
+      "band_point": {
+        "c": 61.03777868093796,
+        "l": null,
+        "n": 73.13693137174359,
+        "s": 37.896583884004315
+      },
+      "ci95": [
+        -1.3637735280184504,
+        88.33486253667685
+      ],
+      "point": 54.66839738093848,
+      "replicates": 10000,
+      "rows": 46,
+      "seed": 20261128,
+      "sequences": 13,
+      "undefined_replicates": 0
+    },
+    "SYN_NOSAT": {
+      "band_ci95": {
+        "c": [
+          -10.587668322343864,
+          -6.1926298754069995
+        ],
+        "l": [
+          -5.556681925987639,
+          -0.7715039577454705
+        ],
+        "n": [
+          -6.992091941485016,
+          -2.893198245552866
+        ],
+        "s": [
+          -6.063235345731318,
+          -3.1145314935605786
+        ]
+      },
+      "band_point": {
+        "c": -8.393149822674136,
+        "l": -3.078589745475145,
+        "n": -4.849391389714451,
+        "s": -4.378975737422902
+      },
+      "ci95": [
+        -7.582829652555559,
+        -4.976189170638834
+      ],
+      "point": -6.303065746082898,
+      "replicates": 10000,
+      "rows": 73942,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "SYN_SAT": {
+      "band_ci95": {
+        "c": [
+          -69.16777990210433,
+          -45.261591613659306
+        ],
+        "l": [
+          -28.442980641067283,
+          -18.45462770327815
+        ],
+        "n": [
+          -23.012337020666216,
+          0.4396211358594891
+        ],
+        "s": [
+          -28.870992375867488,
+          -20.550001813628917
+        ]
+      },
+      "band_point": {
+        "c": -57.08517852912464,
+        "l": -23.321426830974993,
+        "n": -12.468557406517705,
+        "s": -24.589964420976823
+      },
+      "ci95": [
+        -46.24956150782455,
+        -32.750584805243804
+      ],
+      "point": -39.498577014604635,
+      "replicates": 10000,
+      "rows": 14798,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    },
+    "TRUNC": {
+      "band_ci95": {
+        "c": [
+          -9.767930319669158,
+          -5.226920301890936
+        ],
+        "l": [
+          -15.016589389930848,
+          -5.0620072890599515
+        ],
+        "n": [
+          -8.373960385596453,
+          -4.70511429961325
+        ],
+        "s": [
+          -3.9351217326204964,
+          -1.6876228916991942
+        ]
+      },
+      "band_point": {
+        "c": -7.532907364123917,
+        "l": -8.952912214321627,
+        "n": -6.573213789897294,
+        "s": -2.8198055320922912
+      },
+      "ci95": [
+        -7.512793785096905,
+        -4.817233189760021
+      ],
+      "point": -6.165007942111538,
+      "replicates": 10000,
+      "rows": 13304,
+      "seed": 20261128,
+      "sequences": 40,
+      "undefined_replicates": 0
+    }
+  },
+  "counts": {
+    "ALL": 88744,
+    "BAND_c": 9741,
+    "BAND_l": 17709,
+    "BAND_n": 37043,
+    "BAND_s": 24251,
+    "DIFFICULT": 13307,
+    "FREE": 75437,
+    "NOSAT": 88698,
+    "NOTRUNC": 75440,
+    "SAT_REAL": 46,
+    "SYN_NOSAT": 73945,
+    "SYN_SAT": 14799,
+    "TRUNC": 13304
+  },
+  "decision": {
+    "gates": {
+      "coverage_exact": true,
+      "no_significantly_worse_band": true,
+      "overall_ci_upper_lt_minus_3": false,
+      "zero_failures": false
+    },
+    "passes": false,
+    "significantly_worse_bands": [],
+    "threshold_mid": -3.0,
+    "verdict": "NO_PASA"
+  },
+  "forbidden": {
+    "fcwd_opened": false,
+    "package_created": false,
+    "private_test_opened": false,
+    "submission_contacted": false
+  },
+  "integrity": {
+    "baseline_job_sha256": {
+      "RGB_GEO_BAND__F0__S13.npz": "f3b78b5fef0484dd6487aea9a84dd7e9f58b08bd656487466f2075b86486b952",
+      "RGB_GEO_BAND__F0__S21.npz": "338c47e5c5898c6627224ec49cda6c5df760fdde890788ed4bd69b1b64896522",
+      "RGB_GEO_BAND__F0__S7.npz": "eb8ec57e32e37125a27fae1fad016583eef9c32ad86274dcb561e5c224c81379",
+      "RGB_GEO_BAND__F1__S13.npz": "369774f6872570774b3916ec12bcd54cfc0076ddad1de800ca5e60a3a23b83d6",
+      "RGB_GEO_BAND__F1__S21.npz": "2523d35e6f6ee71f22d720a2ac8da6dd55a38d4f74c3a7c5f6554b16083d944b",
+      "RGB_GEO_BAND__F1__S7.npz": "386d367b1f88d34b76fff23dd92a3cd176a681911ef74c31728d3ff4a431c56b",
+      "RGB_GEO_BAND__F2__S13.npz": "649263ad5e1f727b45c2ef82d8afa12252e9c44776e5d03d7d33fd338ec04377",
+      "RGB_GEO_BAND__F2__S21.npz": "c5e604b0db5a6125c646ada15f34309fb53ab454be286e5341bb4a417928e3d5",
+      "RGB_GEO_BAND__F2__S7.npz": "61bf3ac13317f799377f475a02353aedf58d3ae4198fd87f38974bf37e6eaada",
+      "RGB_GEO_BAND__F3__S13.npz": "e0d3bda083ac688cf801f6e88457697241263851fec9005458b5e4c7d20e8797",
+      "RGB_GEO_BAND__F3__S21.npz": "d5d97dc9bb3665a978cecc9c4844c6b2806aca455be7aab9691656df70299f18",
+      "RGB_GEO_BAND__F3__S7.npz": "0da3761e98ea62ce0c031e81d2738f912ca14fb4f8b67d767da23b3a559c5729",
+      "RGB_GEO_BAND__F4__S13.npz": "e18d04ad9c7fa21d58ca95b5136c9619ac637d88cea84153b518401f97599fef",
+      "RGB_GEO_BAND__F4__S21.npz": "9a4bf10e112273cc460a7893a531733cd02093291eb56128095cba4f7dc8484b",
+      "RGB_GEO_BAND__F4__S7.npz": "81f90c382ee32740fd95e8af2cc4c336ed0af00f6c016afadb39314196550d8b"
+    },
+    "gate_head_only_oof": true,
+    "gate_validation_receipt_sha256": "c38b524c30fc784efeaaf2ce27cc01c22067153fe0d008b8b79b76d9c5655faa",
+    "inherited_no_future_passes": true,
+    "prediction_artifact_sha256": "be89eef266cc0e19376f40f697177bfc6ca8d7e766cc469493ec26565e71deb3",
+    "reproduction_receipt_sha256": "bc335349a5d89f627c712ab7ae6d4ec13985d6227151a68217f6a658ef7a758f",
+    "source_sha256": {
+      "evaluator": "46ecf2ad273c32ece155db74826606ff3543c42425564ec7d695400032cf75a6",
+      "gate_content_work": "d701701a43e253163d68e2f1036d0cef93a487d3ce294cbb5c46d6c89ea7749c",
+      "gate_manifest": "83bd333424d88ca6bc5d37dbcb4d5d79c1ba085ba73c95fa4c4804d522750ac2",
+      "gate_no_future": "8becb6e99a9324b9a9ab4213cc1671b84dca73ea031c1237d44795952e4f1732",
+      "gate_predictions": "ecfc3d3d5fcbd1c64f006bf080c482296b0428e4c28cf864356759e7b06bdbb9",
+      "gate_results": "29505dc4e4e2d958dfb67769ece8f543e3b38bae033b4f84fb97fac6eee78d5d",
+      "gate_validation_receipt": "c38b524c30fc784efeaaf2ce27cc01c22067153fe0d008b8b79b76d9c5655faa",
+      "protocol": "b70365d78fb7654b13a9dace1f7852bb998900b3b62412715f5b7b1b817f6189",
+      "reproduction_receipt": "bc335349a5d89f627c712ab7ae6d4ec13985d6227151a68217f6a658ef7a758f",
+      "robust_work": "cb6f081f767bab42ad8ec78dcdc934c4620c7831feaa60e167589add0ca53b5b",
+      "train_inputs": "1af688cf3da1faa71ae71b0be18421d2c35f11a43ecc2b346534ad567bd9b65d",
+      "wp3_manifest": "40efb58ab970ab410399b1a3e30b190dbb9eef2ff4032eff3d32cf661c52ca1b",
+      "wp3_predictions": "d27368497241a3702c47a4b4b362a788c26a4d91b7172ca8966cba9f1fd1c94f",
+      "wp3_results": "f3cc6acbf0f52c2c155285573fea5443f1fa49094cc409575da51891b6ba352a"
+    },
+    "wp3_validation": {
+      "manifest_sha256": "40efb58ab970ab410399b1a3e30b190dbb9eef2ff4032eff3d32cf661c52ca1b",
+      "policy": "MEAN_S7_S13_S21",
+      "predictions_sha256": "d27368497241a3702c47a4b4b362a788c26a4d91b7172ca8966cba9f1fd1c94f",
+      "results_sha256": "f3cc6acbf0f52c2c155285573fea5443f1fa49094cc409575da51891b6ba352a",
+      "validated": true
+    }
+  },
+  "limitations": [
+    "RGB/event producers may have seen evaluated TRAIN40 sequences; only heads are OOF.",
+    "TRAIN40 is exposed development data and does not confirm generalization.",
+    "The mixed-policy test-level projection is suppressed as non-comparable."
+  ],
+  "projection": {
+    "descriptive_only": true,
+    "oof_policy": "MEAN_S7_S13_S21",
+    "private_test_opened": false,
+    "reason": "The public test anchor is S7 while the selected OOF comparator is a three-seed TTC mean; additive and level-ratio transfer are not comparable.",
+    "status": "SUPPRESSED_NONCOMPARABLE_MIXED_SEED_POLICY",
+    "test_anchor_RGB_GEO_BAND": 23.47,
+    "test_anchor_policy": "SINGLE_S7"
+  },
+  "rows": 88744,
+  "schema": "wp2_test_candidate_head_fold_v1",
+  "seed_policy": "MEAN_S7_S13_S21",
+  "sequence_improvements": {
+    "candidate_better": 34,
+    "total": 40
+  },
+  "sequences": 40,
+  "status": "HEAD_ONLY_OOF",
+  "support": {
+    "baseline_failures": 0,
+    "candidate_failures": 1,
+    "coverage_exact": true,
+    "gate_active_rows": 13307
+  },
+  "wp3_validated_mean": true
+}
