@@ -1,0 +1,16 @@
+{
+  "bytes": 5892439826,
+  "catalog_logs": 150,
+  "objects": 20660,
+  "scope": "Metadata-only budget by UUID; no physical-session reservation",
+  "date": "2026-11-28",
+  "budgeted_log_uuids": 64,
+  "compressed_catalog_sha256": "e11d77e3c53f206afffcee058743a4a431b8e68ccd691c2fcb8268d01cffe882",
+  "catalog_json_sha256": "6f8c0549a217cd216eae808686336a1907a7810209f1141907de316e5441200e",
+  "catalog_artifact": "artifacts/sota_20261121/independent_cohort/av2_metadata.json.gz",
+  "access": "Owner confirmed acceptance for non-commercial research",
+  "selection_unit": "UUID (physical parent unknown)",
+  "media_or_truth_downloaded": false,
+  "reservation": "planned",
+  "reproduction": "python -m operational.independent_cohort.av2_inventory --output av2_metadata.json.gz"
+}
