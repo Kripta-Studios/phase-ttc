@@ -1,0 +1,59 @@
+{
+  "schema": "phase_ttc_garl_p_target_audit_receipt_v1",
+  "status": "PASS_BOUND_TO_COMPLETE_CACHE_MANIFEST",
+  "scope": {
+    "rows": 53890,
+    "shards": 211,
+    "targets": {
+      "ttc_s_values": 53890,
+      "visible_height_values": 107780,
+      "delta_t_s_values": 53890
+    }
+  },
+  "verdicts": {
+    "ttc_s_bitwise_equal": true,
+    "visible_height_bitwise_equal": true,
+    "delta_t_s_bitwise_equal": true,
+    "maximum_absolute_difference_all_targets": 0.0,
+    "nonfinite_expected": 0,
+    "nonfinite_observed": 0,
+    "ordered_token_coverage": true,
+    "unique_tokens": 53890,
+    "rgb_member_opened": false,
+    "rgb_bytes_decompressed": 0,
+    "dataset_mutated": false
+  },
+  "hashes": {
+    "auditor_sha256": "1b54f10eff8cd251c748057e7a59c96eb9409e6dde7b93adca5a5fa5c1acac94",
+    "audit_result_sha256": "b2d65ab7d3c15bdcdf9eeca607ae0801e4430654eaec05feb32f83c576d5bad0",
+    "complete_cache_manifest_sha256": "0b6a275a395edf59f5cb0655154be82730319e64df9009e6d88302168d3cf1e6",
+    "protocol_sha256": "6240e9ed99947f2a693acaa7bb66ff15b21d0abef305229f473d5b214278eb9d",
+    "split_sha256": "4656c4b0f720f41a43dde9ea7e55428c1620cd143422846ba1838be68736cace",
+    "data_sha256": "03dd3022db4b5f43bb10244fc8778476d74351e764f73a90c8566af949c17fd6",
+    "annotations_sha256": "64e9a81232643ecce1d2f66e906c7cff6ea1e9e6958f81588b95e112693b11ad",
+    "ordered_tokens_sha256": "158e0974eb686a0d384fceac9f81bdb3895b237690c1c922709518652c460162",
+    "ttc_s_float32_sha256": "301b7c08609ba63f74ec4fe7b9643f35ec2b6fde448d4e73956e08c368962e0a",
+    "visible_height_float32_sha256": "9a9f21c4321164fed8520377cf0b17b81ebb5d788caf984eed9762d9f95139e3",
+    "delta_t_s_float32_sha256": "a76e6a772d729a49b3b47e1053a9a22e804a2fac2fb2fddd12496402a294a920"
+  },
+  "manifest_binding": {
+    "status": "COMPLETE",
+    "rows": 53890,
+    "materialized_rows": 53890,
+    "expected_shards": 211,
+    "first_shard": 0,
+    "last_shard": 210,
+    "total_bytes": 7927445130,
+    "sample_token_set_sha256": "c1f8cb1dd6328b94065dab202b324c9ffe5803ad0d33371806a8162dcdfdfeb5"
+  },
+  "independence": {
+    "materializer_imported": false,
+    "formula_reimplemented": true,
+    "shared_inputs": [
+      "public filtered P parquets",
+      "frozen split",
+      "stored small target and identity arrays"
+    ],
+    "note": "The formula is independently implemented, but it intentionally follows the same frozen public protocol; independence is code-path independence, not a second physical target source."
+  }
+}

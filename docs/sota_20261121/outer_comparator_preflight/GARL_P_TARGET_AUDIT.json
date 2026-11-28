@@ -1,0 +1,106 @@
+{
+  "created_utc": "2026-11-28T22:17:40.757825+00:00",
+  "environment": {
+    "host": "DESKTOP-2N393IP",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "python": "3.11.15"
+  },
+  "independence": {
+    "materializer_imported": false,
+    "reimplementation": "standalone nearest-endpoint, integer shared-edge, cuboid-depth projection",
+    "shared_inputs_only": "public filtered parquets, frozen split, stored target arrays"
+  },
+  "inputs": {
+    "annotations_sha256": "64e9a81232643ecce1d2f66e906c7cff6ea1e9e6958f81588b95e112693b11ad",
+    "cache_manifest_sha256": null,
+    "data_sha256": "03dd3022db4b5f43bb10244fc8778476d74351e764f73a90c8566af949c17fd6",
+    "protocol_sha256": "6240e9ed99947f2a693acaa7bb66ff15b21d0abef305229f473d5b214278eb9d",
+    "split_sha256": "4656c4b0f720f41a43dde9ea7e55428c1620cd143422846ba1838be68736cace"
+  },
+  "io_guard": {
+    "dataset_mutated": false,
+    "full_npz_hash_computed": false,
+    "npz_members_read": [
+      "sample_token.npy",
+      "sequence_id.npy",
+      "ttc_s.npy",
+      "visible_height.npy",
+      "delta_t_s.npy"
+    ],
+    "rgb_bytes_decompressed": 0,
+    "rgb_member_opened": false
+  },
+  "metrics": {
+    "delta_t_s": {
+      "allclose": true,
+      "allclose_count": 53890,
+      "bitwise_equal": true,
+      "dtype": "float32",
+      "exact_count": 53890,
+      "expected_sha256": "a76e6a772d729a49b3b47e1053a9a22e804a2fac2fb2fddd12496402a294a920",
+      "max_absolute_difference": 0.0,
+      "mean_absolute_difference": 0.0,
+      "nonfinite_expected": 0,
+      "nonfinite_observed": 0,
+      "observed_sha256": "a76e6a772d729a49b3b47e1053a9a22e804a2fac2fb2fddd12496402a294a920",
+      "shape": [
+        53890
+      ],
+      "value_count": 53890
+    },
+    "ttc_s": {
+      "allclose": true,
+      "allclose_count": 53890,
+      "bitwise_equal": true,
+      "dtype": "float32",
+      "exact_count": 53890,
+      "expected_sha256": "301b7c08609ba63f74ec4fe7b9643f35ec2b6fde448d4e73956e08c368962e0a",
+      "max_absolute_difference": 0.0,
+      "mean_absolute_difference": 0.0,
+      "nonfinite_expected": 0,
+      "nonfinite_observed": 0,
+      "observed_sha256": "301b7c08609ba63f74ec4fe7b9643f35ec2b6fde448d4e73956e08c368962e0a",
+      "shape": [
+        53890
+      ],
+      "value_count": 53890
+    },
+    "visible_height": {
+      "allclose": true,
+      "allclose_count": 107780,
+      "bitwise_equal": true,
+      "dtype": "float32",
+      "exact_count": 107780,
+      "expected_sha256": "9a9f21c4321164fed8520377cf0b17b81ebb5d788caf984eed9762d9f95139e3",
+      "max_absolute_difference": 0.0,
+      "mean_absolute_difference": 0.0,
+      "nonfinite_expected": 0,
+      "nonfinite_observed": 0,
+      "observed_sha256": "9a9f21c4321164fed8520377cf0b17b81ebb5d788caf984eed9762d9f95139e3",
+      "shape": [
+        53890,
+        2
+      ],
+      "value_count": 107780
+    }
+  },
+  "population": {
+    "expected_token_order_sha256": "158e0974eb686a0d384fceac9f81bdb3895b237690c1c922709518652c460162",
+    "observed_token_order_sha256": "158e0974eb686a0d384fceac9f81bdb3895b237690c1c922709518652c460162",
+    "rows": 53890,
+    "sequence_order_equal": true,
+    "shard_indices_exact": true,
+    "shards": 211,
+    "token_order_equal": true,
+    "unique_tokens": 53890
+  },
+  "schema": "phase_ttc_garl_p_target_audit_v1",
+  "status": "PASS",
+  "tolerance": {
+    "atol": 4.76837158203125e-07,
+    "bitwise_primary": true,
+    "dtype": "float32",
+    "rtol": 4.76837158203125e-07
+  }
+}

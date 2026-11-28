@@ -1,0 +1,60 @@
+{
+  "schema": "phase_ttc_garl_p_target_audit_protocol_v1",
+  "status": "FROZEN_BEFORE_FULL_MEASUREMENT",
+  "population": {
+    "rows": 53890,
+    "shards": 211,
+    "global_shard_range": [0, 210],
+    "predicate": "sequence_id in frozen GARL P train assignment, pushed into both parquet reads"
+  },
+  "source": {
+    "split": "docs/sota_20261121/outer_comparator_preflight/GARL_P_SPLIT.json",
+    "data_columns": [
+      "sequence_id",
+      "sample_token",
+      "track_id",
+      "public_track_id",
+      "timestamp_us",
+      "boxes_xyxy",
+      "frame_timestamps_us"
+    ],
+    "supervision_columns_loaded_after_predicate": [
+      "sequence_id",
+      "sample_token",
+      "track_id",
+      "public_track_id",
+      "timestamp_us",
+      "frame_ttc",
+      "box3d_h",
+      "box3d_Fcam"
+    ]
+  },
+  "independent_reconstruction": {
+    "temporal_end": "nearest frame timestamp to timestamp_us",
+    "temporal_start": "nearest frame timestamp to timestamp_us - 100000 us",
+    "endpoint_tolerance_us": 25000,
+    "ttc": "float32(frame_ttc[end])",
+    "delta_t_s": "float32((frame_timestamp[end] - frame_timestamp[start]) * 1e-6)",
+    "visible_height": "float32(1694.1323524131867 * box3d_h / min(corner_z) * 128 / shared_max_integer_bbox_edge), at both endpoints"
+  },
+  "comparison": {
+    "stored_dtype": "float32",
+    "primary_gate": "bitwise equality after independent reconstruction is cast to float32",
+    "diagnostic_allclose_rtol": 4.76837158203125e-7,
+    "diagnostic_allclose_atol": 4.76837158203125e-7,
+    "finite_gate": "zero nonfinite expected or observed values",
+    "coverage_gate": "exact ordered token equality, 53890 unique tokens, shards 0..210 exactly once"
+  },
+  "io_guard": {
+    "npz_members_allowed": [
+      "sample_token.npy",
+      "sequence_id.npy",
+      "ttc_s.npy",
+      "visible_height.npy",
+      "delta_t_s.npy"
+    ],
+    "rgb_member_open_forbidden": "rgb_f16.npy",
+    "full_npz_hash_forbidden": true,
+    "dataset_mutation_forbidden": true
+  }
+}
