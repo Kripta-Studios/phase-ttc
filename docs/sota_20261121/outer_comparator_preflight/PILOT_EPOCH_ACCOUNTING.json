@@ -1,0 +1,175 @@
+{
+  "comparison_table_published": true,
+  "epochs": {
+    "GARL": {
+      "batch_boundaries": "422 updates: two batches per each of 210 full 256-row shards, then 128+2 for final 130-row shard",
+      "batch_size": 128,
+      "checkpoint": {
+        "bytes": 98598787,
+        "sha256": "ba7ebb64af7f13c5b1f492f04d87995b9ee170a2f38ae7bb9fb63c03d745a054"
+      },
+      "checkpoint_resumable": false,
+      "consumer": "GARL_visual_lhr",
+      "cuda": "12.8",
+      "examples_per_second": 604.1668422752714,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "host": "runpod_host_redacted",
+      "peak_cuda_bytes": 4018786816,
+      "platform": "Linux",
+      "population_size": 53890,
+      "process_wall_seconds": 89.19721545302309,
+      "receipt_sha256": "ef32dc3c3323f095d10324bd8b98130a4086513f1ec21d74965c9ffa0d05a578",
+      "recipe": "upstream garl_ttc.models.TTCNetwork; upstream prepare_optimizer Adam",
+      "release_commit": "256661242b8a7f5e56aa3c1c02348b30f6e89de6",
+      "sampler_order_sha256": "f5edfb56243dbe0e530d0d4677e3a4a25f026f6220dcfaa009de4ae0b4981654",
+      "sampling": "shard-local seeded shuffle replaces upstream global DataLoader shuffle to avoid reopening compressed shards; every P row appears exactly once",
+      "seed": 7,
+      "sequence_count": 24,
+      "torch": "2.11.0+cu128",
+      "updates": 422,
+      "updates_per_second": 4.731089393953693,
+      "wall_seconds": 89.19721545302309
+    },
+    "R_A5": {
+      "batch_size": 32,
+      "checkpoint": {
+        "bytes": 5520228,
+        "sha256": "fa68ede54cfd9c78cc67b5e50e8b9c1ee224ac0cccb6070837f102225787e7c6"
+      },
+      "checkpoint_resumable": false,
+      "consumer": "R_A5_RGB",
+      "cuda": "12.8",
+      "examples_per_second": 107.78437264729152,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "host": "runpod_linux_x86_64_redacted",
+      "host_provenance": {
+        "basis": "sealed standalone Runpod return binds the epoch; epoch runtime records Linux",
+        "bound_epoch_receipt_sha256": "6b57a7fdb24ad9b86fcf6ef84db2e7c7194c43648405339e3bf231789932029d",
+        "standalone_receipt_sha256": "3ea847a9c300526645b8825de93b8f0d83df7544a05a395d5a7f9b3b305095d0",
+        "status": "CORRECTED_STALE_INHERITED_LABEL"
+      },
+      "host_receipt_label": "local_windows_host_redacted",
+      "peak_cuda_bytes": 1263208448,
+      "platform": "Linux x86_64",
+      "population_size": 53890,
+      "process_wall_seconds": 538.9898874460487,
+      "receipt_sha256": "6b57a7fdb24ad9b86fcf6ef84db2e7c7194c43648405339e3bf231789932029d",
+      "recipe": "R_A5 RGB, AdamW, BF16, DINO relational distillation",
+      "recipe_sha256": "9ffb221ebe540ee5fe0013d69be07012954f008ffdd988a15acc2b2d2106f0aa",
+      "repository_commit": "7c4fb82eb355f749b40ad440725a084f4b5a1683",
+      "sampling": "frozen shard-grouped epoch order; mixed T2/T3 effective batches",
+      "seed": 7,
+      "sequence_count": 24,
+      "torch": "2.11.0+cu128",
+      "updates": 1685,
+      "updates_per_second": 3.3701367212968307,
+      "wall_seconds": 499.9797157640569
+    }
+  },
+  "marginal_budget": {
+    "assumptions": [
+      "same RTX 4090 class, recipe, batch size and frozen P population",
+      "verified caches remain mounted, so no repeated materialization or transfer",
+      "no concurrent GPU workload and no validation, selection or scoring"
+    ],
+    "basis": "R_A5_REAL_EPOCH",
+    "examples": 53890,
+    "excludes": [
+      "Runpod account billing and idle/setup time",
+      "additional seeds, folds, hyperparameter search and rotation"
+    ],
+    "planning_range_seconds": [
+      399.9837726112455,
+      599.9756589168683
+    ],
+    "same_recipe_population_gpu_point_seconds": 499.9797157640569,
+    "updates": 1685,
+    "usd_cost": null
+  },
+  "preparation": {
+    "GARL": {
+      "aggregation_limit": "producer-local operation sum is not critical-path wall time",
+      "manifest_sha256": "0b6a275a395edf59f5cb0655154be82730319e64df9009e6d88302168d3cf1e6",
+      "materialized_bytes": 7927445130,
+      "producer_wall_seconds_sum": 3874.5511450813647
+    },
+    "R_A5": {
+      "aggregation_limit": "operation sum is not critical-path wall time; operations overlapped",
+      "components": {
+        "dino_wall_seconds": 352.255384,
+        "rgb_local_tar_wall_seconds": 69.5483991,
+        "rgb_upload_extract_wall_seconds": 646.2040422
+      },
+      "measured_operation_seconds_sum": 1068.0078253,
+      "receipt_sha256": "631c6feda4f804b5bf41fa2745988f55d6e76836679e0cdc105bb405a61481a7"
+    }
+  },
+  "recipe_differences": {
+    "GARL": {
+      "recipe": "upstream garl_ttc.models.TTCNetwork; upstream prepare_optimizer Adam",
+      "sampling": "shard-local seeded shuffle replaces upstream global DataLoader shuffle to avoid reopening compressed shards; every P row appears exactly once"
+    },
+    "R_A5": {
+      "recipe": "R_A5 RGB, AdamW, BF16, DINO relational distillation",
+      "sampling": "frozen shard-grouped epoch order; mixed T2/T3 effective batches"
+    },
+    "batch_size": {
+      "GARL": 128,
+      "R_A5": 32
+    },
+    "updates": {
+      "GARL": 422,
+      "R_A5": 1685
+    }
+  },
+  "regeneration": {
+    "final_required_flags": [
+      "--g-receipt",
+      "--g-receipt-sha256",
+      "--g-cache-manifest"
+    ],
+    "module": "operational.outer_comparator_preflight.pilot_epoch_report",
+    "provisional_required_flags": [
+      "--r-receipt",
+      "--r-receipt-sha256",
+      "--r-preparation-receipt",
+      "--r-standalone-receipt",
+      "--r-standalone-receipt-sha256",
+      "--output-json",
+      "--output-md"
+    ]
+  },
+  "runtime_comparison": {
+    "cuda": {
+      "GARL": "12.8",
+      "R_A5": "12.8"
+    },
+    "hosts": {
+      "GARL": "runpod_host_redacted",
+      "R_A5": "runpod_linux_x86_64_redacted"
+    },
+    "platforms": {
+      "GARL": "Linux",
+      "R_A5": "Linux x86_64"
+    },
+    "same_gpu_name": true,
+    "torch": {
+      "GARL": "2.11.0+cu128",
+      "R_A5": "2.11.0+cu128"
+    }
+  },
+  "schema": "phase_ttc_two_pilot_epoch_report_v1",
+  "scientific_limits": [
+    "train-only cost measurement; no validation, outer inference, selection or accuracy",
+    "objectives differ between consumers and are not compared numerically",
+    "Runpod account billing is intentionally excluded"
+  ],
+  "scope_match": {
+    "epochs": 1,
+    "population_size": 53890,
+    "role": "P",
+    "sequence_count": 24,
+    "train_only": true
+  },
+  "status": "COMPLETE_TWO_REAL_TRAIN_ONLY_EPOCHS"
+}
