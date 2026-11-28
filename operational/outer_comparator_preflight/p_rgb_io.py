@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import bisect
+import hashlib
 from collections import OrderedDict
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -78,6 +79,14 @@ class ExactDinoPReader:
         if cached is not None:
             self._cache.move_to_end(key)
             return cached[0]
+        expected_sha256 = shard.get("sha256")
+        if expected_sha256 is not None:
+            digest = hashlib.sha256()
+            with Path(key).open("rb") as stream:
+                for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+                    digest.update(chunk)
+            if digest.hexdigest() != str(expected_sha256):
+                raise ValueError(f"generic-DINO shard hash mismatch: {Path(key).name}")
         with np.load(Path(key), allow_pickle=False) as payload:
             stored = {name: payload[name] for name in payload.files}
         size = sum(array.nbytes for array in stored.values())

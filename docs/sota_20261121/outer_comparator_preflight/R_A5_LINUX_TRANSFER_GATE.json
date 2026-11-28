@@ -1,0 +1,71 @@
+{
+  "schema": "phase_ttc_r_a5_linux_transfer_gate_v1",
+  "status": "COMPLETE",
+  "bundle_root": "/workspace/r_a5_bundle",
+  "path_map_receipt": {
+    "schema": "p_rgb_linux_path_map_v1",
+    "sha256": "7e0e135a336abf8f287a93724b2b8689f4246299412cb1938e17b57c7d95349c",
+    "bytes": 2288,
+    "total_staged_bytes": 6404481237,
+    "role": "P",
+    "population_size": 53890,
+    "exterior_targets_included": false,
+    "credentials_included": false,
+    "private_source_paths_included": false
+  },
+  "trees": {
+    "rgb": {
+      "file_count": 1685,
+      "sha256": "336977850270c85c4508cc0964ba7a8dbb4679c4bb2bb4fc721bcbe176d76998"
+    },
+    "dino": {
+      "file_count": 1697,
+      "sha256": "363d3f572e022571f0ca9d2764214c8b5d95d8f2ddd6b94cd6d1c91ae1d2d0e1"
+    }
+  },
+  "code_bundle": {
+    "sha256": "42683cfecc54ca47638cefebb6c07030e0f16c5250797082d9d033d06a8be6bc",
+    "bytes": 1664073,
+    "members": 640,
+    "member_manifest_sha256": "c5ebd27e5dc60ac10d7ebb60278b33265295f14de04ccbb1c6b55d2d4ee6656a",
+    "member_hashes_verified": "640/640"
+  },
+  "cpu_smoke": {
+    "status": "PASS",
+    "cuda_initialized": false,
+    "targets_reported": false,
+    "frame_counts": [2, 3],
+    "event_shapes": [[1, 2, 3, 128, 128], [1, 3, 3, 128, 128]],
+    "dino_shapes": [[1, 2, 6, 32, 32], [1, 2, 6, 32, 32]],
+    "event_sha256": [
+      "2c9b076ab44f3e0af3008a7e97443cd5949203a3a4a46880e2692fb6eef47d1d",
+      "a5bc887c812b22909d6f9b1fd61b8ba4edb9ab898934b0428dedf0d1d4da4766"
+    ],
+    "dino_sha256": [
+      "bb1c0dec20786735f79fbd09ec15c190d64400b201649477d76ebfa82496579e",
+      "e71507d3cc71aed057c2ddae8cd60f6c3b7cb1b4c956ce5fd9316ab4d8ec75b3"
+    ],
+    "tokens_sha256": [
+      "7210f930a5d2ea71cb7248162ced324072dcbd70247f5711bb961b698ee2a984",
+      "77f2f62132db3fb32147ebc6c916abff217382966d7c063dac2e36f60d6f84fd"
+    ]
+  },
+  "transfer_measurements": {
+    "dino_bytes": 944694985,
+    "dino_wall_seconds": 352.255384,
+    "rgb_payload_bytes": 5434729896,
+    "rgb_local_tar_bytes": 5436025856,
+    "rgb_local_tar_wall_seconds": 69.5483991,
+    "rgb_upload_extract_wall_seconds": 646.2040422
+  },
+  "cleanup": {
+    "local_transfer_tar_removed_after_verify": true,
+    "remote_transfer_tar_removed_after_verify": true,
+    "source_data_unchanged": true,
+    "verified_bundle_retained": true
+  },
+  "limits": [
+    "This gate proves portable input integrity and CPU decoding only; it is not an accuracy result.",
+    "The staged pilot checkpoint contract remains measurement-only and non-resumable."
+  ]
+}

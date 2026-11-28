@@ -82,6 +82,17 @@ def test_exact_reader_is_byte_bounded_and_rejects_bad_token(tmp_path: Path) -> N
         changed.for_indices([0])
 
 
+def test_exact_reader_checks_manifest_hash_on_first_shard_use(tmp_path: Path) -> None:
+    rows, shards = _fixture(tmp_path)
+    path = Path(str(shards[0]["path"]))
+    shards[0]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    path.write_bytes(path.read_bytes() + b"changed")
+
+    reader = ExactDinoPReader(rows, shards, max_cache_bytes=1024 * 1024)
+    with pytest.raises(ValueError, match="hash mismatch"):
+        reader.for_indices([0])
+
+
 def test_instance_overlay_does_not_modify_sealed_class(tmp_path: Path) -> None:
     rows, shards = _fixture(tmp_path)
 
