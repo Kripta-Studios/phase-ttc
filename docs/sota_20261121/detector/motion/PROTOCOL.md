@@ -60,7 +60,8 @@ La ejecución se divide obligatoriamente en dos procesos:
    el mismo `CausalMultiObjectTracker` y las mismas cabezas congeladas `GEO_LEARNED` y
    `GEO_ROBUST_AUG_CS`, y escribir `predictions.json`.
 2. **Seal.** `write_sealed_predictions` calcula la huella SHA-256 de los bytes de predicción y
-   escribe `seal.json` con la configuración y `labels_opened=false`.
+   escribe `seal.json` con las huellas de predicciones e implementación, la configuración y
+   `labels_opened=false`.
 3. **Score.** `read_sealed_predictions` verifica la huella antes de invocar el cargador de
    referencias. Una discrepancia aborta sin abrir cajas, identidades ni TTC.
 
