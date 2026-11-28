@@ -12,8 +12,9 @@ un diagnóstico focalizado de desarrollo, no la ejecución completa de WP6.
 - Evaluación: cinco bloques exteriores fijos B0–B4; cada fila se predice con una cabeza que
   no se ajustó con ninguna fila de su secuencia.
 - Cabeza: `GEO_LEARNED`, arquitectura y receta de `operational.phase_geometry`, semilla 7.
-  Los estados históricos OOF no se conservaron; se reajustan determinísticamente las cinco
-  cabezas usando únicamente los cuatro bloques de entrenamiento correspondientes.
+  Se fijan los cinco estados exteriores ya existentes de `BOX_LEARNED_A` en
+  `operational/matched_outer/run/fold*/box_head_seed7.state.pt`. Esos estados usan exactamente
+  la variante `GEO_LEARNED`, cuatro bloques de entrenamiento y el quinto como exterior.
 - No se usa FCWD, Test12 ni ninguna etiqueta privada. No se selecciona checkpoint con el
   pliegue exterior y no se reentrena con cajas perturbadas.
 - CPU: máximo 2 hilos (`OMP_NUM_THREADS=2`, `MKL_NUM_THREADS=2`,
@@ -66,9 +67,17 @@ Consecuencia para WP7/WP8:
 - coherencia de la misma caja repetida en varias consultas;
 - caja válida y limitada al sensor;
 - control sin perturbación idéntico a la tabla geométrica sellada (tolerancia 1e-12);
-- las predicciones de control reajustadas deben coincidir con las predicciones OOF históricas
-  de semilla 7 a tolerancia numérica declarada; si no, se informa la desviación y no se mezcla
-  este resultado con el histórico.
+- las predicciones de control deben coincidir con los NPZ OOF sellados junto a los estados a
+  tolerancia numérica declarada; si no, se informa la desviación y no se interpreta el estudio.
+
+## Adenda prospectiva 2026-11-28 (antes de medir)
+
+La primera inspección localizó inicialmente solo las predicciones OOF del estudio geométrico,
+no sus estados, y el runner quedó preparado para reajustarlos. Antes de que terminase el primer
+ajuste y antes de calcular cualquier condición se localizó el conjunto posterior sellado de
+`matched_outer`: cinco estados × tres semillas. Se abortó ese ajuste sin resultados y se fijan
+los cinco estados de semilla 7 citados arriba. No se emplea ningún estado generado por este
+paquete. El SHA-256 individual de los cinco pesos se registra en `RESULTS.json`.
 
 ## Entregables y exclusiones
 
