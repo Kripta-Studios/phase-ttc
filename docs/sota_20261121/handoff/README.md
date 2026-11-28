@@ -1,5 +1,7 @@
 # PHASE-TTC · Traspaso para continuar hacia el estado del arte
 
+Para el corte del 28 de noviembre, véanse el [dictamen independiente](../REVIEW_20261128.md), los [hallazgos actualizados](../HALLAZGOS_Y_LIMITES.md) y la [nota sobre estabilidad temporal de las cajas](../box_tolerance/SCALE_STABILITY.pdf). Los paquetes siguientes documentan el punto de partida del día 22.
+
 Corte del 22 de noviembre de 2026, rama `research/phase-ttc-qualification-20261121`. Este directorio es el punto de entrada para quien retome el trabajo. Contiene el contexto mínimo, las reglas, el entorno y un paquete de trabajo por cada línea abierta. El texto para lanzar el enjambre está en [PROMPT.md](PROMPT.md).
 
 ## 1. Objetivo
@@ -86,6 +88,8 @@ Pueden arrancar en paralelo WP3, WP4, WP6 y la parte de preparación de WP1. WP5
 - `.venv\Scripts\python.exe` del repositorio: `pytest`, `ruff`, `numpy`. Su `torch` no funciona.
 - `..\phase-ttc-main-integration\.venv\Scripts\python.exe`: `torch` con CUDA. Es el que se usa para entrenar e inferir.
 - OpenCV no está en ese entorno; se añade por `PYTHONPATH` desde un directorio `runtime_deps` (ver sección 11 del [informe del comparador](../../sota_20261118/matched_comparator/REPORT.md)).
+
+**Verificación local del 28 de noviembre.** La limitación de PyTorch descrita arriba correspondía al corte original. Se recuperaron los archivos ausentes de la distribución instalada `torch 2.11.0+cu128` contrastando los hashes de los dos manifiestos de instalación. En este equipo el intérprete del repositorio volvió a importar PyTorch, detectar CUDA y ejecutar las dos pruebas de procedencia ONNX.
 
 **Variables de entorno de datos** (los valores están en los informes citados; no escribirlos en el código)
 

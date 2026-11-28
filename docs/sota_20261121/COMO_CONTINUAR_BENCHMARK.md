@@ -72,6 +72,8 @@ RGB + geometría tarda 28,8 ms de mediana en cómputo aislado y no entregó ning
 
 ## Qué se podrá afirmar
 
+El 28 de noviembre se cerró la prueba del promedio de semillas y se evaluó el candidato con puerta de fiabilidad. El candidato quedó por debajo de la mejora mínima preregistrada de tres puntos. El comparador exterior ya cuenta con una prueba del materializador sobre dos filas reales de secuencias disjuntas. La decisión sobre arquitectura requiere las predicciones exteriores completas. [Promedio de semillas](head_ideas/REPORT.md) · [Decisión del candidato](test_candidate/REPORT.md) · [Prueba de materialización](outer_comparator_preflight/REAL_MATERIALIZER_REPORT.md)
+
 | Si se cumple | Afirmación permitida |
 |---|---|
 | Estado actual | Primer puesto en GarlTTC Test con regiones suministradas, a fecha de la clasificación archivada |

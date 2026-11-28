@@ -1242,3 +1242,6 @@ The 81-page PDF changes text only on pages 1 and 8. LaTeX reports no warnings, o
 ### 2026-11-11 — Manuscript CI source-package repair
 
 Reproduced the paper workflow failure at commit 6d8e67e0: the original manuscript README had new resource icons while its source manifest and complete-source ZIP still contained the earlier bytes. Updated only that README entry and the archive manifest; the other 199 archive members are unchanged. Both manuscript package validators now pass. Added the existing package checks before TeX Live installation so stale deliveries fail early. The Actions artifact-service error will be checked in the new remote run.
+### 2026-11-28 — Calificación científica de PHASE-TTC
+
+La auditoría reconstruyó el resultado archivado de Codabench y evaluó la estabilidad de escala de las cajas en 40 secuencias. La nota [Scale stability](sota_20261121/box_tolerance/SCALE_STABILITY.pdf) incluye el efecto del jitter y la comparación pareada del suavizado temporal. El candidato multisemilla no superó el umbral preespecificado para otro envío. El [registro de hallazgos](sota_20261121/HALLAZGOS_Y_LIMITES.md) enlaza los protocolos, resultados y límites de generalización. La [guía de recuperación](sota_20261121/storage/RESTORE.md) identifica los datos fríos trasladados al Mac mini y cómo verificar su restauración.

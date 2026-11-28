@@ -60,6 +60,8 @@ El piloto propone agrupar por movimiento local coherente. Vale como control clá
 
 ## Criterios para seguir o parar
 
+El diagnóstico del 28 de noviembre reproduce la salida limpia de los cinco pesos congelados de geometría. El ruido de escala independiente por fotograma al 5 % cruza el umbral de error predefinido incluso con IoU medio de 0,926. Para evaluar un seguidor conviene informar por separado el ruido temporal de sus cajas y su IoU. Queda abierto si el suavizado causal mejora el TTC sin introducir un retraso perjudicial. [Curvas de tolerancia](box_tolerance/REPORT.md) · [Figura con intervalos por secuencia](box_tolerance/BOX_SCALE.pdf)
+
 | Resultado | Decisión |
 |---|---|
 | Paso 2: las cabezas toleran cajas con IoU ≈ 0,5 | Seguir con el paso 3 tal cual |
