@@ -1,0 +1,61 @@
+{
+  "causality": {
+    "frame_availability_approximation": "available immediately at exposure end",
+    "input_geometry": [
+      720,
+      1280,
+      3
+    ],
+    "output_coordinates": "1280x720 xyxy half-open pixels; identity mapping",
+    "rgb_rule": "latest exposure_end_timestamp_us <= event acquisition cutoff",
+    "score_calibration": "none; COCO confidence is uncalibrated on eAP"
+  },
+  "claim_boundary": "exposed development only; no Test12, reserve, cloud, or Runpod",
+  "evaluation": {
+    "baseline": "same live carry_previous frames",
+    "iou": 0.5,
+    "panels": [
+      226,
+      264
+    ],
+    "selection_after_scoring": false,
+    "ttc": "not evaluated; tracker and TTC head are not run"
+  },
+  "frozen_at_utc": "2026-11-29T20:25:34.310477+00:00",
+  "fusion": {
+    "budget": 32,
+    "carry_order": "live producer emission order",
+    "carry_quota": 24,
+    "cross_source_iou_suppression": 0.6,
+    "rgb_order": "official model descending score order",
+    "rgb_quota": 8,
+    "rgb_score_threshold": 0.2,
+    "road_user_coco_labels": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8
+    ]
+  },
+  "lineage": {
+    "freezer_sha256": "dd7b619d718fa332bce38881a57ac5fad50ac6596c8860295395a8ca2f5a817f",
+    "media_parquet_sha256": "69ffedab74ea28b295fe3ec2c2c83c08716bc31c216bc2ec9971f8ca9644a314",
+    "selection_sha256": "0580d7756c34557eae5cf63904083ae8c88823f990bcc48ec9917cbd47312530"
+  },
+  "model": {
+    "builder": "torchvision.models.detection.ssdlite320_mobilenet_v3_large",
+    "device": "cpu",
+    "torch": "2.11.0+cu128",
+    "torch_threads": 4,
+    "torchvision": "0.26.0+cu128",
+    "weights_bytes": 14069355,
+    "weights_enum": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1",
+    "weights_sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+    "weights_url": "https://download.pytorch.org/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth"
+  },
+  "schema": "phase_ttc_ssdlite_rgb_proposal_protocol_v1",
+  "status": "frozen_before_reference_access"
+}

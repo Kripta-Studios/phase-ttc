@@ -7,6 +7,8 @@
 [Leaderboard](https://www.codabench.org/competitions/17289/#/results-tab) ·
 [Reproduction guide](docs/reproducibility.md)
 
+The [29 November experiment report](docs/sota_20261121/integrated_carry_concordance/CAMPAIGN_REPORT.md) documents detector coverage, sensor timing, the event–RGB experiments and the external DSEC localization check. The recorded official GarlTTC Test12 result remains **23.47238 Overall MiD**.
+
 <a href="https://huggingface.co/AlvaroSchwiedop/PHASE-TTC"><img src="docs/media/huggingface-logo.png" width="22" height="22" alt="Hugging Face"></a> **Hugging Face:** [PHASE-TTC](https://huggingface.co/AlvaroSchwiedop/PHASE-TTC) · [PHASE-TTC-Adapt](https://huggingface.co/AlvaroSchwiedop/PHASE-TTC-Adapt) · [Recorded demo](https://huggingface.co/spaces/AlvaroSchwiedop/PHASE-TTC)
 
 <a href="https://github.com/Kripta-Studios/phase-ttc"><img src="docs/media/github-logo.png" width="22" height="22" alt="GitHub"></a> [GitHub](https://github.com/Kripta-Studios/phase-ttc) · <a href="https://www.linkedin.com/in/%C3%A1lvaro-schwiedop-souto-92718b339/"><img src="docs/media/linkedin-logo.png" width="22" height="22" alt="LinkedIn"></a> [LinkedIn](https://www.linkedin.com/in/%C3%A1lvaro-schwiedop-souto-92718b339/)

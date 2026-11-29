@@ -1,0 +1,41 @@
+{
+  "budget": 32,
+  "claim_boundary": "exposed development only; no Test12, reserve, cloud, or Runpod",
+  "cpu_inference_seconds": 56.830329599994,
+  "lineage": {
+    "carry_predictions_sha256": "2c8576bd841256a1fadaf511d7fc2b322c602e700b0287c5f8393143f9fc10de",
+    "media_parquet_sha256": "69ffedab74ea28b295fe3ec2c2c83c08716bc31c216bc2ec9971f8ca9644a314",
+    "predictions_sha256": "be16239c98e26b4314d1a39488eb260b7ff9ed612c3d5ab3c79c7182e303c9a0",
+    "protocol_sha256": "ec707285f1d14343b60ec07f8c57e7b279497a78453243c773a1759b121a2aa0",
+    "runner_sha256": "def2ab663b22dd17d74d86b54522766c20af591568e3b0fdedb321f37549a5a4",
+    "seal_sha256": "0b4d23e71ed58ffd208bc9cbfd0f02273593718680e3700e144a1b8c877ff86c",
+    "selection_sha256": "0580d7756c34557eae5cf63904083ae8c88823f990bcc48ec9917cbd47312530",
+    "tokens_sha256": "742349fc7a8b50ba57f0fe73d6068422cbc2d038a163403c997fca6d0d573388",
+    "weights_sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2"
+  },
+  "localization_vs_live_carry": {
+    "baseline_localized": 215,
+    "candidate_localized": 235,
+    "candidate_unlocalized": 29,
+    "common": 210,
+    "gained": 25,
+    "lost": 5
+  },
+  "objects": 264,
+  "panel": "264",
+  "proposal_counts": {
+    "carry_retained": 3840,
+    "rgb_added": 310,
+    "rgb_selected": 585,
+    "total": 4150
+  },
+  "rgb_age_ms_min_p50_p95_max": [
+    80.009,
+    98.05,
+    98.999,
+    98.999
+  ],
+  "schema": "phase_ttc_ssdlite_rgb_proposal_results_v1",
+  "status": "complete_exposed_development_no_selection",
+  "ttc": "not measured because no tracker/TTC head was run"
+}
