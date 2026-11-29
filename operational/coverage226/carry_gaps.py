@@ -7,12 +7,52 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import pandas as pd
+
 from operational import per_object_events as pilot
 from operational.coverage226 import run as coverage
 from operational.coverage226.run import box_iou, match_indices, sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs/sota_20261121/event_detector_memory"
+
+
+def rgb_crosswalk(tokens: dict, eap: Path, tokens_path: Path) -> dict:
+    """Verify the ordered frame identities and keep acquisition and query clocks distinct."""
+    media_path = eap / "data/train.parquet"
+    media_sha = sha256(media_path)
+    if media_sha != tokens["source_media_sha256"]:
+        raise ValueError("RGB metadata differs from the frozen calendar")
+    metadata = pd.read_parquet(
+        media_path,
+        columns=[
+            "sample_token",
+            "sequence_id",
+            "rgb_exposure_start_timestamp_us",
+            "rgb_exposure_end_timestamp_us",
+        ],
+        filters=[("sample_token", "in", tokens["sample_tokens"])],
+    ).set_index("sample_token")
+    rows = [(seq, tick) for seq in tokens["sequence_ids"] for _, tick in tokens["calendar"][seq]]
+    if not metadata.index.is_unique or len(metadata) != len(rows):
+        raise ValueError("Ambiguous RGB frame identities")
+    duration_us = []
+    for (seq, tick), token in zip(rows, tokens["sample_tokens"], strict=True):
+        row = metadata.loc[token]
+        if row.sequence_id != seq or row.rgb_exposure_start_timestamp_us != tick:
+            raise ValueError("RGB token does not represent the event acquisition tick")
+        duration_us.append(int(row.rgb_exposure_end_timestamp_us - tick))
+    return {
+        "train_media_sha256": media_sha,
+        "rgb_inference_report_sha256": {
+            seq: sha256(tokens_path.parent / "inference_sequences" / f"{seq}.json")
+            for seq in tokens["sequence_ids"]
+        },
+        "projection_code_sha256": sha256(Path(coverage.__file__)),
+        "verified_frame_identities_including_warmup": len(rows),
+        "frames_with_exposure_ending_after_event_cutoff": sum(x > 0 for x in duration_us),
+        "exposure_duration_us_range": [min(duration_us), max(duration_us)],
+    }
 
 
 def describe(panel: int, garl: Path, eap: Path) -> dict:
@@ -32,7 +72,8 @@ def describe(panel: int, garl: Path, eap: Path) -> dict:
         set(carry[seq]) != {str(row[0]) for row in rows} for seq, rows in schedule.items()
     ):
         raise ValueError("Unexpected evaluation calendar")
-    rgb = coverage._oracle_frames(tokens, eap)[0] if panel == 226 else None
+    crosswalk = rgb_crosswalk(tokens, eap, tokens_path) if panel == 226 else None
+    rgb = coverage._oracle_frames(tokens, eap)[0] if crosswalk else None
     truth = pilot.references(garl, schedule)
     counts: Counter[str] = Counter()
     for seq, by_tick in carry.items():
@@ -60,11 +101,14 @@ def describe(panel: int, garl: Path, eap: Path) -> dict:
                 )
     if counts["references"] != panel or counts["localized"] != {226: 191, 264: 215}[panel]:
         raise ValueError("Localization disagrees with the established live result")
-    return {
+    result = {
         "counts": dict(counts),
         "measurement_sha256": seal["measurement_sha256"],
         "calendar_sha256": sha256(tokens_path),
     }
+    if crosswalk:
+        result["retrospective_rgb_crosswalk"] = crosswalk
+    return result
 
 
 if __name__ == "__main__":
