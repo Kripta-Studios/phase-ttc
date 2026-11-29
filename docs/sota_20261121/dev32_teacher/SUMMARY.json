@@ -1,0 +1,79 @@
+{
+  "artifacts": {
+    "archived_receipts": [
+      {
+        "path": "artifacts/dev32_teacher/receipt_history/RECEIPT_5189ba04dc7c21447d923f6a9665a149578952df9ce079061529804fab0d9af6.json",
+        "sha256": "5189ba04dc7c21447d923f6a9665a149578952df9ce079061529804fab0d9af6"
+      },
+      {
+        "path": "artifacts/dev32_teacher/receipt_history/RECEIPT_4d4031a77c0b7d6f716d610deecf48076acc758bcf19fd39a201515216fd5e3c.json",
+        "sha256": "4d4031a77c0b7d6f716d610deecf48076acc758bcf19fd39a201515216fd5e3c"
+      }
+    ],
+    "crosswalk": {
+      "path": "artifacts/dev32_teacher/r_a5_exact/crosswalk.parquet",
+      "sha256": "0cf27fd755f0323ea2c5ae9c2e33fd679b041e9da37d0436940ae5f56b0612c6"
+    },
+    "fold_read_benchmark": {
+      "path": "artifacts/dev32_teacher/outer0_inner2_P/READ_COST.json",
+      "sha256": "c5388c2605e05ef42770d15ce77066c482078ac5277281b3687a4dff046eb2b2"
+    },
+    "fold_receipt": {
+      "path": "artifacts/dev32_teacher/outer0_inner2_P/RECEIPT.json",
+      "sha256": "63f4b63dea3a7f025f0dddb28dfde6ed9b091535d27af17829d4bc8079798809"
+    },
+    "fold_view": {
+      "path": "artifacts/dev32_teacher/outer0_inner2_P/VIEW.parquet",
+      "sha256": "ac50e704fe8def3472fe197c34903e710071900f354d8baeb6fd0e8ac8b782fd"
+    },
+    "teacher_receipt": {
+      "path": "artifacts/dev32_teacher/r_a5_exact/RECEIPT.json",
+      "sha256": "78cc840b4ce0511e43cf091ec2fd8d8b0f8a4f6ce0be3cddfc189a740dd91110"
+    },
+    "timestamp_audit": {
+      "path": "artifacts/dev32_teacher/r_a5_exact/TIMESTAMP_AUDIT.json",
+      "sha256": "fe5ba0692d7f26852e4af073b21357c2abeaebae34e1c35834f4371b13e912ea"
+    },
+    "mixed_shard_audit": {
+      "path": "artifacts/dev32_teacher/r_a5_exact/MIXED_SHARD_AUDIT.json",
+      "sha256": "f7d0ae01f3057f6e6d745d95c5af4c251ce64fa1052220194bc8b4e5b5817604"
+    }
+  },
+  "benchmark": {
+    "batch_seconds_mean": 0.3438938000006601,
+    "batch_seconds_median": 0.3281723499967484,
+    "batch_seconds_p95": 0.48221927999547914,
+    "batch_size": 32,
+    "batches": 10,
+    "gpu_used": false,
+    "rows_per_second_mean": 93.05198290849843
+  },
+  "contract": {
+    "executed_runner_source_snapshot_available": false,
+    "fit_id": "R_A5",
+    "relation_shape": [2, 6, 32, 32],
+    "reserve_opened": true,
+    "saved_rows_are_dev32_only": true,
+    "test12_opened": false,
+    "ttc_labels_read": false
+  },
+  "fold_outer0_inner2_P": {
+    "historical_H_rows_reassigned": 10277,
+    "historical_P_rows": 31800,
+    "rows": 42077
+  },
+  "population": {
+    "H": 10277,
+    "P": 47522,
+    "V": 11649,
+    "rows": 69448,
+    "sequences": 32,
+    "source_shards_used": 2179,
+    "mixed_source_shards_opened": 14,
+    "co_resident_non_dev32_rows_materialized_upper": 256,
+    "tars": 107,
+    "timestamp_mismatches": 0
+  },
+  "schema": "phase_ttc_dev32_r_a5_teacher_summary_v1",
+  "status": "COMPLETE_VERIFIED"
+}
