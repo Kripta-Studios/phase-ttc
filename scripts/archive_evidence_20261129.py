@@ -77,6 +77,24 @@ REPO_SOURCES = (
     "docs/sota_20261121/dev32_outer",
     "artifacts/rgb_scale_matching_20261129",
     "docs/sota_20261121/rgb_scale_matching",
+    # Post-recovery local follow-ups.  These roots are intentionally broad enough to retain
+    # each trial's sealed predictions, checkpoints, configuration and final hash receipts while
+    # remaining inside the derived-evidence boundary.  Missing roots are reported as optional so
+    # the selection can be frozen before the independently run trials finish.
+    "artifacts/dev32_outer/natural_concordance",
+    "artifacts/dev32_outer/natural_concordance_fold0_256",
+    "artifacts/dev32_outer/natural_concordance_fold1_256",
+    "artifacts/dev32_outer/natural_concordance_fold2_256",
+    "artifacts/dev32_outer/natural_concordance_fold3_256",
+    "artifacts/dev32_outer/natural_concordance_fold4_256",
+    "artifacts/dev32_outer/natural_concordance_fivefold_summary",
+    "docs/sota_20261121/dev32_outer/natural_concordance",
+    # The earlier panel226/ directory is a superseded pre-label attempt and is intentionally
+    # excluded.  Only the producer-authorized blind seals are eligible.
+    "artifacts/sota_20261121/event_detector_memory/panel226_blind",
+    "artifacts/sota_20261121/event_detector_memory/panel264_blind",
+    "docs/sota_20261121/event_detector_memory",
+    "docs/sota_20261121/parallel_followup",
     "operational/clean_ttc_boost/models",
     "operational/clean_ttc_boost/run/OOF_PREDICTIONS.npz",
     "operational/coda_transfer/run/PREDICTIONS_SEALED.csv",
@@ -102,6 +120,22 @@ REPO_SOURCES = (
     "artifacts/dataset/coda_transfer/replication/SCORED_ROWS.csv",
     "docs/sota_20261121/coda_transfer/RUN_RECEIPT.json",
     "docs/sota_20261121/coda_transfer/replication/RUN_RECEIPT.json",
+)
+
+FOLLOWUP_REPO_SOURCES = (
+    "artifacts/dev32_outer/natural_concordance_fold0_256",
+    "artifacts/dev32_outer/natural_concordance_fold1_256",
+    "artifacts/dev32_outer/natural_concordance_fold2_256",
+    "artifacts/dev32_outer/natural_concordance_fold3_256",
+    "artifacts/dev32_outer/natural_concordance_fold4_256",
+    "artifacts/dev32_outer/natural_concordance_fivefold_summary",
+    "docs/sota_20261121/dev32_outer/natural_concordance",
+    "artifacts/sota_20261121/event_detector_memory/panel226_blind",
+    "artifacts/sota_20261121/event_detector_memory/panel264_blind",
+    "docs/sota_20261121/event_detector_memory",
+    "docs/sota_20261121/parallel_followup",
+    "docs/sota_20261121/storage/EVIDENCE_20261129_RECOVERY.md",
+    "scripts/archive_evidence_20261129.py",
 )
 
 
@@ -176,6 +210,111 @@ def inventory(
             raise ValueError(f"conflicting source identity in evidence inventory: {identity}")
         unique[identity] = row
     return sorted(unique.values(), key=lambda row: (row[0], row[1].as_posix())), missing
+
+
+def repo_inventory(
+    sources: tuple[str, ...] = REPO_SOURCES,
+) -> tuple[list[tuple[str, Path, Path]], list[str]]:
+    """Inventory only selected repository evidence for an offline incremental pass."""
+    rows: list[tuple[str, Path, Path]] = []
+    missing: list[str] = []
+    for relative_text in sources:
+        relative = Path(relative_text)
+        found = files_under(REPO / relative)
+        if not found:
+            missing.append(f"repo/{relative.as_posix()}")
+        rows.extend(("repo", path.relative_to(REPO), path) for path in found)
+    unique = {(row[0], row[1].as_posix()): row for row in rows}
+    return sorted(unique.values(), key=lambda row: row[1].as_posix()), missing
+
+
+def archive_repo_snapshot(
+    archive: Path,
+    snapshot: str,
+    sources: tuple[str, ...] = FOLLOWUP_REPO_SOURCES,
+) -> Path:
+    """Create a self-contained repository-only archive without external evidence roots."""
+    manifests = archive / "manifests"
+    manifest_path = manifests / f"EVIDENCE_{snapshot}.json"
+    if manifest_path.exists() or manifest_path.with_suffix(".json.sha256").exists():
+        raise FileExistsError(f"snapshot already exists; refusing overwrite: {manifest_path}")
+    rows, missing = repo_inventory(sources)
+    if missing:
+        raise FileNotFoundError(f"required follow-up evidence is missing: {missing}")
+    staging = archive / ".staging" / snapshot
+    if staging.exists():
+        raise FileExistsError(f"staging already exists; inspect it before retrying: {staging}")
+    staging.mkdir(parents=True)
+    append_journal(
+        archive,
+        {"event": "repo_snapshot_started", "snapshot": snapshot, "files": len(rows)},
+    )
+    entries: list[dict[str, Any]] = []
+    try:
+        for index, (source_id, relative, source_path) in enumerate(rows):
+            before_size = source_path.stat().st_size
+            digest = sha256(source_path)
+            if source_path.stat().st_size != before_size:
+                raise RuntimeError(f"source size changed while hashing: {source_path}")
+            destination = object_path(archive, digest)
+            if destination.exists():
+                if destination.stat().st_size != before_size or sha256(destination) != digest:
+                    raise ValueError(f"existing object does not match its digest: {destination}")
+            else:
+                temporary = staging / f"{index:06d}.{digest}.part"
+                shutil.copyfile(source_path, temporary)
+                if temporary.stat().st_size != before_size or sha256(temporary) != digest:
+                    raise ValueError(f"staged copy differs from source: {source_path}")
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                temporary.replace(destination)
+            entries.append(
+                {
+                    "source_root": source_id,
+                    "source_relative_path": relative.as_posix(),
+                    "bytes": before_size,
+                    "sha256": digest,
+                    "object_relative_path": destination.relative_to(archive).as_posix(),
+                }
+            )
+        payload = {
+            "schema": "phase_ttc_local_evidence_v1",
+            "snapshot": snapshot,
+            "created_utc": datetime.now(UTC).isoformat(),
+            "source_roots": {"repo": "repository root (portable, resolve at restore time)"},
+            "selection": (
+                "self-contained 2026-11-29 local follow-up derived evidence; "
+                "no raw datasets, media, source parquet or superseded panel226"
+            ),
+            "file_count": len(entries),
+            "logical_bytes": sum(entry["bytes"] for entry in entries),
+            "missing_optional_sources": [],
+            "files": entries,
+        }
+        manifests.mkdir(parents=True, exist_ok=True)
+        temporary_manifest = staging / manifest_path.name
+        temporary_manifest.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        manifest_digest = sha256(temporary_manifest)
+        temporary_manifest.replace(manifest_path)
+        manifest_path.with_suffix(".json.sha256").write_text(
+            f"{manifest_digest}  {manifest_path.name}\n", encoding="ascii"
+        )
+        verified = verify_manifest(archive, manifest_path)
+        append_journal(
+            archive,
+            {
+                "event": "repo_snapshot_verified",
+                "snapshot": snapshot,
+                "manifest_sha256": manifest_digest,
+                **verified,
+            },
+        )
+        return manifest_path
+    except Exception as error:
+        append_journal(
+            archive,
+            {"event": "repo_snapshot_failed", "snapshot": snapshot, "error": repr(error)},
+        )
+        raise
 
 
 def object_path(archive: Path, digest: str) -> Path:
@@ -317,6 +456,121 @@ def archive_snapshot(
         raise
 
 
+def archive_repo_increment(
+    archive: Path,
+    base_manifest_path: Path,
+    snapshot: str,
+) -> Path:
+    """Stage changed repository evidence over an immutable, remotely verified manifest.
+
+    The base manifest's external entries and prior repository paths are retained. Only current
+    selected repository paths are added or replaced. Objects already named by the base manifest
+    are not recopied; the completed manifest must therefore be fully verified at its destination.
+    """
+    base_raw = base_manifest_path.read_bytes()
+    base = json.loads(base_raw)
+    if base.get("schema") != "phase_ttc_local_evidence_v1":
+        raise ValueError("unsupported base evidence manifest schema")
+    manifests = archive / "manifests"
+    manifest_path = manifests / f"EVIDENCE_{snapshot}.json"
+    if manifest_path.exists() or manifest_path.with_suffix(".json.sha256").exists():
+        raise FileExistsError(f"snapshot already exists; refusing overwrite: {manifest_path}")
+    staging = archive / ".staging" / snapshot
+    if staging.exists():
+        raise FileExistsError(f"staging already exists; inspect it before retrying: {staging}")
+    staging.mkdir(parents=True)
+    rows, missing = repo_inventory()
+    entries = {
+        (entry["source_root"], entry["source_relative_path"]): dict(entry)
+        for entry in base["files"]
+    }
+    base_hashes = {entry["sha256"] for entry in base["files"]}
+    copied = 0
+    append_journal(
+        archive,
+        {
+            "event": "repo_increment_started",
+            "snapshot": snapshot,
+            "base_manifest_sha256": hashlib.sha256(base_raw).hexdigest(),
+            "repo_files": len(rows),
+        },
+    )
+    try:
+        for index, (source_id, relative, source_path) in enumerate(rows):
+            before_size = source_path.stat().st_size
+            digest = sha256(source_path)
+            if source_path.stat().st_size != before_size:
+                raise RuntimeError(f"source size changed while hashing: {source_path}")
+            destination = object_path(archive, digest)
+            if digest not in base_hashes and not destination.exists():
+                temporary = staging / f"{index:06d}.{digest}.part"
+                shutil.copyfile(source_path, temporary)
+                if temporary.stat().st_size != before_size or sha256(temporary) != digest:
+                    raise ValueError(f"staged copy differs from source: {source_path}")
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                temporary.replace(destination)
+                copied += 1
+            elif destination.exists() and (
+                destination.stat().st_size != before_size or sha256(destination) != digest
+            ):
+                raise ValueError(f"existing staged object does not match its digest: {destination}")
+            entries[(source_id, relative.as_posix())] = {
+                "source_root": source_id,
+                "source_relative_path": relative.as_posix(),
+                "bytes": before_size,
+                "sha256": digest,
+                "object_relative_path": object_path(archive, digest)
+                .relative_to(archive)
+                .as_posix(),
+            }
+        final_entries = sorted(
+            entries.values(),
+            key=lambda entry: (entry["source_root"], entry["source_relative_path"]),
+        )
+        payload = {
+            **{key: value for key, value in base.items() if key != "files"},
+            "snapshot": snapshot,
+            "created_utc": datetime.now(UTC).isoformat(),
+            "selection": (
+                "immutable verified base plus current derived repository evidence; "
+                "no raw datasets or media"
+            ),
+            "base_manifest": base_manifest_path.name,
+            "base_manifest_sha256": hashlib.sha256(base_raw).hexdigest(),
+            "file_count": len(final_entries),
+            "logical_bytes": sum(entry["bytes"] for entry in final_entries),
+            "missing_optional_sources": missing,
+            "files": final_entries,
+        }
+        manifests.mkdir(parents=True, exist_ok=True)
+        temporary_manifest = staging / manifest_path.name
+        temporary_manifest.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        manifest_digest = sha256(temporary_manifest)
+        temporary_manifest.replace(manifest_path)
+        manifest_path.with_suffix(".json.sha256").write_text(
+            f"{manifest_digest}  {manifest_path.name}\n", encoding="ascii"
+        )
+        append_journal(
+            archive,
+            {
+                "event": "repo_increment_staged",
+                "snapshot": snapshot,
+                "manifest_sha256": manifest_digest,
+                "files": len(final_entries),
+                "logical_bytes": payload["logical_bytes"],
+                "new_objects_staged": copied,
+                "destination_verification_required": True,
+            },
+        )
+        return manifest_path
+    except Exception as error:
+        append_journal(
+            archive,
+            {"event": "repo_increment_failed", "snapshot": snapshot, "error": repr(error)},
+        )
+        raise
+
+
 def restore(archive: Path, manifest_path: Path, destination: Path) -> None:
     """Restore into a new directory; existing destinations are never merged or overwritten."""
     if destination.exists():
@@ -334,7 +588,10 @@ def restore(archive: Path, manifest_path: Path, destination: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("archive", "verify", "restore"))
+    parser.add_argument(
+        "command",
+        choices=("archive", "repo-snapshot", "repo-increment", "verify", "restore"),
+    )
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--external", type=Path, default=DEFAULT_EXTERNAL)
     parser.add_argument("--detector-p0", type=Path, default=DEFAULT_DETECTOR_P0)
@@ -343,6 +600,7 @@ def main() -> int:
     parser.add_argument("--teacher-manifest", type=Path, default=DEFAULT_TEACHER_MANIFEST)
     parser.add_argument("--snapshot", default=datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"))
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--base-manifest", type=Path)
     parser.add_argument("--destination", type=Path)
     args = parser.parse_args()
     archive = args.archive.resolve()
@@ -357,6 +615,12 @@ def main() -> int:
             args.snapshot,
         )
         print(path)
+    elif args.command == "repo-snapshot":
+        print(archive_repo_snapshot(archive, args.snapshot))
+    elif args.command == "repo-increment":
+        if args.base_manifest is None:
+            raise ValueError("--base-manifest is required for repo-increment")
+        print(archive_repo_increment(archive, args.base_manifest.resolve(), args.snapshot))
     elif args.command == "verify":
         if args.manifest is None:
             raise ValueError("--manifest is required for verify")

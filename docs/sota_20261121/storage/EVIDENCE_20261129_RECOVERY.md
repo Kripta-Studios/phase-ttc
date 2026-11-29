@@ -99,3 +99,43 @@ Restore only into a path that does not exist:
 ```
 
 The restore command refuses to merge with or overwrite an existing destination.
+
+## Pending local follow-up increment
+
+`EVIDENCE_MAC_FINAL_RECOVERY.json` remains the verified recovery baseline; it must not be
+rewritten. A later, separately named manifest may append the local follow-up trials only after
+all three producers have closed:
+
+- natural-distribution concordance: protocol/panel, five sealed blind predictions, five
+  checkpoints, scored predictions, aggregate receipt and their final hashes;
+- event-detector causal memory: both frozen checkpoint identities, both token calendars,
+  target-blind prediction seals, scored results and the final receipt;
+- paired timing: frozen checkpoint/config/input identities, raw repetitions, aggregate timing
+  result, environment and final seal.
+
+The archive selection already admits their derived-evidence roots. A root that has not yet been
+produced is reported under `missing_optional_sources`; that is not sufficient for a terminal
+follow-up snapshot. Before publication, require every expected root, verify source receipts
+against the files they name, create a new append-only manifest, transfer only previously absent
+objects to the Mac, and perform a full Mac-side size and SHA-256 read-back. No raw dataset,
+parquet source, media, cache root, Test12 label or cloud workspace belongs in this increment.
+
+If the external E: volume or Mac is temporarily unavailable, preserve the closed follow-up as a
+self-contained repository-only archive on C: without modifying either prior store:
+
+```powershell
+uv run python scripts/archive_evidence_20261129.py repo-snapshot `
+  --snapshot FOLLOWUP_LOCAL_FINAL `
+  --archive C:\PHASE_TTC_EVIDENCE_FOLLOWUP_20261129
+
+uv run python scripts/archive_evidence_20261129.py verify `
+  --archive C:\PHASE_TTC_EVIDENCE_FOLLOWUP_20261129 `
+  --manifest C:\PHASE_TTC_EVIDENCE_FOLLOWUP_20261129\manifests\EVIDENCE_FOLLOWUP_LOCAL_FINAL.json
+```
+
+The standalone selection contains only the five natural-concordance folds and aggregate, the two
+authorized event-memory blind packages, their documentation/timing evidence, the central parallel
+follow-up report and recovery tooling. It fails closed if any expected root is absent and excludes
+the superseded `event_detector_memory/panel226` directory. Restore it only to a new directory.
+When the Mac returns, copy this archive's content-addressed objects and manifest under a new name,
+then run a complete Mac-side verification; never overwrite `EVIDENCE_MAC_FINAL_RECOVERY.json`.
