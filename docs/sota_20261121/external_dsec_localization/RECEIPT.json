@@ -1,0 +1,74 @@
+{
+  "schema_version": "phase_ttc_external_dsec_localization_receipt_v1",
+  "status": "complete",
+  "date": "2026-11-29",
+  "license_evidence": {
+    "dataset_page": "https://dsec.ifi.uzh.ch/",
+    "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+    "detection_extension_page": "https://dsec.ifi.uzh.ch/dsec-detection/",
+    "extension_readme": "https://github.com/uzh-rpg/dsec-det/blob/81e381dc0fc1b1a540a604a970a37de038abb83b/readme.md",
+    "extension_repository_commit": "81e381dc0fc1b1a540a604a970a37de038abb83b",
+    "extension_readme_utf8_sha256": "c62602805fd49a985dae3c61ef95111c49ce27a08171a2f8e115dacd1d03430a",
+    "extension_code_license_utf8_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "readme_contract": "labels are in the distorted event view; detection timestamps are microseconds; boxes use top-left x/y plus width/height"
+  },
+  "download": {
+    "destination": "E:/PHASE_TTC_EXTERNAL_DSEC_THUN00A",
+    "maximum_authorized_bytes": 1000000000,
+    "downloaded_bytes": 302570770,
+    "files": [
+      {
+        "name": "thun_00_a_events_left.zip",
+        "url": "https://download.ifi.uzh.ch/rpg/DSEC/train/thun_00_a/thun_00_a_events_left.zip",
+        "bytes": 298970058,
+        "sha256": "63ed84769edb576cad8e99d9ba5234a597b00eaa8513ccc82f253c1de56780f0"
+      },
+      {
+        "name": "train_object_detections.zip",
+        "url": "https://download.ifi.uzh.ch/rpg/DSEC/train_object_detection_coarse/train_object_detections.zip",
+        "bytes": 3600712,
+        "sha256": "88c1adf4aeaf970d3fdd591dd222088de2c8b69f7ea36e88be5c184868ddc847"
+      }
+    ],
+    "extraction_note": "bsdtar extracted the requested members successfully but returned non-zero on the events archive only because Windows could not restore archive timestamps. Python zipfile.testzip returned null for both complete archives, proving every member CRC; events.h5 CRC32 is 2ba93188 and thun_00_a tracks.npy CRC32 is ffbeb0b1. Extracted sizes and SHA-256 hashes were also verified before evaluation.",
+    "extracted_members": [
+      {
+        "path": "extracted/events.h5",
+        "bytes": 301147322,
+        "sha256": "ba2802de00445580c99f392dcc7e58708b97d5f91810343e3cfeb1686dabf066"
+      },
+      {
+        "path": "extracted/train/thun_00_a/object_detections/left/tracks.npy",
+        "bytes": 30352,
+        "sha256": "521b7e2882dd61ced7a451357fcf0d953c055771ee9a413672b55e21d4b5311e"
+      }
+    ]
+  },
+  "execution": {
+    "device": "cpu",
+    "torch_threads": 1,
+    "weights": "artifacts/sota_20261121/event_detector226/model.pt",
+    "weights_sha256": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec",
+    "runner": "operational/external_dsec_localization/run.py",
+    "runner_sha256": "a9952683b3215af436917abc688924b95005fd096e1dfaf312c8bc466eecda6e",
+    "preregistration": "docs/sota_20261121/external_dsec_localization/PREREGISTRATION.json",
+    "preregistration_sha256": "0e7876571ac282dda39159d6e10f2239eb5805a0e5c5f631b27e4f38d39f9e2c",
+    "results": "docs/sota_20261121/external_dsec_localization/RESULTS.json",
+    "results_sha256": "77473302236f5117ec45b3797a19dd6a43ccf7805a4a12b71bddf44261ce37fc",
+    "command": ".venv/Scripts/python -m operational.external_dsec_localization.run --events E:/PHASE_TTC_EXTERNAL_DSEC_THUN00A/extracted/events.h5 --tracks E:/PHASE_TTC_EXTERNAL_DSEC_THUN00A/extracted/train/thun_00_a/object_detections/left/tracks.npy --weights artifacts/sota_20261121/event_detector226/model.pt --preregistration docs/sota_20261121/external_dsec_localization/PREREGISTRATION.json --output docs/sota_20261121/external_dsec_localization/RESULTS.json"
+  },
+  "dual_carry_followup": {
+    "status": "complete_retrospective_after_single_detector_label_exposure",
+    "candidate_weights": "artifacts/sota_20261121/event_detector_aug/model.pt",
+    "candidate_weights_sha256": "b82556eb2de631f4f0d02f6c8faefc0aa2a210685c5515a51f3e57fad74d5a83",
+    "amendment": "docs/sota_20261121/external_dsec_localization/AMENDMENT_DUAL_CARRY.json",
+    "amendment_sha256": "712fa0270700fd9a92d5b59da7ce1a7e0e6fb1de42c3d03116d5d88659cb2105",
+    "runner": "operational/external_dsec_localization/dual_carry.py",
+    "runner_sha256": "fe319334eadbce8c15a807e31fcad6df1644f858cc42751d979d9ab3040e071a",
+    "results": "docs/sota_20261121/external_dsec_localization/DUAL_CARRY_RESULTS.json",
+    "results_sha256": "808e3fddeb5dbcc262f6b11fa480d41561d1b5789096723e5a04b218d1d2c222",
+    "history": "238 eligible ticks processed chronologically; original 160 scored; first tick reset with empty carry",
+    "command": ".venv/Scripts/python -m operational.external_dsec_localization.dual_carry --events E:/PHASE_TTC_EXTERNAL_DSEC_THUN00A/extracted/events.h5 --tracks E:/PHASE_TTC_EXTERNAL_DSEC_THUN00A/extracted/train/thun_00_a/object_detections/left/tracks.npy --frozen-weights artifacts/sota_20261121/event_detector226/model.pt --candidate-weights artifacts/sota_20261121/event_detector_aug/model.pt --amendment docs/sota_20261121/external_dsec_localization/AMENDMENT_DUAL_CARRY.json --output docs/sota_20261121/external_dsec_localization/DUAL_CARRY_RESULTS.json"
+  },
+  "claim_boundary": "Descriptive single-sequence external domain-shift localization screen only. It does not validate TTC, tracking, calibration, uncertainty, safety, or broad external generalization."
+}

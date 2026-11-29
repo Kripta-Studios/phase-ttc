@@ -1,0 +1,1375 @@
+{
+  "schema_version": "phase_ttc_external_dsec_localization_result_v1",
+  "status": "complete_descriptive_single_sequence_domain_shift_screen",
+  "claim_boundary": "No TTC, tracking, calibration, uncertainty, safety, or external-generalization claim. One small fixed-camera-domain screen of a frozen eAP-trained detector.",
+  "sequence_id": "thun_00_a",
+  "calendar": {
+    "eligible_timestamps": 238,
+    "selected_timestamps": 160,
+    "first_timestamp_us": 49599250524,
+    "last_timestamp_us": 49611100436
+  },
+  "clock_and_frame_binding": {
+    "event_t_offset_us": 49599200165,
+    "first_event_absolute_us": 49599200165,
+    "last_event_absolute_us": 49611101164,
+    "label_frame": "left distorted event view",
+    "source_resolution": [
+      640,
+      480
+    ],
+    "model_resolution": [
+      1280,
+      720
+    ],
+    "scale": 1.5,
+    "horizontal_padding_pixels": 160.0
+  },
+  "source_annotation_inventory": {
+    "rows": 912,
+    "unique_timestamps": 239,
+    "class_rows": {
+      "pedestrian": 239,
+      "car": 673
+    }
+  },
+  "metrics": {
+    "all_classes": {
+      "frames": 160,
+      "ground_truth_boxes": 610,
+      "prediction_boxes": 5120,
+      "matched_iou_0_3": 102,
+      "matched_iou_0_5": 43,
+      "matched_recall_iou_0_3": 0.16721311475409836,
+      "matched_recall_iou_0_5": 0.07049180327868852,
+      "precision_iou_0_3": 0.019921875,
+      "precision_iou_0_5": 0.0083984375,
+      "mean_best_iou_per_ground_truth": 0.12488075509089211,
+      "median_best_iou_per_ground_truth": 0.031151304372767783,
+      "class_agnostic_ap50": 0.0021386014200966423
+    },
+    "vehicle_like_subset": {
+      "frames": 160,
+      "ground_truth_boxes": 450,
+      "prediction_boxes": 5120,
+      "matched_iou_0_3": 96,
+      "matched_iou_0_5": 40,
+      "matched_recall_iou_0_3": 0.21333333333333335,
+      "matched_recall_iou_0_5": 0.08888888888888889,
+      "precision_iou_0_3": 0.01875,
+      "precision_iou_0_5": 0.0078125,
+      "mean_best_iou_per_ground_truth": 0.15174772798867575,
+      "median_best_iou_per_ground_truth": 0.05176403657419355,
+      "class_agnostic_ap50": 0.002758563943031965
+    }
+  },
+  "timing": {
+    "device": "cpu",
+    "torch_threads": 1,
+    "raster_total_seconds": 5.62405159973423,
+    "inference_total_seconds": 1.8489766000420786,
+    "raster_mean_ms": 35.15032249833894,
+    "inference_mean_ms": 11.556103750262992
+  },
+  "events_per_window": {
+    "mean": 450524.425,
+    "median": 438599.5,
+    "minimum": 156213,
+    "maximum": 817789
+  },
+  "artifact_hashes": {
+    "events_h5": "ba2802de00445580c99f392dcc7e58708b97d5f91810343e3cfeb1686dabf066",
+    "tracks_npy": "521b7e2882dd61ced7a451357fcf0d953c055771ee9a413672b55e21d4b5311e",
+    "weights": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec",
+    "preregistration": "0e7876571ac282dda39159d6e10f2239eb5805a0e5c5f631b27e4f38d39f9e2c",
+    "runner": "a9952683b3215af436917abc688924b95005fd096e1dfaf312c8bc466eecda6e"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "torch": "2.11.0+cu128",
+    "h5py": "3.16.0"
+  },
+  "per_frame_diagnostics": [
+    {
+      "timestamp_us": 49599250524,
+      "events": 409578,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.17299476410725542
+    },
+    {
+      "timestamp_us": 49599300523,
+      "events": 377986,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.15198656789237217
+    },
+    {
+      "timestamp_us": 49599350527,
+      "events": 334878,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.031534081077686356
+    },
+    {
+      "timestamp_us": 49599450525,
+      "events": 305658,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.08657351425729025
+    },
+    {
+      "timestamp_us": 49599500511,
+      "events": 322776,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.13331294016342052
+    },
+    {
+      "timestamp_us": 49599600529,
+      "events": 401473,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0340141609491448
+    },
+    {
+      "timestamp_us": 49599650530,
+      "events": 396732,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.026652903953702844
+    },
+    {
+      "timestamp_us": 49599750512,
+      "events": 381023,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    },
+    {
+      "timestamp_us": 49599800517,
+      "events": 391369,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.10091109685124812
+    },
+    {
+      "timestamp_us": 49599900532,
+      "events": 414424,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    },
+    {
+      "timestamp_us": 49599950538,
+      "events": 409159,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    },
+    {
+      "timestamp_us": 49600050500,
+      "events": 409559,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.026588663798919162
+    },
+    {
+      "timestamp_us": 49600100510,
+      "events": 395482,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.227793669956355
+    },
+    {
+      "timestamp_us": 49600200516,
+      "events": 404316,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.15889928776450374
+    },
+    {
+      "timestamp_us": 49600250516,
+      "events": 416603,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.17819656900320022
+    },
+    {
+      "timestamp_us": 49600350498,
+      "events": 431721,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.10299975891142311
+    },
+    {
+      "timestamp_us": 49600400520,
+      "events": 445700,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.18214197210989935
+    },
+    {
+      "timestamp_us": 49600500506,
+      "events": 459681,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.20497427205399124
+    },
+    {
+      "timestamp_us": 49600550506,
+      "events": 455489,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.1108780245351499
+    },
+    {
+      "timestamp_us": 49600650508,
+      "events": 454385,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.05617125551327549
+    },
+    {
+      "timestamp_us": 49600700526,
+      "events": 461853,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.05767153893203451
+    },
+    {
+      "timestamp_us": 49600800532,
+      "events": 470012,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.021182824090154213
+    },
+    {
+      "timestamp_us": 49600850508,
+      "events": 487395,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.00496930520435955
+    },
+    {
+      "timestamp_us": 49600950514,
+      "events": 520538,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.11444849957745348
+    },
+    {
+      "timestamp_us": 49601000456,
+      "events": 538325,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.1336718414581136
+    },
+    {
+      "timestamp_us": 49601100490,
+      "events": 572997,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.10235686786595517
+    },
+    {
+      "timestamp_us": 49601150488,
+      "events": 594735,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.09031723196100291
+    },
+    {
+      "timestamp_us": 49601250518,
+      "events": 651608,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.051558446921697
+    },
+    {
+      "timestamp_us": 49601300490,
+      "events": 678052,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.09059654726582916
+    },
+    {
+      "timestamp_us": 49601400499,
+      "events": 751868,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.10264065363091986
+    },
+    {
+      "timestamp_us": 49601450503,
+      "events": 724250,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.0729338005254933
+    },
+    {
+      "timestamp_us": 49601550507,
+      "events": 639048,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.17559237031340186
+    },
+    {
+      "timestamp_us": 49601600508,
+      "events": 606455,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.13629397340119168
+    },
+    {
+      "timestamp_us": 49601700514,
+      "events": 515348,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.13246581671845545
+    },
+    {
+      "timestamp_us": 49601750515,
+      "events": 493717,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.21089700441290757
+    },
+    {
+      "timestamp_us": 49601850513,
+      "events": 438434,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.15938543290331628
+    },
+    {
+      "timestamp_us": 49601900514,
+      "events": 376449,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.08078696354959765
+    },
+    {
+      "timestamp_us": 49602000465,
+      "events": 363789,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.14717932962904115
+    },
+    {
+      "timestamp_us": 49602050506,
+      "events": 350568,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.16300471763244256
+    },
+    {
+      "timestamp_us": 49602150516,
+      "events": 331604,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.07989034990887167
+    },
+    {
+      "timestamp_us": 49602200497,
+      "events": 320743,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.22029177183889032
+    },
+    {
+      "timestamp_us": 49602300506,
+      "events": 250530,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.08810525551697634
+    },
+    {
+      "timestamp_us": 49602350510,
+      "events": 199337,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.3010638003122873
+    },
+    {
+      "timestamp_us": 49602450510,
+      "events": 159646,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.12442225627911474
+    },
+    {
+      "timestamp_us": 49602500528,
+      "events": 156213,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.09176899283171353
+    },
+    {
+      "timestamp_us": 49602600521,
+      "events": 169128,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.19080532206310452
+    },
+    {
+      "timestamp_us": 49602650526,
+      "events": 168384,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.21733027955591083
+    },
+    {
+      "timestamp_us": 49602750528,
+      "events": 158535,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.15264245737407475
+    },
+    {
+      "timestamp_us": 49602800529,
+      "events": 160661,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "predictions": 32,
+      "mean_best_iou": 0.3357299812932376
+    },
+    {
+      "timestamp_us": 49602900514,
+      "events": 171425,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.1871744316382766
+    },
+    {
+      "timestamp_us": 49602950519,
+      "events": 171232,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.20734263625003238
+    },
+    {
+      "timestamp_us": 49603050510,
+      "events": 178885,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.10881393449853254
+    },
+    {
+      "timestamp_us": 49603100528,
+      "events": 196348,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.1805795219199675
+    },
+    {
+      "timestamp_us": 49603200529,
+      "events": 184795,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.1499790003284204
+    },
+    {
+      "timestamp_us": 49603250530,
+      "events": 183897,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.1566677106740248
+    },
+    {
+      "timestamp_us": 49603300524,
+      "events": 189340,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.1277839381207837
+    },
+    {
+      "timestamp_us": 49603400536,
+      "events": 204278,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.12592374437858925
+    },
+    {
+      "timestamp_us": 49603450514,
+      "events": 213511,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "predictions": 32,
+      "mean_best_iou": 0.12150052842052067
+    },
+    {
+      "timestamp_us": 49603550526,
+      "events": 224002,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.2011516306782401
+    },
+    {
+      "timestamp_us": 49603600526,
+      "events": 228765,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.12217306232267394
+    },
+    {
+      "timestamp_us": 49603700534,
+      "events": 241593,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.23882119760201312
+    },
+    {
+      "timestamp_us": 49603750537,
+      "events": 246978,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.2267241970389994
+    },
+    {
+      "timestamp_us": 49603850546,
+      "events": 252036,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.20062809116116434
+    },
+    {
+      "timestamp_us": 49603900547,
+      "events": 272776,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.13367766294999722
+    },
+    {
+      "timestamp_us": 49604000495,
+      "events": 293253,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.06947685180171556
+    },
+    {
+      "timestamp_us": 49604050538,
+      "events": 303474,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.13339025770636112
+    },
+    {
+      "timestamp_us": 49604150553,
+      "events": 339848,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.15256366815487007
+    },
+    {
+      "timestamp_us": 49604200534,
+      "events": 352300,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.28942955665763087
+    },
+    {
+      "timestamp_us": 49604300544,
+      "events": 379146,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.11394255855788063
+    },
+    {
+      "timestamp_us": 49604350546,
+      "events": 397127,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.26085529130042917
+    },
+    {
+      "timestamp_us": 49604450551,
+      "events": 395140,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.22361363444588836
+    },
+    {
+      "timestamp_us": 49604500548,
+      "events": 381913,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.2457385281206901
+    },
+    {
+      "timestamp_us": 49604600567,
+      "events": 379326,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.18419168508155703
+    },
+    {
+      "timestamp_us": 49604650571,
+      "events": 385635,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.18372485266291047
+    },
+    {
+      "timestamp_us": 49604750568,
+      "events": 408559,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.04452020629287915
+    },
+    {
+      "timestamp_us": 49604800570,
+      "events": 429640,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.04296749199780316
+    },
+    {
+      "timestamp_us": 49604900572,
+      "events": 453702,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.030638963764623686
+    },
+    {
+      "timestamp_us": 49604950576,
+      "events": 458315,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.16153996280859728
+    },
+    {
+      "timestamp_us": 49605050560,
+      "events": 486528,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.19622814643598216
+    },
+    {
+      "timestamp_us": 49605100552,
+      "events": 499393,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.19126470921033592
+    },
+    {
+      "timestamp_us": 49605200554,
+      "events": 528792,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.24926221374793825
+    },
+    {
+      "timestamp_us": 49605250556,
+      "events": 549201,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.23896253682950708
+    },
+    {
+      "timestamp_us": 49605350558,
+      "events": 574767,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.3118224216710405
+    },
+    {
+      "timestamp_us": 49605400558,
+      "events": 583201,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.27637530451650677
+    },
+    {
+      "timestamp_us": 49605500556,
+      "events": 592880,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.0574818758082239
+    },
+    {
+      "timestamp_us": 49605550562,
+      "events": 595718,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.06392804034509761
+    },
+    {
+      "timestamp_us": 49605650549,
+      "events": 614471,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.03743034536662188
+    },
+    {
+      "timestamp_us": 49605700547,
+      "events": 619770,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.012557577352960918
+    },
+    {
+      "timestamp_us": 49605800547,
+      "events": 595096,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.20028985457790324
+    },
+    {
+      "timestamp_us": 49605850544,
+      "events": 579758,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.2725260067451069
+    },
+    {
+      "timestamp_us": 49605950535,
+      "events": 548541,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    },
+    {
+      "timestamp_us": 49606000478,
+      "events": 533300,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.1618253731629886
+    },
+    {
+      "timestamp_us": 49606100507,
+      "events": 472734,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.04925880149565203
+    },
+    {
+      "timestamp_us": 49606150504,
+      "events": 436234,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.045644142362618115
+    },
+    {
+      "timestamp_us": 49606250502,
+      "events": 351113,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    },
+    {
+      "timestamp_us": 49606300504,
+      "events": 306413,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.09315889485254626
+    },
+    {
+      "timestamp_us": 49606400505,
+      "events": 281689,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.15709037451319754
+    },
+    {
+      "timestamp_us": 49606450502,
+      "events": 286415,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.09309298462682866
+    },
+    {
+      "timestamp_us": 49606550506,
+      "events": 313964,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.22453350939271205
+    },
+    {
+      "timestamp_us": 49606600504,
+      "events": 315184,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.13446223595168466
+    },
+    {
+      "timestamp_us": 49606700505,
+      "events": 282179,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.11959625758269031
+    },
+    {
+      "timestamp_us": 49606750522,
+      "events": 298393,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.22658278411220717
+    },
+    {
+      "timestamp_us": 49606850524,
+      "events": 325818,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.006426375154579313
+    },
+    {
+      "timestamp_us": 49606900525,
+      "events": 344305,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.17546478431225623
+    },
+    {
+      "timestamp_us": 49607000460,
+      "events": 395752,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.19000129880788433
+    },
+    {
+      "timestamp_us": 49607050493,
+      "events": 426947,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.12476370646616425
+    },
+    {
+      "timestamp_us": 49607150507,
+      "events": 467787,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.26411491770891027
+    },
+    {
+      "timestamp_us": 49607200504,
+      "events": 489906,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.24280088775400074
+    },
+    {
+      "timestamp_us": 49607250502,
+      "events": 512566,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.05495765744469089
+    },
+    {
+      "timestamp_us": 49607350499,
+      "events": 546791,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.055790219187845075
+    },
+    {
+      "timestamp_us": 49607400500,
+      "events": 538255,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.16911777143695747
+    },
+    {
+      "timestamp_us": 49607500494,
+      "events": 507133,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.13314910679586017
+    },
+    {
+      "timestamp_us": 49607550507,
+      "events": 489106,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.23791531955516657
+    },
+    {
+      "timestamp_us": 49607650498,
+      "events": 475583,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.014438208150138701
+    },
+    {
+      "timestamp_us": 49607700501,
+      "events": 476818,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.060512565959778976
+    },
+    {
+      "timestamp_us": 49607800502,
+      "events": 490498,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.2775231640484061
+    },
+    {
+      "timestamp_us": 49607850502,
+      "events": 513916,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.19083067760480624
+    },
+    {
+      "timestamp_us": 49607950500,
+      "events": 522300,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.016327065788624126
+    },
+    {
+      "timestamp_us": 49608000438,
+      "events": 541583,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.06341379380990461
+    },
+    {
+      "timestamp_us": 49608100466,
+      "events": 583436,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.06701564198872702
+    },
+    {
+      "timestamp_us": 49608150463,
+      "events": 599138,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.08862887472121003
+    },
+    {
+      "timestamp_us": 49608250485,
+      "events": 640165,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.0518796786286687
+    },
+    {
+      "timestamp_us": 49608300486,
+      "events": 651305,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.2850049699816857
+    },
+    {
+      "timestamp_us": 49608400488,
+      "events": 698182,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.15345674677575064
+    },
+    {
+      "timestamp_us": 49608450489,
+      "events": 693615,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.09755465513427775
+    },
+    {
+      "timestamp_us": 49608550488,
+      "events": 677875,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "predictions": 32,
+      "mean_best_iou": 0.005915965470569845
+    },
+    {
+      "timestamp_us": 49608600489,
+      "events": 689633,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.015263892875974941
+    },
+    {
+      "timestamp_us": 49608700498,
+      "events": 733527,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.000912271016166904
+    },
+    {
+      "timestamp_us": 49608750498,
+      "events": 741316,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0537866527518436
+    },
+    {
+      "timestamp_us": 49608850496,
+      "events": 750799,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.09760925045265474
+    },
+    {
+      "timestamp_us": 49608900499,
+      "events": 747226,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.04888595757840982
+    },
+    {
+      "timestamp_us": 49609000447,
+      "events": 752508,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.000146207905611546
+    },
+    {
+      "timestamp_us": 49609050480,
+      "events": 763376,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    },
+    {
+      "timestamp_us": 49609150500,
+      "events": 742506,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    },
+    {
+      "timestamp_us": 49609200478,
+      "events": 727857,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.06961636811452368
+    },
+    {
+      "timestamp_us": 49609300478,
+      "events": 681835,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.08435725209269508
+    },
+    {
+      "timestamp_us": 49609350500,
+      "events": 669385,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.08894763624701235
+    },
+    {
+      "timestamp_us": 49609450502,
+      "events": 632651,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.015059925931346587
+    },
+    {
+      "timestamp_us": 49609500486,
+      "events": 621554,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.11381178311312652
+    },
+    {
+      "timestamp_us": 49609600484,
+      "events": 586521,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.08322111307674593
+    },
+    {
+      "timestamp_us": 49609650503,
+      "events": 569574,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.03794508789066767
+    },
+    {
+      "timestamp_us": 49609750498,
+      "events": 517695,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    },
+    {
+      "timestamp_us": 49609800496,
+      "events": 478488,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.11681350953896896
+    },
+    {
+      "timestamp_us": 49609900473,
+      "events": 438765,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.03636830813050132
+    },
+    {
+      "timestamp_us": 49609950489,
+      "events": 424038,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.1193421357004063
+    },
+    {
+      "timestamp_us": 49610050462,
+      "events": 394000,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.11769270780320563
+    },
+    {
+      "timestamp_us": 49610100455,
+      "events": 378820,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0028332853778930446
+    },
+    {
+      "timestamp_us": 49610200451,
+      "events": 348402,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.09737664053953976
+    },
+    {
+      "timestamp_us": 49610250446,
+      "events": 335019,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.06859710886879707
+    },
+    {
+      "timestamp_us": 49610350451,
+      "events": 343271,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.16519229281284795
+    },
+    {
+      "timestamp_us": 49610400452,
+      "events": 348142,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.1288557689749378
+    },
+    {
+      "timestamp_us": 49610500454,
+      "events": 372146,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.17518713973334496
+    },
+    {
+      "timestamp_us": 49610550455,
+      "events": 392339,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.3895824164390043
+    },
+    {
+      "timestamp_us": 49610650460,
+      "events": 434278,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.12357567562246778
+    },
+    {
+      "timestamp_us": 49610700460,
+      "events": 458423,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.13903284226491197
+    },
+    {
+      "timestamp_us": 49610800458,
+      "events": 519030,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.1678240913497632
+    },
+    {
+      "timestamp_us": 49610850458,
+      "events": 567494,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.1080297680351094
+    },
+    {
+      "timestamp_us": 49610950460,
+      "events": 671659,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    },
+    {
+      "timestamp_us": 49611000410,
+      "events": 733875,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.07915689018502313
+    },
+    {
+      "timestamp_us": 49611100436,
+      "events": 817789,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "predictions": 32,
+      "mean_best_iou": 0.0
+    }
+  ]
+}

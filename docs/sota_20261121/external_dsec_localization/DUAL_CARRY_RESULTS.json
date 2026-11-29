@@ -1,0 +1,1914 @@
+{
+  "schema_version": "phase_ttc_external_dsec_dual_carry_result_v1",
+  "status": "complete_retrospective_after_single_detector_label_exposure",
+  "exposure_note": "The single-detector DSEC result and labels had already been read. This is therefore a retrospective comparison, not a fresh blind external test. No DSEC result is used to select or modify weights, proposal rules, scaling, categories, calendar, or metrics.",
+  "sequence_id": "thun_00_a",
+  "calendar": {
+    "eligible_timestamps": 238,
+    "selected_timestamps": 160,
+    "identical_to_single_detector_calendar": true
+  },
+  "history": {
+    "processed_history_ticks": 238,
+    "scored_ticks": 160,
+    "first_tick_empty_carry": true
+  },
+  "source_annotation_inventory": {
+    "rows": 912,
+    "unique_timestamps": 239,
+    "class_rows": {
+      "pedestrian": 239,
+      "car": 673
+    }
+  },
+  "metrics": {
+    "frozen_event": {
+      "all_classes": {
+        "frames": 160,
+        "ground_truth_boxes": 610,
+        "prediction_boxes": 5120,
+        "matched_iou_0_3": 102,
+        "matched_iou_0_5": 43,
+        "matched_recall_iou_0_3": 0.16721311475409836,
+        "matched_recall_iou_0_5": 0.07049180327868852,
+        "precision_iou_0_3": 0.019921875,
+        "precision_iou_0_5": 0.0083984375,
+        "mean_best_iou_per_ground_truth": 0.12488075509089211,
+        "median_best_iou_per_ground_truth": 0.031151304372767783,
+        "class_agnostic_ap50": 0.0021386014200966423
+      },
+      "vehicle_like_subset": {
+        "frames": 160,
+        "ground_truth_boxes": 450,
+        "prediction_boxes": 5120,
+        "matched_iou_0_3": 96,
+        "matched_iou_0_5": 40,
+        "matched_recall_iou_0_3": 0.21333333333333335,
+        "matched_recall_iou_0_5": 0.08888888888888889,
+        "precision_iou_0_3": 0.01875,
+        "precision_iou_0_5": 0.0078125,
+        "mean_best_iou_per_ground_truth": 0.15174772798867575,
+        "median_best_iou_per_ground_truth": 0.05176403657419355,
+        "class_agnostic_ap50": 0.002758563943031965
+      }
+    },
+    "dual_16_16": {
+      "all_classes": {
+        "frames": 160,
+        "ground_truth_boxes": 610,
+        "prediction_boxes": 5120,
+        "matched_iou_0_3": 130,
+        "matched_iou_0_5": 71,
+        "matched_recall_iou_0_3": 0.21311475409836064,
+        "matched_recall_iou_0_5": 0.11639344262295082,
+        "precision_iou_0_3": 0.025390625,
+        "precision_iou_0_5": 0.0138671875,
+        "mean_best_iou_per_ground_truth": 0.17761425578777895,
+        "median_best_iou_per_ground_truth": 0.0797898052465695,
+        "class_agnostic_ap50": 0.005822335768017644
+      },
+      "vehicle_like_subset": {
+        "frames": 160,
+        "ground_truth_boxes": 450,
+        "prediction_boxes": 5120,
+        "matched_iou_0_3": 125,
+        "matched_iou_0_5": 69,
+        "matched_recall_iou_0_3": 0.2777777777777778,
+        "matched_recall_iou_0_5": 0.15333333333333332,
+        "precision_iou_0_3": 0.0244140625,
+        "precision_iou_0_5": 0.0134765625,
+        "mean_best_iou_per_ground_truth": 0.21799782658655256,
+        "median_best_iou_per_ground_truth": 0.13017045818202805,
+        "class_agnostic_ap50": 0.007813231893593266
+      }
+    },
+    "carry_previous": {
+      "all_classes": {
+        "frames": 160,
+        "ground_truth_boxes": 610,
+        "prediction_boxes": 5120,
+        "matched_iou_0_3": 117,
+        "matched_iou_0_5": 67,
+        "matched_recall_iou_0_3": 0.1918032786885246,
+        "matched_recall_iou_0_5": 0.10983606557377049,
+        "precision_iou_0_3": 0.0228515625,
+        "precision_iou_0_5": 0.0130859375,
+        "mean_best_iou_per_ground_truth": 0.1765642284013085,
+        "median_best_iou_per_ground_truth": 0.09556265950421128,
+        "class_agnostic_ap50": 0.006836764574894147
+      },
+      "vehicle_like_subset": {
+        "frames": 160,
+        "ground_truth_boxes": 450,
+        "prediction_boxes": 5120,
+        "matched_iou_0_3": 116,
+        "matched_iou_0_5": 67,
+        "matched_recall_iou_0_3": 0.2577777777777778,
+        "matched_recall_iou_0_5": 0.14888888888888888,
+        "precision_iou_0_3": 0.02265625,
+        "precision_iou_0_5": 0.0130859375,
+        "mean_best_iou_per_ground_truth": 0.21851338874582307,
+        "median_best_iou_per_ground_truth": 0.14083774443725805,
+        "class_agnostic_ap50": 0.009267614201523177
+      }
+    }
+  },
+  "per_reference_any_box_eligibility_iou_0_5": {
+    "definition": "Each GT box is independently eligible when any proposal reaches IoU >= 0.5; unlike primary metrics, this diagnostic is not one-to-one greedy matching.",
+    "dual_16_16_vs_frozen_event": {
+      "common": 37,
+      "gained": 34,
+      "lost": 6,
+      "neither": 533
+    },
+    "carry_previous_vs_frozen_event": {
+      "common": 27,
+      "gained": 40,
+      "lost": 16,
+      "neither": 527
+    },
+    "carry_previous_vs_dual_16_16": {
+      "common": 60,
+      "gained": 7,
+      "lost": 11,
+      "neither": 532
+    }
+  },
+  "timing": {
+    "frozen_inference_seconds": 10.876297500217333,
+    "candidate_inference_seconds": 10.37200999999186,
+    "processed_ticks": 238,
+    "frozen_inference_mean_ms": 45.69872899250981,
+    "candidate_inference_mean_ms": 43.57987394954563
+  },
+  "artifact_hashes": {
+    "events_h5": "ba2802de00445580c99f392dcc7e58708b97d5f91810343e3cfeb1686dabf066",
+    "tracks_npy": "521b7e2882dd61ced7a451357fcf0d953c055771ee9a413672b55e21d4b5311e",
+    "frozen_weights": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec",
+    "candidate_weights": "b82556eb2de631f4f0d02f6c8faefc0aa2a210685c5515a51f3e57fad74d5a83",
+    "amendment": "712fa0270700fd9a92d5b59da7ce1a7e0e6fb1de42c3d03116d5d88659cb2105",
+    "runner": "fe319334eadbce8c15a807e31fcad6df1644f858cc42751d979d9ab3040e071a"
+  },
+  "per_frame_diagnostics": [
+    {
+      "timestamp_us": 49599250524,
+      "empty_carry_input": true,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599300523,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599350527,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599450525,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599500511,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599600529,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599650530,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599750512,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599800517,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599900532,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49599950538,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600050500,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600100510,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600200516,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600250516,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600350498,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600400520,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600500506,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600550506,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600650508,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600700526,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600800532,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600850508,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49600950514,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601000456,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601100490,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601150488,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601250518,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601300490,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601400499,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601450503,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601550507,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601600508,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601700514,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601750515,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601850513,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49601900514,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602000465,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602050506,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602150516,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602200497,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602300506,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602350510,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602450510,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602500528,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602600521,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602650526,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602750528,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602800529,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 5,
+      "vehicle_ground_truth_boxes": 4,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602900514,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49602950519,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603050510,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603100528,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603200529,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603250530,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603300524,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603400536,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603450514,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 6,
+      "vehicle_ground_truth_boxes": 5,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603550526,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603600526,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603700534,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603750537,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603850546,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49603900547,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604000495,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604050538,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604150553,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604200534,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604300544,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604350546,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604450551,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604500548,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604600567,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604650571,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604750568,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604800570,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604900572,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49604950576,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605050560,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605100552,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605200554,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605250556,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605350558,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605400558,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605500556,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605550562,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605650549,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605700547,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605800547,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605850544,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49605950535,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606000478,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606100507,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606150504,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606250502,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606300504,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606400505,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606450502,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606550506,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606600504,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606700505,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606750522,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606850524,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49606900525,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607000460,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607050493,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607150507,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607200504,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607250502,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607350499,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607400500,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607500494,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607550507,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607650498,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607700501,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607800502,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607850502,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49607950500,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608000438,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608100466,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608150463,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608250485,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608300486,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608400488,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608450489,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608550488,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 4,
+      "vehicle_ground_truth_boxes": 3,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608600489,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608700498,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608750498,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608850496,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49608900499,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609000447,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609050480,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609150500,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609200478,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609300478,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609350500,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609450502,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609500486,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609600484,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609650503,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609750498,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609800496,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609900473,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49609950489,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610050462,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610100455,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610200451,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610250446,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610350451,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610400452,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610500454,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610550455,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610650460,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610700460,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610800458,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610850458,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49610950460,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49611000410,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    },
+    {
+      "timestamp_us": 49611100436,
+      "empty_carry_input": false,
+      "ground_truth_boxes": 3,
+      "vehicle_ground_truth_boxes": 2,
+      "proposal_counts": {
+        "frozen_event": 32,
+        "dual_16_16": 32,
+        "carry_previous": 32
+      }
+    }
+  ]
+}

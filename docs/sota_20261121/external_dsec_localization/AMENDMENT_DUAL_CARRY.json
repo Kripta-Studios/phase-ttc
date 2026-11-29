@@ -1,0 +1,27 @@
+{
+  "schema_version": "phase_ttc_external_dsec_dual_carry_amendment_v1",
+  "created_local_date": "2026-11-29",
+  "status": "frozen_before_dual_or_carry_predictions",
+  "exposure_note": "The single-detector DSEC result and labels had already been read. This is therefore a retrospective comparison, not a fresh blind external test. No DSEC result is used to select or modify weights, proposal rules, scaling, categories, calendar, or metrics.",
+  "unchanged_parent_protocol": "docs/sota_20261121/external_dsec_localization/PREREGISTRATION.json",
+  "arms": {
+    "dual_16_16": "operational.event_detector_memory.selection.dual_rows: top 16 frozen detector proposals followed by up to 16 augmented-detector proposals not overlapping the retained frozen proposals at IoU >= 0.6",
+    "carry_previous": "operational.event_detector_memory.selection.compete(current_dual, memory_rows(previous_dual)): one-tick prior dual proposals decay by 0.95 and compete with current under the fixed 32-box budget and cross-source IoU 0.6"
+  },
+  "weights": {
+    "frozen": {
+      "path": "artifacts/sota_20261121/event_detector226/model.pt",
+      "sha256": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec"
+    },
+    "augmented": {
+      "path": "artifacts/sota_20261121/event_detector_aug/model.pt",
+      "sha256": "b82556eb2de631f4f0d02f6c8faefc0aa2a210685c5515a51f3e57fad74d5a83"
+    }
+  },
+  "history": {
+    "rule": "Process all 238 eligible DSEC label timestamps in chronological order without scoring the non-calendar ticks, so each scored tick after the first has the actual immediately preceding label tick as causal carry history.",
+    "first_tick": "Sequence state is reset; no earlier eligible tick exists, so fixed compete receives empty carry and emits current dual proposals.",
+    "cross_sequence_state": "none"
+  },
+  "scoring": "Identical 160 timestamps, GT populations, coordinate transform and metrics as RESULTS.json. Report dual_16_16 and carry_previous independently and paired deltas against the already scored frozen detector."
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "phase_ttc_external_dsec_localization_preregistration_v1",
+  "created_local_date": "2026-11-29",
+  "status": "frozen_before_detection_annotation_download_or_read",
+  "purpose": "retrospective external-domain localization-only transport check",
+  "claim_boundary": "No TTC, tracking, calibration, uncertainty, safety, or external-generalization claim. One small fixed-camera-domain screen of a frozen eAP-trained detector.",
+  "dataset": {
+    "name": "DSEC plus DSEC-Detection",
+    "sequence_id": "thun_00_a",
+    "split": "train",
+    "selection_basis": "smallest clearly identified original-DSEC training sequence on the official per-sequence download table among the initially reviewed candidates; selection used only sequence name and published archive size",
+    "events_url": "https://download.ifi.uzh.ch/rpg/DSEC/train/thun_00_a/thun_00_a_events_left.zip",
+    "published_events_archive_size": "285 MB",
+    "labels_url": "https://download.ifi.uzh.ch/rpg/DSEC/train_object_detection_coarse/train_object_detections.zip",
+    "license_url": "https://dsec.ifi.uzh.ch/",
+    "license": "CC BY-SA 4.0",
+    "provenance": "UZH RPG DSEC driving acquisition; institution, sensor, sessions, and collection are distinct from eAP/GarlTTC"
+  },
+  "frozen_detector": {
+    "weights": "artifacts/sota_20261121/event_detector226/model.pt",
+    "sha256": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec",
+    "training_exposure": "2400 supervised event/box rows from 12 eAP pilot sequence identities; no DSEC data",
+    "mode": "CPU inference, eval, no parameter or batch-stat updates"
+  },
+  "input_contract": {
+    "source_event_frame": "DSEC left distorted event view, 640x480",
+    "model_frame": "1280x720",
+    "spatial_transform": "aspect-preserving scale 1.5 to 960x720 then symmetric horizontal padding of 160 pixels; x_model=1.5*x_source+160, y_model=1.5*y_source",
+    "crop": "none",
+    "window": "[label_timestamp_us-40000,label_timestamp_us)",
+    "raster": "polarity-separated counts after coordinate transform, integer floor to 320x180 model raster, log1p(count)*40 clipped to uint8 then float/255",
+    "clock_binding": "DSEC event t is microseconds relative to t_offset; use absolute event time t+t_offset when comparing with uint64 detection timestamps. Abort if the label clock is outside the event clock or if monotonicity fails."
+  },
+  "calendar": {
+    "rule": "sort unique detection timestamps; retain timestamps with a complete prior 40 ms event window; select 160 timestamps by unique integer linspace over the eligible timestamp ordinals (or all if fewer)",
+    "annotation_blind_freeze": "rule fixed before downloading or reading tracks.npy; no box, class, track, or metric field participates"
+  },
+  "categories": {
+    "primary": "all eight DSEC-Detection classes collapsed to class-agnostic foreground",
+    "secondary": "vehicle-like subset car,bus,truck,bicycle,motorcycle",
+    "ignored_for_secondary": "pedestrian,rider,train"
+  },
+  "predictions": {
+    "decoder": "frozen top-32 local peaks with raw sigmoid scores",
+    "no_threshold_tuning": true,
+    "no_nms": true
+  },
+  "metrics": {
+    "matching": "per timestamp, class-agnostic one-to-one greedy matching by descending prediction score to highest-IoU unmatched ground truth",
+    "reported": [
+      "ground_truth_boxes",
+      "prediction_boxes",
+      "matched_recall_iou_0.3",
+      "matched_recall_iou_0.5",
+      "precision_iou_0.3",
+      "precision_iou_0.5",
+      "mean_best_iou_per_ground_truth",
+      "median_best_iou_per_ground_truth",
+      "class_agnostic_ap50"
+    ],
+    "bootstrap": "none; one sequence is descriptive only"
+  },
+  "download_budget": {
+    "maximum_bytes": 1000000000,
+    "destination": "E:/PHASE_TTC_EXTERNAL_DSEC_THUN00A",
+    "abort_if_content_length_or_accumulated_download_exceeds_budget": true
+  }
+}
