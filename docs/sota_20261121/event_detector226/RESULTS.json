@@ -176,18 +176,18 @@
       "gained": 40,
       "lost": 27,
       "paired_mae": {
-        "baseline_mae_seconds": 3.201718325519835,
+        "baseline_mae_seconds": 3.2017183255198347,
         "bootstrap": {
           "replicates": 10000,
           "seed": 20261129,
           "unit": "whole_sequence"
         },
-        "candidate_mae_seconds": 3.8422848500385887,
+        "candidate_mae_seconds": 3.842284850038589,
         "delta_mae_ci95_seconds": [
-          0.0822753805755056,
+          0.08227538057550567,
           1.270895409012585
         ],
-        "delta_mae_seconds": 0.6405665245187541,
+        "delta_mae_seconds": 0.6405665245187544,
         "denominator": 117
       }
     },
@@ -196,7 +196,7 @@
       "gained": 31,
       "lost": 9,
       "paired_mae": {
-        "baseline_mae_seconds": 3.4110854137357958,
+        "baseline_mae_seconds": 3.4110854137357953,
         "bootstrap": {
           "replicates": 10000,
           "seed": 20261129,
@@ -204,10 +204,10 @@
         },
         "candidate_mae_seconds": 3.576304751100252,
         "delta_mae_ci95_seconds": [
-          -0.284010391440228,
-          0.644696761154594
+          -0.28401039144022805,
+          0.6446967611545941
         ],
-        "delta_mae_seconds": 0.1652193373644562,
+        "delta_mae_seconds": 0.16521933736445626,
         "denominator": 135
       }
     }

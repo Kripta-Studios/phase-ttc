@@ -311,7 +311,7 @@ def _paired_support(
     candidate_keys, baseline_keys = set(candidate_matches), set(baseline_matches)
     common = candidate_keys & baseline_keys
     by_sequence: dict[str, list[tuple[float, float]]] = defaultdict(list)
-    for key in common:
+    for key in sorted(common):
         candidate_prediction, target = candidate_matches[key]
         baseline_prediction, _ = baseline_matches[key]
         candidate_error = abs(float(candidate_prediction["ttc"][HEAD]) - target)
