@@ -15,6 +15,15 @@
   "folds": [0, 1, 2, 3, 4],
   "output_template": "artifacts/dev32_outer/mixed_clean_fold{fold}_256",
   "device": "cuda",
+  "git_commit": "0576d8b5ffe5faa6f360f830a467a2f6d5a206bd",
+  "python_version": "3.11.15",
+  "torch_version": "2.11.0+cu128",
+  "cuda_version": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
   "microbatch": 32,
+  "seed": 7,
+  "weights_persisted": false,
+  "refit_note": "Weights were ephemeral. These identities and the mixed_fold CLI permit a scientific refit but do not promise bitwise determinism.",
+  "argv_template": "python -m operational.dev32_outer.mixed_fold --panel docs/sota_20261121/dev32_outer/FIVEFOLD_MIXED_PANEL.json --role-rows E:/E_JEPA_TTC_RGB_PORT/metadata/{P,H,V}_ROWS.parquet --eap-root E:/eAP_dataset --teacher-receipt artifacts/dev32_teacher/r_a5_exact/RECEIPT.json --recipe configs/rgb_port/producers.json --boost-protocol docs/sota_20261121/clean_ttc_boost/PROTOCOL.json --output-dir artifacts/dev32_outer/mixed_clean_fold{fold}_256 --fold {fold} --device cuda",
   "source_frozen_during_execution": true
 }

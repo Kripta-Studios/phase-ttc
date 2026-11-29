@@ -21,3 +21,10 @@ Los selectores entregaron al ajuste los recorridos de desarrollo especificados e
 El primer pase `mixed_fold0_256` siguió la misma ruta de lectura (SHA-256 de `RESULTS.json` `1a1c68a5efba77b452b4e84585894bfef0ee3afcd570f2359c33fce63325b837`). El acceso también alcanza a los pilotos de coste que invocaron `_read_role_rows`. Además, antes de definir esta reserva prospectiva, la ruta histórica de `phase_geometry` cargó `target_phase` y las etiquetas de TRAIN40 completo para su validación cruzada. Por ambos motivos, un lector corregido puede demostrar separación entre ajuste y evaluación en una nueva corrida, pero la reserva de ocho recorridos conserva su exposición histórica. Test12 es una partición distinta y queda fuera de estos archivos.
 
 El acceso a los tensores del teacher tiene un alcance diferente. La auditoría de esos tensores encontró 14 shards mixtos con hasta 256 filas adicionales de características o metadatos y verificó la identidad de las salidas de desarrollo. [Auditoría del teacher](../dev32_teacher/SUMMARY.json)
+
+La primera ejecución completa `mixed_fold0_256` llegó a puntuar 256 filas antes
+de detectar este acceso incidental. El lote antiguo posterior se detuvo durante
+fold 1 y el intento `mixed_noleak_fold0_256` se detuvo antes de cerrar. Ninguno
+forma parte del resumen final. Los cinco endpoints válidos usan las rutas
+`mixed_clean_fold{0..4}_256`, pushdown por token y carga V posterior al sellado
+físico y read-back de predicciones blind.

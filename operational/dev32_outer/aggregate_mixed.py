@@ -112,8 +112,7 @@ def main() -> int:
         "invalid_mid_agreement": float(summarize(truth, agreement)["invalid_mid"]),
         "fold_seconds": [receipt["seconds"] for receipt in receipts],
         "claim_boundary": (
-            "enriched 50% T2 reduced-exposure dev32 panel; "
-            "not Test12 or 69,448-row inference"
+            "enriched 50% T2 reduced-exposure dev32 panel; not Test12 or 69,448-row inference"
         ),
     }
     args.output_dir.mkdir(parents=True, exist_ok=False)

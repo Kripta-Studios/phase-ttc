@@ -149,6 +149,30 @@ en `FIVEFOLD_MIXED_PANEL.json` (SHA-256 `413f103a…ece15`). Cada fold contiene
 siguiente y los recorridos P/H/V son disjuntos. Este freeze permite continuar
 sin adaptar la selección a resultados intermedios.
 
+## Cinco folds mixtos corregidos
+
+Se ejecutaron cinco folds locales en `artifacts/dev32_outer/mixed_clean_fold{0..4}_256`.
+Cada fold usó P/H/V=256, microbatch 32, 128 T2/L1 y 128 T3/L5 por rol. Los
+lectores aplicaron pushdown por los 768 tokens congelados; P se abrió para
+productores/PAIR, H para normalizador/R_CTX/readout y las predicciones V se
+persistieron, hashearon y releyeron antes de abrir sus labels. El boost se
+ajustó con P+H según el diseño primario. Los pesos fueron efímeros: se guardaron
+predicciones y recibos, no checkpoints. El refit se describe por runner,
+recetas, semilla 7 y hashes en `MIXED_CLEAN_EXECUTION_LINEAGE.json`; no se
+afirma determinismo bit a bit.
+
+La agregación verificó cinco IDs de fold, V disjuntos, 1.280 tokens únicos y 32
+recorridos. Control: **295,507 MiD**, MAE 12,157 s. Concordancia: **292,317
+MiD**, MAE 12,134 s. Diferencia concordancia−control: **−3,190 MiD**, IC95%
+bootstrap por recorrido [−5,453, −1,193]; diferencia MAE −0,0225 s, IC95%
+[−0,0521, 0,0082]. Hubo 410/1.280 activaciones y cero fallos/invalid MiD.
+
+Es un panel enriquecido al 50% T2 frente al 4,53% natural de dev32, con
+exposición reducida y contextos L1/L5. No se extrapola a Test12 ni a las 69.448
+consultas dev32. La fuente agregada es
+`artifacts/dev32_outer/mixed_clean_fivefold_summary/OOF_PREDICTIONS.npz`,
+SHA-256 `daaecb48…bd9630`.
+
 ## Comandos y artefactos
 
 Los entrypoints son:
