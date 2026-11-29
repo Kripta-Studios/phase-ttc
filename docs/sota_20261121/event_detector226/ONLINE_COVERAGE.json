@@ -1,0 +1,14 @@
+{
+  "emissions_sha256": "31810ab459bcc9add03e1161ad698ddc69e1a3baf63e1d9c42cdf0e3d25796a8",
+  "timing_sha256": "6d05b07ea116d3be00a4f13a6a4727114d0b8f6591bec79b2132d6885ad7a10b",
+  "observations": 226,
+  "localized": 169,
+  "with_ttc": 157,
+  "proposals": 5096,
+  "unmatched_proposals": 4927,
+  "calibrated_mae_seconds": 4.363224083769647,
+  "event_packet_to_output_ms": {
+    "p50": 7.9940999999999995,
+    "p95": 11.792459999999993
+  }
+}
