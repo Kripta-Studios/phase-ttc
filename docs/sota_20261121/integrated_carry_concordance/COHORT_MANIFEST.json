@@ -1,0 +1,58 @@
+{
+  "schema": "phase_ttc_integrated_carry_concordance_cohort_v1",
+  "status": "BLOCKED_NO_CREDIBLE_COHORT",
+  "population_frozen": false,
+  "rows": [],
+  "minimum_independent_groups": 64,
+  "decision_date": "2026-11-29",
+  "exposure_audit": {
+    "detector_and_rgb_ancestry_enumerated": true,
+    "excluded_populations": [
+      {
+        "population": "eAP TRAIN40 and dev32",
+        "reason": "learned detector, RGB and TTC development exposure"
+      },
+      {
+        "population": "eAP Test12",
+        "reason": "two official submissions were scored and inspected; raw RGB is not locally available"
+      },
+      {
+        "population": "EvTTC Dev32 transfer",
+        "reason": "the frozen transfer policy records prior score inspection for all 32 sequences"
+      },
+      {
+        "population": "EvTTC Benchmark10 / 434 queries",
+        "reason": "a local adaptation evaluation was already scored and inspected"
+      },
+      {
+        "population": "FCWD1/2/3",
+        "reason": "repeated model and diagnostic development exposure"
+      }
+    ],
+    "excluded_acquisition_group_ids": []
+  },
+  "candidate_audit": [
+    {
+      "dataset": "Argoverse 2 Sensor",
+      "status": "NOT_RESERVED",
+      "reason": "public log UUIDs do not establish independent physical acquisition groups; model, detector and evaluator hashes remain unfrozen"
+    },
+    {
+      "dataset": "Boreas-Objects-V1",
+      "status": "INELIGIBLE",
+      "reason": "all public intervals belong to one physical session and no frozen independent TTC construction exists"
+    },
+    {
+      "dataset": "nuPlan",
+      "status": "UNAVAILABLE_FOR_CURRENT_RUN",
+      "reason": "account/terms and selective access are unresolved; train plus validation inventory is about 1.01 TiB"
+    },
+    {
+      "dataset": "TSTTC",
+      "status": "UNAVAILABLE",
+      "reason": "recordings, authorization and reference server are unavailable"
+    }
+  ],
+  "protocol_sha256": null,
+  "blocking_reason": "No locally available, authorized population is both physically independent of the detector/learned-RGB training ancestry and still target-blind. Therefore no scoring population can be frozen without relabelling exposed data as independent or inventing unavailable sensor evidence."
+}
