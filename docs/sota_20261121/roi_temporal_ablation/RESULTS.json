@@ -1,0 +1,55 @@
+{
+  "schema": "phase_ttc_roi_temporal_ablation_documented_result_v1",
+  "status": "COMPLETE_NEGATIVE_RESULT",
+  "protocol_sha256": "aaacd1e177538409d4ad64a70a712d49bbdb5f15cdd06f67a51b935fe7445b03",
+  "population": {
+    "partition": "dev32 historically exposed only",
+    "rows": 2048,
+    "sequences": 32,
+    "rows_per_sequence": 64,
+    "sealed8_or_test12_opened": false
+  },
+  "arms": {
+    "REAL_TIMES": {
+      "overall_MiD": 112.1008380632771,
+      "mean_row_MiD": 116.20949112596978,
+      "MAE_seconds": 6.024504003309946,
+      "failure_rate_percent": 0.0
+    },
+    "PERMUTED_TIMES": {
+      "overall_MiD": 109.61103704074863,
+      "mean_row_MiD": 114.22727135812951,
+      "MAE_seconds": 5.408997647304981,
+      "failure_rate_percent": 0.0
+    },
+    "BRANCH_OFF": {
+      "overall_MiD": 109.8694765356094,
+      "mean_row_MiD": 113.80177396621315,
+      "MAE_seconds": 5.468480820724247,
+      "failure_rate_percent": 0.0
+    }
+  },
+  "paired_sequence_bootstrap": {
+    "REAL_TIMES_minus_PERMUTED_TIMES": {
+      "delta_overall_MiD": 2.489801022528452,
+      "ci95": [0.23063592012056675, 4.644288110982524],
+      "delta_MAE_seconds": 0.6155063560049658
+    },
+    "REAL_TIMES_minus_BRANCH_OFF": {
+      "delta_overall_MiD": 2.231361527667692,
+      "ci95": [0.5423771082822327, 3.883397679939232],
+      "delta_MAE_seconds": 0.5560231825856992
+    }
+  },
+  "per_sequence": {
+    "path": "artifacts/sota_20261121/roi_temporal_ablation/results/PER_SEQUENCE.csv",
+    "sha256": "0f7569c51f7561cdfe189e042ff143b5ca936fbca127cc42934fe42d46050366",
+    "columns": ["sequence_id", "fold", "arm", "rows", "MAE_seconds", "mean_row_MiD"]
+  },
+  "authoritative_machine_result": {
+    "path": "artifacts/sota_20261121/roi_temporal_ablation/results/RESULTS.json",
+    "predictions_sha256": "c7d6ec73299e3b4551c9bc9f2a29d6fae3e8f3c3200c54e828fdbc602ba00eb3",
+    "models_sha256": "0fd3d06d5d94db90256a891278cab60c1f90bb32493788970591bae9160cb288"
+  },
+  "conclusion": "The preregistered real-time intra-ROI expansion statistic did not improve TTC estimation on this declared dev32 subset; it was worse than both matched controls."
+}

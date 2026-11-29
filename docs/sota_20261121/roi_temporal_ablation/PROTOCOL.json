@@ -1,0 +1,63 @@
+{
+  "schema": "phase_ttc_roi_temporal_ablation_protocol_v1",
+  "protocol_id": "PHASE_TTC_ROI_TEMPORAL_ABLATION_DEV32_20261129",
+  "status": "FROZEN_BEFORE_TARGET_READ_MODEL_FIT_OR_SCORING",
+  "question": "Does within-ROI event timing carry TTC-relevant apparent-expansion signal beyond the same causal box history and the same unordered event cloud?",
+  "claim_boundary": "Exploratory sequence-OOF measurement on historically exposed dev32 only; not Test12, not sealed8, not an independent cohort and not an official benchmark result.",
+  "population": {
+    "partition": "the 32 development_sequence_ids in docs/sota_20261121/detector/PARTITION.json",
+    "excluded": "all 8 sealed_sequence_ids; fail closed if one is materialized",
+    "sampling": "Before any target read, rank sample_token by SHA256('roi-temporal-v1\\0' + sample_token) independently in each development sequence and retain the first 64 rows.",
+    "declared_feasible_subset": "64 rows x 32 sequences = 2048 queries maximum, subject only to fail-closed source availability; no row is removed for target value or feature validity.",
+    "unit_of_independence": "sequence_id"
+  },
+  "inputs": {
+    "identity_box_clock": "E:/GarlTTC_dataset/data/train.parquet filtered to dev32 in the parquet read",
+    "target_after_feature_seal": "E:/GarlTTC_dataset/annotations/train.parquet filtered to the already sealed 2048 sample tokens",
+    "events": "E:/eAP_dataset/data/train/<sequence_id>/events.h5",
+    "event_window": "the final public event_windows_us interval for each query, capped to its final 100000 us; half-open [start,end)",
+    "roi": "the final causal boxes_xyxy box, clipped to the native 1280x720 event plane"
+  },
+  "event_statistic": {
+    "minimum_events_per_half": 16,
+    "center": "per-half median x and y inside the fixed current ROI",
+    "scale": "sqrt(mean(((x-median_x)/roi_width)^2 + ((y-median_y)/roi_height)^2))",
+    "expansion_per_second": "clip((log(scale_late+1e-4)-log(scale_early+1e-4))/half_center_dt_s, -20, 20) / 20",
+    "validity": "1 only when both temporal halves contain at least 16 ROI events and their timestamp means are ordered; otherwise expansion and validity are zero"
+  },
+  "arms": {
+    "REAL_TIMES": "the statistic uses the observed aligned x,y,t event tuples",
+    "PERMUTED_TIMES": "for each query, timestamps are permuted over fixed x,y,polarity using PCG64 seeded by the first 64 bits of SHA256('roi-temporal-permute-v1\\0' + sample_token)",
+    "BRANCH_OFF": "the same two event feature columns are identically zero"
+  },
+  "matched_contract": "All arms use the exact same rows, 10 learned causal box features plus two event columns, five sequence outer folds, estimator family, hyperparameters, target transform and train-fold weights. Each arm is fit independently; no learned state sees its outer evaluation sequences.",
+  "outer_folds": "Intersect fold_0..fold_4 from docs/sota_20261121/matched_outer/PROTOCOL.json with dev32. Every dev32 sequence occurs in exactly one evaluation fold.",
+  "estimator": {
+    "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+    "target": "benchmark phase ttc_to_phase(TTC)",
+    "sample_weight": "official train-fold band mass from operational.phase_geometry.weights.band_mass",
+    "loss": "absolute_error",
+    "max_iter": 120,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 20261129
+  },
+  "metrics": {
+    "primary_descriptive": "official band-weighted overall_MiD at full OOF coverage",
+    "secondary": ["MAE seconds", "mean row MiD", "per-sequence MAE", "per-sequence mean row MiD"],
+    "contrasts": ["REAL_TIMES minus PERMUTED_TIMES", "REAL_TIMES minus BRANCH_OFF"],
+    "uncertainty": "paired sequence-cluster bootstrap, 10000 replicates, seed 2026112904",
+    "decision_rule": "descriptive only; no tuning or promotion decision is authorized from this exposed-dev32 experiment"
+  },
+  "execution": {
+    "device": "CPU",
+    "threads": 2,
+    "feature_stage_must_finish_and_write INPUT_SEAL.json before target read": true,
+    "no_runpod": true,
+    "no_hyperparameter_search": true,
+    "no_test12_or_reserve": true
+  }
+}
