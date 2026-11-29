@@ -1,0 +1,349 @@
+{
+  "scope": "retrospective localization at IoU 0.5, scored instants only; unrestricted union, optimal assignment, no TTC or warmup history",
+  "primary": {
+    "sha256": "ccaa5fbc2370c112dc8cd289ef7b34cabe78ab6287d169ff2ca5dd383ce8cdcd",
+    "counts": {
+      "references": 226,
+      "current": 181,
+      "current_plus_previous": 201,
+      "missed_seen_last_tick": 20,
+      "missed_seen_earlier": 13,
+      "missed_unseen": 12
+    },
+    "by_sequence": {
+      "2Y46OkK3ff": {
+        "references": 9,
+        "current": 9,
+        "current_plus_previous": 9,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "5ilM1PX2vz": {
+        "references": 9,
+        "current": 5,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 3,
+        "missed_seen_earlier": 1,
+        "missed_unseen": 0
+      },
+      "6WCDpro5rE": {
+        "references": 14,
+        "current": 11,
+        "current_plus_previous": 13,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 2
+      },
+      "6h5yRW2LGc": {
+        "references": 8,
+        "current": 8,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "8SdieOgbva": {
+        "references": 12,
+        "current": 11,
+        "current_plus_previous": 12,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "9ITOs4twfk": {
+        "references": 17,
+        "current": 12,
+        "current_plus_previous": 14,
+        "missed_seen_last_tick": 3,
+        "missed_seen_earlier": 1,
+        "missed_unseen": 1
+      },
+      "ClXqVoZOFu": {
+        "references": 11,
+        "current": 8,
+        "current_plus_previous": 9,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 3
+      },
+      "CzyQ8HKP6X": {
+        "references": 8,
+        "current": 8,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "DGqicHUGWb": {
+        "references": 8,
+        "current": 2,
+        "current_plus_previous": 3,
+        "missed_seen_last_tick": 2,
+        "missed_seen_earlier": 1,
+        "missed_unseen": 3
+      },
+      "EllUE6bwVp": {
+        "references": 15,
+        "current": 11,
+        "current_plus_previous": 11,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 2,
+        "missed_unseen": 1
+      },
+      "EuFGqTcqIz": {
+        "references": 10,
+        "current": 10,
+        "current_plus_previous": 10,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "GjMYZjmSQb": {
+        "references": 16,
+        "current": 14,
+        "current_plus_previous": 16,
+        "missed_seen_last_tick": 2,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "JaGC4Q9pgU": {
+        "references": 8,
+        "current": 7,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "L36QTEoVkB": {
+        "references": 16,
+        "current": 15,
+        "current_plus_previous": 16,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "OYgB6RGWcq": {
+        "references": 14,
+        "current": 12,
+        "current_plus_previous": 13,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 1,
+        "missed_unseen": 0
+      },
+      "Po6ePjWYAz": {
+        "references": 8,
+        "current": 7,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "nRcwUlHyAd": {
+        "references": 16,
+        "current": 4,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 3,
+        "missed_seen_earlier": 7,
+        "missed_unseen": 2
+      },
+      "qGsgzl4Q8B": {
+        "references": 8,
+        "current": 8,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "vWp9XNYQ9V": {
+        "references": 8,
+        "current": 8,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "xkiVthsGwf": {
+        "references": 11,
+        "current": 11,
+        "current_plus_previous": 11,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      }
+    }
+  },
+  "temporal": {
+    "sha256": "d206c1ac38fbe08c08a2c5eb1c8e538d92e57305a2a994c51dfa8401c2c72619",
+    "counts": {
+      "references": 264,
+      "current": 194,
+      "current_plus_previous": 215,
+      "missed_seen_last_tick": 19,
+      "missed_seen_earlier": 17,
+      "missed_unseen": 34
+    },
+    "by_sequence": {
+      "2Y46OkK3ff": {
+        "references": 8,
+        "current": 8,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "5ilM1PX2vz": {
+        "references": 16,
+        "current": 9,
+        "current_plus_previous": 10,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 6,
+        "missed_unseen": 0
+      },
+      "6WCDpro5rE": {
+        "references": 20,
+        "current": 14,
+        "current_plus_previous": 17,
+        "missed_seen_last_tick": 3,
+        "missed_seen_earlier": 2,
+        "missed_unseen": 1
+      },
+      "6h5yRW2LGc": {
+        "references": 16,
+        "current": 6,
+        "current_plus_previous": 7,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 9
+      },
+      "8SdieOgbva": {
+        "references": 8,
+        "current": 2,
+        "current_plus_previous": 3,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 3,
+        "missed_unseen": 2
+      },
+      "9ITOs4twfk": {
+        "references": 23,
+        "current": 18,
+        "current_plus_previous": 19,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 2,
+        "missed_unseen": 2
+      },
+      "ClXqVoZOFu": {
+        "references": 16,
+        "current": 16,
+        "current_plus_previous": 16,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "CzyQ8HKP6X": {
+        "references": 8,
+        "current": 3,
+        "current_plus_previous": 5,
+        "missed_seen_last_tick": 2,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 3
+      },
+      "DGqicHUGWb": {
+        "references": 9,
+        "current": 5,
+        "current_plus_previous": 5,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 4
+      },
+      "EllUE6bwVp": {
+        "references": 14,
+        "current": 12,
+        "current_plus_previous": 13,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 1,
+        "missed_unseen": 0
+      },
+      "EuFGqTcqIz": {
+        "references": 14,
+        "current": 8,
+        "current_plus_previous": 10,
+        "missed_seen_last_tick": 2,
+        "missed_seen_earlier": 2,
+        "missed_unseen": 2
+      },
+      "GjMYZjmSQb": {
+        "references": 16,
+        "current": 11,
+        "current_plus_previous": 13,
+        "missed_seen_last_tick": 2,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 3
+      },
+      "JaGC4Q9pgU": {
+        "references": 16,
+        "current": 13,
+        "current_plus_previous": 15,
+        "missed_seen_last_tick": 2,
+        "missed_seen_earlier": 1,
+        "missed_unseen": 0
+      },
+      "L36QTEoVkB": {
+        "references": 8,
+        "current": 7,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 1,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "OYgB6RGWcq": {
+        "references": 15,
+        "current": 15,
+        "current_plus_previous": 15,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "Po6ePjWYAz": {
+        "references": 8,
+        "current": 8,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "nRcwUlHyAd": {
+        "references": 9,
+        "current": 8,
+        "current_plus_previous": 9,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 1
+      },
+      "qGsgzl4Q8B": {
+        "references": 24,
+        "current": 15,
+        "current_plus_previous": 18,
+        "missed_seen_last_tick": 2,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 7
+      },
+      "vWp9XNYQ9V": {
+        "references": 8,
+        "current": 8,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      },
+      "xkiVthsGwf": {
+        "references": 8,
+        "current": 8,
+        "current_plus_previous": 8,
+        "missed_seen_last_tick": 0,
+        "missed_seen_earlier": 0,
+        "missed_unseen": 0
+      }
+    }
+  }
+}
