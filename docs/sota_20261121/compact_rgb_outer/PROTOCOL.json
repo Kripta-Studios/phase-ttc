@@ -1,0 +1,26 @@
+{
+  "schema": "phase_ttc_compact_rgb_outer_protocol_v1",
+  "status": "FROZEN_BEFORE_TRAINING_AND_SCORING",
+  "frozen_at": "2026-11-29",
+  "question": "Does a cheap teacher-free causal RGB producer add value beyond the identical geometry phase head and improve exact S7 under its frozen agreement tree?",
+  "population": {"rows": 69448, "sequences": 32, "folds": 5, "boundary": "whole traversal outer folds; fold k trains only on fold!=k", "reserved_sequences_opened": 0},
+  "inputs": {
+    "rgb_manifest": "E:/PHASE_TTC_DEV32_RGB_V2/manifest.json",
+    "rgb_manifest_sha256": "b885dfb03551cf6067ea59c7c1ce8b0a2bd7b7cdaee6f96083c7f3057e568e20",
+    "geometry": "artifacts/sota_20261121/scale_consistency/INPUTS.npz:clean_geometry_raw->fixed G10",
+    "geometry_sha256": "fe40e28a2d9e9d0b81f224760c383b9d30724d3f036bbc96e75ecd4b6db27c3e",
+    "control_truth_folds": "docs/sota_20261121/agreement_blend/s7/geometry_phase/PREDICTIONS.npz",
+    "control_truth_folds_sha256": "10f4648d147baf7dd41d1243b683a1bb22eb794f8900df6a3585d5158af8a56e"
+  },
+  "preprocessing": {"frames": "causal T2/T3, right aligned; T2 oldest plane zero", "color": "fixed BT.601 luminance", "resize": "OpenCV INTER_AREA 32x32", "storage": "uint8 memmap", "learned_normalization": false},
+  "arms": {
+    "geometry": "G10 -> Linear(10,32)-LayerNorm-SiLU-Linear(32,32)-LayerNorm-SiLU-Linear(32,1)",
+    "rgb_geometry": "Conv(3,8,5,s2)-SiLU-Conv(8,16,3,s2)-SiLU-Conv(16,32,3,s2)-SiLU-GAP-Linear(32,16)-SiLU; concatenate G10; identical 32/32 phase head"
+  },
+  "training": {"target": "official phase from TTC", "loss": "Huber", "huber_delta": 1.0, "optimizer": "AdamW", "learning_rate": 0.0003, "weight_decay": 0.001, "batch_size": 512, "epochs": 30, "seed": 20261129, "selection": "none; fixed schedule and final epoch"},
+  "agreement_tree": {"same_sign": true, "maximum_magnitude_ratio": 2.0, "on_agreement": "phase 0.75*S7 + 0.25*arm", "otherwise": "S7"},
+  "bootstrap": {"unit": "whole sequence paired", "replicates": 10000, "seed": 20261129},
+  "gate": "candidate-S7 MiD IC95 upper < -0.5; MAE IC95 upper <= 0; exact coverage; zero failures",
+  "prohibitions": ["No Test12", "No S7 upstream features", "No teacher or pseudo-labels", "No tuning after score", "No producer training on its evaluated fold", "No benchmark package or upload"]
+}
+

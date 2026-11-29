@@ -1,0 +1,25 @@
+{
+  "schema": "phase_ttc_compact_rgb_outer_preparation_v1",
+  "status": "INPUTS_COMPLETE_CODE_LINTED_AWAITING_REMOTE_TRAIN_SMOKE",
+  "rows": 69448,
+  "shards_opened_once": 2186,
+  "extraction_elapsed_s": 562.9015936999931,
+  "files": {
+    "operational/compact_rgb_outer/run/inputs/images_uint8.npy": {"bytes": 213344384, "sha256": "921d84e668d2f4772a7f02c3b8e672e7eecd090091bda0c01a68c2fdc3b0a53f"},
+    "operational/compact_rgb_outer/run/inputs/metadata.npz": {"bytes": 1862584, "sha256": "330728848bd488424aa6f27bd685b47ecd737960152a8a7e39d4bd98e4a72889"},
+    "operational/compact_rgb_outer/run/inputs/RECEIPT.json": {"bytes": 701, "sha256": "ac4b95f0dc46c05e0a526518ac572d437192a76afcc17236cb5cd508a7ef12ba"}
+  },
+  "protocol_sha256": "e60e51cab699bc0fe792348901ef7b0c5177dad8438a56ef8994db6e23dd7371",
+  "source_sha256": {
+    "train.py": "413e8a1ffcc76648eaa92de0d875b85154ce5b2a00282905e4b969564a4aa467",
+    "model.py": "6dc27edb5e62c5535d7955a020df3fd731f01c54b656757df4fe560751072394",
+    "evaluate.py": "c5c73939dc0213b198c97ec774109b070a14aa3b6fee31dfcc5ed5224f745096",
+    "extract.py": "1c70fdf8c5731f303cbdcdcfa3a567d52af57f538ea7053087b8302b86b6c5b9",
+    "verify.py": "8ecc8274fa05f6e50c0562e5398f27c4be53533569a94a1863942609474c92f2"
+  },
+  "source_commit": "eebc462de1aab539bf61ee2ae67313c93de8360d",
+  "ruff_format": "PASS",
+  "ruff_check": "PASS",
+  "labels_loaded_during_extraction": false,
+  "test12_opened": false
+}

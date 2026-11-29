@@ -1,0 +1,31 @@
+{
+  "schema": "phase_ttc_compact_rgb_outer_scoring_receipt_v1",
+  "status": "COMPLETE_GATES_FAILED",
+  "scored_at": "2026-11-29",
+  "inputs_sha256": {
+    "TRAINING.json": "d85b43294e349880a8134e2d4784a7c5d1c3ebc88d882ff054508dc440d1856b",
+    "OOF_PHASE.npz": "80c414a783f06a83d7c658b28c4520a9f5893bb9b19f37814224066f7609abd7"
+  },
+  "scorer_sha256": {
+    "operational/compact_rgb_outer/evaluate.py": "c5c73939dc0213b198c97ec774109b070a14aa3b6fee31dfcc5ed5224f745096",
+    "operational/phase_geometry/metrics.py": "8dc9fabfc655ba9f4b11db5cbc393e3955ca9b7695e692509366c5d4d217f187",
+    "operational/agreement_blend/evaluate.py": "941a683f4b68c5c708f975c5e8fd73c579befdf6ece60877ae7a6a4b1f03bae1",
+    "operational/agreement_blend/s7/evaluate.py": "31f0ce8030c072722b0807db1f2a2a778c84d406dc8013518c83dfc67b0561e8"
+  },
+  "outputs_sha256": {
+    "RESULTS.json": "1081ab5494f4d78e703a505613f632b3a0b378b60877be703bf1ea83344900c8",
+    "PREDICTIONS.npz": "b77fe04957720c402fcd3db14b9116933d49fcdc0e9da52b5b5a7fe137dfc18f",
+    "PER_SEQUENCE.csv": "9bd590798626d6bc4f6305c41707c7d07d8a18e49a6c645017864ad2fce1e765"
+  },
+  "derived_rgb_minus_geometry": {
+    "overall_MiD_point": -0.05778122646663042,
+    "overall_MiD_ci95": [-0.45296517490944377, 0.3188460926129868],
+    "MAE_seconds_point": 0.00702129198478977,
+    "MAE_seconds_ci95": [0.0016390384761223531, 0.011945235957852112]
+  },
+  "coverage": {"rows": 69448, "sequences": 32, "folds": 5, "failures": 0, "invalid_mid": 0},
+  "gates": {"geometry": false, "rgb_geometry": false},
+  "test12_opened": false,
+  "codabench_contacted": false,
+  "candidate_package_prepared": false
+}
