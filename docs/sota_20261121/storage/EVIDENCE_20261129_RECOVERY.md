@@ -139,3 +139,18 @@ follow-up report and recovery tooling. It fails closed if any expected root is a
 the superseded `event_detector_memory/panel226` directory. Restore it only to a new directory.
 When the Mac returns, copy this archive's content-addressed objects and manifest under a new name,
 then run a complete Mac-side verification; never overwrite `EVIDENCE_MAC_FINAL_RECOVERY.json`.
+
+## Follow-up Mac copy
+
+The closed follow-up is copied through the `macmini-uni` ProxyJump route into the new archive
+`/Users/alvaroschwiedopsouto/PHASE_TTC_EVIDENCE_FOLLOWUP_20261129_V2`. Its manifest SHA-256 is
+`55d523d77219bdb0fd630b2d1818fe4c749b29b7423f3fe35a767043e966321d`: 78 logical files,
+77 distinct content-addressed objects and 48,951,938 logical bytes. Every object passed size and
+SHA-256 read-back. A real restore into the new
+`PHASE_TTC_EVIDENCE_FOLLOWUP_RESTORE_CHECK_20261129_V2` directory reverified all 78 files.
+
+The previous `EVIDENCE_MAC_FINAL_RECOVERY.json` still hashes to
+`a5f201e2ad2030362378ed05898c6cf37b0320a3a7754a0a9aa510c5f289f910`. The first direct-copy
+directory lacks 21 objects and is retained only as a rejected partial transfer; no restore was
+created from it. See `EVIDENCE_20261129_FOLLOWUP_MAC.json` for the transfer and verification
+receipt. Do not use or merge the rejected partial directory.

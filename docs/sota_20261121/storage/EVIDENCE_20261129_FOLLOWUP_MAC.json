@@ -1,0 +1,39 @@
+{
+  "schema": "phase_ttc_followup_mac_copy_receipt_v1",
+  "date": "2026-11-29",
+  "transport": "ssh ProxyJump via macmini-uni",
+  "source_archive": "C:/PHASE_TTC_EVIDENCE_FOLLOWUP_20261129",
+  "transfer_package": {
+    "local_path": "tmp/PHASE_TTC_EVIDENCE_FOLLOWUP_20261129_TRANSFER.tar.gz",
+    "remote_path": "/Users/alvaroschwiedopsouto/PHASE_TTC_EVIDENCE_FOLLOWUP_20261129_TRANSFER.tar.gz",
+    "bytes": 25179959,
+    "sha256": "9195c3f36211d40d524767a3c40fd39ac5b4fe630936e4b33f1ec69a4fc97617"
+  },
+  "archive_root": "/Users/alvaroschwiedopsouto/PHASE_TTC_EVIDENCE_FOLLOWUP_20261129_V2",
+  "manifest": "manifests/EVIDENCE_FOLLOWUP_LOCAL_FINAL.json",
+  "manifest_sha256": "55d523d77219bdb0fd630b2d1818fe4c749b29b7423f3fe35a767043e966321d",
+  "manifest_files": 78,
+  "unique_objects": 77,
+  "logical_bytes": 48951938,
+  "verification": {
+    "all_manifest_objects_size_and_sha256_passed": true,
+    "restore_destination": "/Users/alvaroschwiedopsouto/PHASE_TTC_EVIDENCE_FOLLOWUP_RESTORE_CHECK_20261129_V2",
+    "restored_files": 78,
+    "restored_bytes": 48951938,
+    "all_restored_files_size_and_sha256_passed": true
+  },
+  "prior_archive": {
+    "manifest": "/Users/alvaroschwiedopsouto/PHASE_TTC_EVIDENCE_20261129_NEW/manifests/EVIDENCE_MAC_FINAL_RECOVERY.json",
+    "sha256_after_copy": "a5f201e2ad2030362378ed05898c6cf37b0320a3a7754a0a9aa510c5f289f910",
+    "unchanged": true
+  },
+  "superseded_partial_transfer": {
+    "path": "/Users/alvaroschwiedopsouto/PHASE_TTC_EVIDENCE_FOLLOWUP_20261129",
+    "status": "incomplete_rejected_before_restore",
+    "objects_present": 56,
+    "deleted_or_modified": false
+  },
+  "raw_data_copied": false,
+  "existing_archive_files_overwritten": false,
+  "runpod_used": false
+}
