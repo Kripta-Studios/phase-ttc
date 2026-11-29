@@ -1,0 +1,215 @@
+{
+  "arms": {
+    "event_only": {
+      "errors": {
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "calibrated_mae": {
+          "ci95_seconds": [
+            3.4191556161654546,
+            5.357467832905747
+          ],
+          "point_seconds": 4.361329383867856
+        },
+        "calibrated_signed": {
+          "ci95_seconds": [
+            -1.8875359127166564,
+            2.3036420881040645
+          ],
+          "point_seconds": 0.05354075715084543
+        },
+        "denominator": 157,
+        "raw_mae": {
+          "ci95_seconds": [
+            5.010742537211737,
+            9.824373537479254
+          ],
+          "point_seconds": 7.108981862834852
+        },
+        "raw_signed": {
+          "ci95_seconds": [
+            -3.002986569635112,
+            3.404757401337057
+          ],
+          "point_seconds": -0.10139592715897179
+        }
+      },
+      "instants": 160,
+      "matched": 169,
+      "objects": 226,
+      "proposals": 5096,
+      "valid_ttc": 157
+    },
+    "hybrid": {
+      "errors": {
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "calibrated_mae": {
+          "ci95_seconds": [
+            3.097053434364361,
+            4.846292057415464
+          ],
+          "point_seconds": 3.916731312450313
+        },
+        "calibrated_signed": {
+          "ci95_seconds": [
+            -1.740323817965427,
+            2.002983924893779
+          ],
+          "point_seconds": -0.029769638331746978
+        },
+        "denominator": 166,
+        "raw_mae": {
+          "ci95_seconds": [
+            4.602589614977574,
+            7.38429530553286
+          ],
+          "point_seconds": 5.914811784942844
+        },
+        "raw_signed": {
+          "ci95_seconds": [
+            -3.51764201252401,
+            0.8245725984103925
+          ],
+          "point_seconds": -1.3415236975599525
+        }
+      },
+      "instants": 160,
+      "matched": 180,
+      "objects": 226,
+      "proposals": 5120,
+      "valid_ttc": 166
+    },
+    "monodgp": {
+      "errors": {
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "calibrated_mae": {
+          "ci95_seconds": [
+            2.372718746742094,
+            4.5312621852066854
+          ],
+          "point_seconds": 3.4039334546315425
+        },
+        "calibrated_signed": {
+          "ci95_seconds": [
+            -1.0960282756027815,
+            2.5017844927755126
+          ],
+          "point_seconds": 0.6088762976542136
+        },
+        "denominator": 144,
+        "raw_mae": {
+          "ci95_seconds": [
+            3.607014318307423,
+            7.648653579713339
+          ],
+          "point_seconds": 5.554041711615894
+        },
+        "raw_signed": {
+          "ci95_seconds": [
+            -1.0205674298918335,
+            3.321941815185453
+          ],
+          "point_seconds": 1.2327321582688175
+        }
+      },
+      "instants": 160,
+      "matched": 146,
+      "objects": 226,
+      "proposals": 5120,
+      "valid_ttc": 144
+    }
+  },
+  "claim_boundary": "dev20 development panel; detector train identities disjoint, not external",
+  "latency_boundary": "Proposal artifacts contain no per-frame raster/network timings; latency is reported only from the separately instrumented local runner.",
+  "lineage": {
+    "predictions_sha256": "9db80ae28be3c09ce357b24b8c7126dc9075c8f8312c67d9d4cbd62597af957a",
+    "producer_runner_sha256": "eaae7fb7776381c10111a6181b6ee6cf590695e6bc74dc0b636456ee5e90cff7",
+    "proposals_sha256": "91329cee22ca12a69999a3dcd9905a336a142f1c33e595c5c4082520b94e0aaf",
+    "scorer_sha256": "e597ef2224a4288dd58be7f203f8016d3f5de72cbf6aca1065c88ced29104395",
+    "seal_sha256": "a2232f7ff1eb6acbd40531444164bf45ba593cda90b793a9b54c58d0e80a01a7"
+  },
+  "online_event_only_control": {
+    "boundary": "This timed event-only producer is reported separately from the cached offline evaluation. No timed hybrid measurement exists.",
+    "calibrated_mae_seconds": 4.363224083769647,
+    "emissions_sha256": "31810ab459bcc9add03e1161ad698ddc69e1a3baf63e1d9c42cdf0e3d25796a8",
+    "event_packet_to_output_ms": {
+      "p50": 7.9940999999999995,
+      "p95": 11.792459999999993
+    },
+    "localized": 169,
+    "mean_signed_prediction_minus_reference_seconds": 0.05202467644373217,
+    "observations": 226,
+    "offline_comparison": {
+      "availability_disagreements": 11,
+      "maximum_corner_discrepancy_pixels": 526.9522399902344,
+      "maximum_ttc_discrepancy_seconds": 0.3930945797446599,
+      "offline_sha256": "9db80ae28be3c09ce357b24b8c7126dc9075c8f8312c67d9d4cbd62597af957a",
+      "online_sha256": "31810ab459bcc9add03e1161ad698ddc69e1a3baf63e1d9c42cdf0e3d25796a8",
+      "over_one_pixel": 8,
+      "pairing": "minimum sum of maximum absolute corner differences per tick",
+      "proposals_compared": 5096,
+      "source_sha256": "9662ade599eadb29489dcc4789c69d21590513b1b9fb5161e2dc5068da51e60a"
+    },
+    "proposals": 5096,
+    "source_sha256": "c2924637d01c641cafb8e3cf3a3f4f17dd30dd44337c7af8a719dc18f67cc3fe",
+    "timing_sha256": "6d05b07ea116d3be00a4f13a6a4727114d0b8f6591bec79b2132d6885ad7a10b",
+    "unmatched_proposals": 4927,
+    "with_ttc": 157
+  },
+  "schema": "phase_ttc_event_detector226_results_v2",
+  "scoring_correction": "The first scoring pass included 160 warm-up ticks in the denominator (438). Predictions and their pre-reference seal remain unchanged. This independent scorer materializes only schedule[sequence][8:] and enforces 160 ticks/226 objects.",
+  "status": "complete_development_exposed",
+  "support_vs_monodgp": {
+    "event_only": {
+      "common": 117,
+      "gained": 40,
+      "lost": 27,
+      "paired_mae": {
+        "baseline_mae_seconds": 3.201718325519835,
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "candidate_mae_seconds": 3.8422848500385887,
+        "delta_mae_ci95_seconds": [
+          0.0822753805755056,
+          1.270895409012585
+        ],
+        "delta_mae_seconds": 0.6405665245187541,
+        "denominator": 117
+      }
+    },
+    "hybrid": {
+      "common": 135,
+      "gained": 31,
+      "lost": 9,
+      "paired_mae": {
+        "baseline_mae_seconds": 3.4110854137357958,
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "candidate_mae_seconds": 3.576304751100252,
+        "delta_mae_ci95_seconds": [
+          -0.284010391440228,
+          0.644696761154594
+        ],
+        "delta_mae_seconds": 0.1652193373644562,
+        "denominator": 135
+      }
+    }
+  }
+}

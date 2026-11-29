@@ -1,0 +1,1940 @@
+{
+  "schema_version": "event_detector226_training_receipt_v1",
+  "created_utc": "2026-11-29T01:22:10.231909+00:00",
+  "scope": {
+    "experiment": "event_detector226",
+    "purpose": "scientific receipt for fixed detector inputs and training artifacts",
+    "ttc_development_values_opened": false,
+    "gpu_used_by_receipt": false,
+    "parity_and_latency_included": false
+  },
+  "reproduction_command": "C:\\Program Files\\Python314\\python.exe C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\operational\\event_detector226\\training_receipt.py --cache E:\\PHASE_TTC_EVENT226 --eap E:\\eAP_dataset --training artifacts\\sota_20261121\\event_detector226\\training.json --model artifacts\\sota_20261121\\event_detector226\\model.pt --proposals artifacts\\sota_20261121\\event_detector226\\proposals.json --protocol docs\\sota_20261121\\event_detector226\\PROTOCOL.md --train-script operational\\event_detector226\\train.py --data-script operational\\event_detector226\\data.py --h5-manifest data\\manifests\\eap_detection_public_files_v1.json --output docs\\sota_20261121\\event_detector226\\TRAINING_RECEIPT.json",
+  "paths": {
+    "cache_root": "E:\\PHASE_TTC_EVENT226",
+    "eap_root": "E:\\eAP_dataset",
+    "output": "C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\docs\\sota_20261121\\event_detector226\\TRAINING_RECEIPT.json"
+  },
+  "training_run": {
+    "seed": 20261129,
+    "train_rows": 2400,
+    "epochs": 30,
+    "loss": [
+      3.1925876140594482,
+      2.1215665340423584,
+      1.7846264839172363,
+      1.6295465230941772,
+      1.5186165571212769,
+      1.4354103803634644,
+      1.3213770389556885,
+      1.2469652891159058,
+      1.1509531736373901,
+      1.0831935405731201,
+      0.99186772108078,
+      0.9323521256446838,
+      0.8524655699729919,
+      0.7960609793663025,
+      0.7227493524551392,
+      0.6622373461723328,
+      0.6054759621620178,
+      0.5413983464241028,
+      0.5162575840950012,
+      0.44967982172966003,
+      0.41209590435028076,
+      0.37409499287605286,
+      0.3482430577278137,
+      0.3075963258743286,
+      0.29917842149734497,
+      0.2778695821762085,
+      0.2655682861804962,
+      0.2586686611175537,
+      0.2508852183818817,
+      0.25320130586624146
+    ],
+    "smoke": false,
+    "seconds": 25.024192776996642,
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "python": "3.12.3",
+    "device": "NVIDIA GeForce RTX 4090",
+    "peak_bytes": 890244096,
+    "proposals_sha256": "91329cee22ca12a69999a3dcd9905a336a142f1c33e595c5c4082520b94e0aaf",
+    "script_sha256": "f7a297f606bd5cc2bc254825e1987efcd978651441091e6bed92c146ddcebc56",
+    "input_sha256": {
+      "train/2JkLL5W891.npz": "e85948be8894250b1f892c1749cf86f3e4b7f3787ad2d95caa7c2f92f96da924",
+      "train/2cyv0Oedzg.npz": "7a83c7736d535dbba8579c384a7431cb1b7edba2910f5844598f7339ffc80ae0",
+      "train/A1Nhv0KtmL.npz": "931177596d47f1a4297d2b780a023d23e07f5b7e02b531eea4c6149b3a335c4c",
+      "train/LMHPShQkaU.npz": "2b762515b48c0bac258736ba1e843f374e2f855f53fae8f68f680b4e2a754d8c",
+      "train/OBneIVg4Cw.npz": "9fcbcb0c3d257190853492a143e2e35e4341b8ed6df9431fb0d09e2e55c7b4de",
+      "train/Z30i8WuL2N.npz": "e7ba24021c58f481c567c5274cb3fb09a20b0defb14dc6b3143abd24b655d362",
+      "train/eX8t2nGd6O.npz": "e712fd0483fc3c8f3e55fc8186070d6b49f07386b5d7742056e43c5f95ef7193",
+      "train/pakWgyPNTL.npz": "c77483c2d13aac11a622151822768e16d402c696db238393b072d5b1d3d91348",
+      "train/pzJcg1OCfc.npz": "fe0e387bf8eecf3438b4dc32068180595a419cd26c1594f383987bcd2655effd",
+      "train/q2k6O0X6JY.npz": "8ac186cb0bc8154cdb4245a702d6207aeaa5290d517d3309c0a2e80d332d4b27",
+      "train/qoohcdtLDH.npz": "3305a1941c1547093bdd2b3640b456c281aa8519f78ce5854a9e567bf8d2b72b",
+      "train/t79dBxj1WS.npz": "81babfbda9b4d3be55cd47be797f1cbaab70c95811138d91139335f8679430eb",
+      "panel/2Y46OkK3ff.npz": "a46025bf0e6a00a5c5381d09be5a8aae0b451145e4b2b16b8d7af07fdd675205",
+      "panel/5ilM1PX2vz.npz": "005746496c74e5589646a5b5e10dcc21bf51dcc8c8e214bce7b2f31f8aa37b4a",
+      "panel/6WCDpro5rE.npz": "7355c8fab8b541564b69e23319a374759e6a9c8ad917229fa630904f3df5b0e4",
+      "panel/6h5yRW2LGc.npz": "fbaa6cf2f264fe69461b73bab3cb17197395538d55e7fde9899e68456793560b",
+      "panel/8SdieOgbva.npz": "2f7c61547745e2632cd197b28354a7aed72afca3f55e2f4c9ccff67cdb12852f",
+      "panel/9ITOs4twfk.npz": "ef2690623379c533d33ce9be2ac9805b85944f2a136ce291a9e44cee0ad6ae0f",
+      "panel/ClXqVoZOFu.npz": "1683cbf814542d14be5291e6c239572c312d347b31e11b5bd2aac47231ca81e5",
+      "panel/CzyQ8HKP6X.npz": "68d8b4c8f6f65c1c239e62b370ddb0aba067d55fd2a59fedd09f805790da6aa2",
+      "panel/DGqicHUGWb.npz": "22f6a955c13efdd5b20a172c3ca4366346c71f8c1fda2f57c812fc5de4fa6107",
+      "panel/EllUE6bwVp.npz": "5ec7688c677428e2e30cf793aa85e2c49d73a8837861f00a4cf2444b1043fe2d",
+      "panel/EuFGqTcqIz.npz": "de38160ed521900a50e62bd72d58930f8e4c7cb698718b8dbcde9217e605f027",
+      "panel/GjMYZjmSQb.npz": "ec79f5ab99a3744c2866a68ad2a5a41027aaf023c8cebf28f15a1038a6d3054a",
+      "panel/JaGC4Q9pgU.npz": "8609f0fe0ca1b8637ed44e16100b523b8c4e106ed24728ea6cffaf6186c75f35",
+      "panel/L36QTEoVkB.npz": "205117db0447659d2ef321c02f6ff95949b6a9eb824ffc14da99623e59763756",
+      "panel/OYgB6RGWcq.npz": "8da9ea4c9c32bba5068ad3d213e9be8cb3370bd2e40a3cc0559a1311b18b1064",
+      "panel/Po6ePjWYAz.npz": "e18978747bd0cd104ce7fb0649ad8f4e43b6f3e4b4237814621c34fec5d20014",
+      "panel/nRcwUlHyAd.npz": "751b53c8ad3a438160d35324a3f724eba0af086822b4ce55c5adbcb3eb1dcca3",
+      "panel/qGsgzl4Q8B.npz": "3612b41cc26e9956c4700ee32dc1374eaabf6572ae812256e5972e5b64524f54",
+      "panel/vWp9XNYQ9V.npz": "955459add0e64de0a3b25da39ce5f4fa87a72339df9c70be262a85f3e6e4066f",
+      "panel/xkiVthsGwf.npz": "9188be6c3e2c9262c97773bccd103eb5cd131b72a52299bd94e5a5a7292ad6bb"
+    }
+  },
+  "sealed_artifacts": {
+    "protocol": {
+      "path": "C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\docs\\sota_20261121\\event_detector226\\PROTOCOL.md",
+      "size_bytes": 1801,
+      "mtime_ns": 1795913733051692400,
+      "sha256": "649f661c51918dc5b3c5282a9c3e8886575ebbaea231d57f9a0fae234d8da20f"
+    },
+    "train_script": {
+      "path": "C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\operational\\event_detector226\\train.py",
+      "size_bytes": 7578,
+      "mtime_ns": 1795914118265902300,
+      "sha256": "f7a297f606bd5cc2bc254825e1987efcd978651441091e6bed92c146ddcebc56"
+    },
+    "data_script": {
+      "path": "C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\operational\\event_detector226\\data.py",
+      "size_bytes": 4198,
+      "mtime_ns": 1795914450469598300,
+      "sha256": "2021008e1ec30db3f7d13c47de3542e192cb527e5b24c822d8109d7296b61a0c"
+    },
+    "weights": {
+      "path": "C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\artifacts\\sota_20261121\\event_detector226\\model.pt",
+      "size_bytes": 583389,
+      "mtime_ns": 1795914854078698400,
+      "sha256": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec"
+    },
+    "proposals": {
+      "path": "C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\artifacts\\sota_20261121\\event_detector226\\proposals.json",
+      "size_bytes": 957345,
+      "mtime_ns": 1795914854085768100,
+      "sha256": "91329cee22ca12a69999a3dcd9905a336a142f1c33e595c5c4082520b94e0aaf"
+    },
+    "training_json": {
+      "path": "C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\artifacts\\sota_20261121\\event_detector226\\training.json",
+      "size_bytes": 4255,
+      "mtime_ns": 1795914854088621000,
+      "sha256": "f6fb607e49e77a0e146f4d31499f22036b08799bc612c430e87ae7cd716a93c4"
+    },
+    "h5_primary_manifest": {
+      "path": "C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\data\\manifests\\eap_detection_public_files_v1.json",
+      "size_bytes": 65372,
+      "mtime_ns": 1793658776912359200,
+      "sha256": "2e65cd7f2600eea55f37f59e9a22d55b5ba0aa50445756fd7aaf01332c2b3ff1"
+    },
+    "receipt_script": {
+      "path": "C:\\Users\\Álvaro Schwiedop\\Desktop\\KriptaStudios\\EVOCON_JEPA_Codex_Handoff\\e-jepa-ttc-v18-joint-measurement\\operational\\event_detector226\\training_receipt.py",
+      "size_bytes": 11437,
+      "mtime_ns": 1795915319016767500,
+      "sha256": "b1eeee0b34e8488ae772895cbd4158ca5cf05a4877ef8349611c2773e457f2d2"
+    }
+  },
+  "integrity_seals": {
+    "training_script_matches_training_json": true,
+    "proposals_match_training_json": true,
+    "all_32_cache_hashes_match_training_json": true,
+    "all_32_h5_local_sizes_match_primary_manifest": true
+  },
+  "cache_integrity": {
+    "expected_count": 32,
+    "verified_count": 32,
+    "files": {
+      "panel/2Y46OkK3ff.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\2Y46OkK3ff.npz",
+        "size_bytes": 672951,
+        "sha256_expected_training_json": "a46025bf0e6a00a5c5381d09be5a8aae0b451145e4b2b16b8d7af07fdd675205",
+        "sha256_actual": "a46025bf0e6a00a5c5381d09be5a8aae0b451145e4b2b16b8d7af07fdd675205",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/5ilM1PX2vz.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\5ilM1PX2vz.npz",
+        "size_bytes": 685663,
+        "sha256_expected_training_json": "005746496c74e5589646a5b5e10dcc21bf51dcc8c8e214bce7b2f31f8aa37b4a",
+        "sha256_actual": "005746496c74e5589646a5b5e10dcc21bf51dcc8c8e214bce7b2f31f8aa37b4a",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/6WCDpro5rE.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\6WCDpro5rE.npz",
+        "size_bytes": 797894,
+        "sha256_expected_training_json": "7355c8fab8b541564b69e23319a374759e6a9c8ad917229fa630904f3df5b0e4",
+        "sha256_actual": "7355c8fab8b541564b69e23319a374759e6a9c8ad917229fa630904f3df5b0e4",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/6h5yRW2LGc.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\6h5yRW2LGc.npz",
+        "size_bytes": 462892,
+        "sha256_expected_training_json": "fbaa6cf2f264fe69461b73bab3cb17197395538d55e7fde9899e68456793560b",
+        "sha256_actual": "fbaa6cf2f264fe69461b73bab3cb17197395538d55e7fde9899e68456793560b",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/8SdieOgbva.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\8SdieOgbva.npz",
+        "size_bytes": 707059,
+        "sha256_expected_training_json": "2f7c61547745e2632cd197b28354a7aed72afca3f55e2f4c9ccff67cdb12852f",
+        "sha256_actual": "2f7c61547745e2632cd197b28354a7aed72afca3f55e2f4c9ccff67cdb12852f",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/9ITOs4twfk.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\9ITOs4twfk.npz",
+        "size_bytes": 797366,
+        "sha256_expected_training_json": "ef2690623379c533d33ce9be2ac9805b85944f2a136ce291a9e44cee0ad6ae0f",
+        "sha256_actual": "ef2690623379c533d33ce9be2ac9805b85944f2a136ce291a9e44cee0ad6ae0f",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/ClXqVoZOFu.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\ClXqVoZOFu.npz",
+        "size_bytes": 507307,
+        "sha256_expected_training_json": "1683cbf814542d14be5291e6c239572c312d347b31e11b5bd2aac47231ca81e5",
+        "sha256_actual": "1683cbf814542d14be5291e6c239572c312d347b31e11b5bd2aac47231ca81e5",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/CzyQ8HKP6X.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\CzyQ8HKP6X.npz",
+        "size_bytes": 523116,
+        "sha256_expected_training_json": "68d8b4c8f6f65c1c239e62b370ddb0aba067d55fd2a59fedd09f805790da6aa2",
+        "sha256_actual": "68d8b4c8f6f65c1c239e62b370ddb0aba067d55fd2a59fedd09f805790da6aa2",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/DGqicHUGWb.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\DGqicHUGWb.npz",
+        "size_bytes": 514069,
+        "sha256_expected_training_json": "22f6a955c13efdd5b20a172c3ca4366346c71f8c1fda2f57c812fc5de4fa6107",
+        "sha256_actual": "22f6a955c13efdd5b20a172c3ca4366346c71f8c1fda2f57c812fc5de4fa6107",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/EllUE6bwVp.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\EllUE6bwVp.npz",
+        "size_bytes": 593046,
+        "sha256_expected_training_json": "5ec7688c677428e2e30cf793aa85e2c49d73a8837861f00a4cf2444b1043fe2d",
+        "sha256_actual": "5ec7688c677428e2e30cf793aa85e2c49d73a8837861f00a4cf2444b1043fe2d",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/EuFGqTcqIz.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\EuFGqTcqIz.npz",
+        "size_bytes": 581218,
+        "sha256_expected_training_json": "de38160ed521900a50e62bd72d58930f8e4c7cb698718b8dbcde9217e605f027",
+        "sha256_actual": "de38160ed521900a50e62bd72d58930f8e4c7cb698718b8dbcde9217e605f027",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/GjMYZjmSQb.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\GjMYZjmSQb.npz",
+        "size_bytes": 579339,
+        "sha256_expected_training_json": "ec79f5ab99a3744c2866a68ad2a5a41027aaf023c8cebf28f15a1038a6d3054a",
+        "sha256_actual": "ec79f5ab99a3744c2866a68ad2a5a41027aaf023c8cebf28f15a1038a6d3054a",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/JaGC4Q9pgU.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\JaGC4Q9pgU.npz",
+        "size_bytes": 367930,
+        "sha256_expected_training_json": "8609f0fe0ca1b8637ed44e16100b523b8c4e106ed24728ea6cffaf6186c75f35",
+        "sha256_actual": "8609f0fe0ca1b8637ed44e16100b523b8c4e106ed24728ea6cffaf6186c75f35",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/L36QTEoVkB.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\L36QTEoVkB.npz",
+        "size_bytes": 614037,
+        "sha256_expected_training_json": "205117db0447659d2ef321c02f6ff95949b6a9eb824ffc14da99623e59763756",
+        "sha256_actual": "205117db0447659d2ef321c02f6ff95949b6a9eb824ffc14da99623e59763756",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/OYgB6RGWcq.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\OYgB6RGWcq.npz",
+        "size_bytes": 637380,
+        "sha256_expected_training_json": "8da9ea4c9c32bba5068ad3d213e9be8cb3370bd2e40a3cc0559a1311b18b1064",
+        "sha256_actual": "8da9ea4c9c32bba5068ad3d213e9be8cb3370bd2e40a3cc0559a1311b18b1064",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/Po6ePjWYAz.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\Po6ePjWYAz.npz",
+        "size_bytes": 808038,
+        "sha256_expected_training_json": "e18978747bd0cd104ce7fb0649ad8f4e43b6f3e4b4237814621c34fec5d20014",
+        "sha256_actual": "e18978747bd0cd104ce7fb0649ad8f4e43b6f3e4b4237814621c34fec5d20014",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/nRcwUlHyAd.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\nRcwUlHyAd.npz",
+        "size_bytes": 673379,
+        "sha256_expected_training_json": "751b53c8ad3a438160d35324a3f724eba0af086822b4ce55c5adbcb3eb1dcca3",
+        "sha256_actual": "751b53c8ad3a438160d35324a3f724eba0af086822b4ce55c5adbcb3eb1dcca3",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/qGsgzl4Q8B.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\qGsgzl4Q8B.npz",
+        "size_bytes": 821049,
+        "sha256_expected_training_json": "3612b41cc26e9956c4700ee32dc1374eaabf6572ae812256e5972e5b64524f54",
+        "sha256_actual": "3612b41cc26e9956c4700ee32dc1374eaabf6572ae812256e5972e5b64524f54",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/vWp9XNYQ9V.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\vWp9XNYQ9V.npz",
+        "size_bytes": 948195,
+        "sha256_expected_training_json": "955459add0e64de0a3b25da39ce5f4fa87a72339df9c70be262a85f3e6e4066f",
+        "sha256_actual": "955459add0e64de0a3b25da39ce5f4fa87a72339df9c70be262a85f3e6e4066f",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "panel/xkiVthsGwf.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\panel\\xkiVthsGwf.npz",
+        "size_bytes": 642356,
+        "sha256_expected_training_json": "9188be6c3e2c9262c97773bccd103eb5cd131b72a52299bd94e5a5a7292ad6bb",
+        "sha256_actual": "9188be6c3e2c9262c97773bccd103eb5cd131b72a52299bd94e5a5a7292ad6bb",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            16,
+            0,
+            4
+          ],
+          "times": [
+            16
+          ],
+          "ends": [
+            16
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/2JkLL5W891.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\2JkLL5W891.npz",
+        "size_bytes": 7494132,
+        "sha256_expected_training_json": "e85948be8894250b1f892c1749cf86f3e4b7f3787ad2d95caa7c2f92f96da924",
+        "sha256_actual": "e85948be8894250b1f892c1749cf86f3e4b7f3787ad2d95caa7c2f92f96da924",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            5,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/2cyv0Oedzg.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\2cyv0Oedzg.npz",
+        "size_bytes": 5820054,
+        "sha256_expected_training_json": "7a83c7736d535dbba8579c384a7431cb1b7edba2910f5844598f7339ffc80ae0",
+        "sha256_actual": "7a83c7736d535dbba8579c384a7431cb1b7edba2910f5844598f7339ffc80ae0",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            3,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/A1Nhv0KtmL.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\A1Nhv0KtmL.npz",
+        "size_bytes": 7668720,
+        "sha256_expected_training_json": "931177596d47f1a4297d2b780a023d23e07f5b7e02b531eea4c6149b3a335c4c",
+        "sha256_actual": "931177596d47f1a4297d2b780a023d23e07f5b7e02b531eea4c6149b3a335c4c",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            3,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/LMHPShQkaU.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\LMHPShQkaU.npz",
+        "size_bytes": 7768657,
+        "sha256_expected_training_json": "2b762515b48c0bac258736ba1e843f374e2f855f53fae8f68f680b4e2a754d8c",
+        "sha256_actual": "2b762515b48c0bac258736ba1e843f374e2f855f53fae8f68f680b4e2a754d8c",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            4,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/OBneIVg4Cw.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\OBneIVg4Cw.npz",
+        "size_bytes": 8924085,
+        "sha256_expected_training_json": "9fcbcb0c3d257190853492a143e2e35e4341b8ed6df9431fb0d09e2e55c7b4de",
+        "sha256_actual": "9fcbcb0c3d257190853492a143e2e35e4341b8ed6df9431fb0d09e2e55c7b4de",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            4,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/Z30i8WuL2N.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\Z30i8WuL2N.npz",
+        "size_bytes": 7806756,
+        "sha256_expected_training_json": "e7ba24021c58f481c567c5274cb3fb09a20b0defb14dc6b3143abd24b655d362",
+        "sha256_actual": "e7ba24021c58f481c567c5274cb3fb09a20b0defb14dc6b3143abd24b655d362",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            3,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/eX8t2nGd6O.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\eX8t2nGd6O.npz",
+        "size_bytes": 8079993,
+        "sha256_expected_training_json": "e712fd0483fc3c8f3e55fc8186070d6b49f07386b5d7742056e43c5f95ef7193",
+        "sha256_actual": "e712fd0483fc3c8f3e55fc8186070d6b49f07386b5d7742056e43c5f95ef7193",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            4,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/pakWgyPNTL.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\pakWgyPNTL.npz",
+        "size_bytes": 7767664,
+        "sha256_expected_training_json": "c77483c2d13aac11a622151822768e16d402c696db238393b072d5b1d3d91348",
+        "sha256_actual": "c77483c2d13aac11a622151822768e16d402c696db238393b072d5b1d3d91348",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            5,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/pzJcg1OCfc.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\pzJcg1OCfc.npz",
+        "size_bytes": 7993517,
+        "sha256_expected_training_json": "fe0e387bf8eecf3438b4dc32068180595a419cd26c1594f383987bcd2655effd",
+        "sha256_actual": "fe0e387bf8eecf3438b4dc32068180595a419cd26c1594f383987bcd2655effd",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            2,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/q2k6O0X6JY.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\q2k6O0X6JY.npz",
+        "size_bytes": 6312118,
+        "sha256_expected_training_json": "8ac186cb0bc8154cdb4245a702d6207aeaa5290d517d3309c0a2e80d332d4b27",
+        "sha256_actual": "8ac186cb0bc8154cdb4245a702d6207aeaa5290d517d3309c0a2e80d332d4b27",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            3,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/qoohcdtLDH.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\qoohcdtLDH.npz",
+        "size_bytes": 6267485,
+        "sha256_expected_training_json": "3305a1941c1547093bdd2b3640b456c281aa8519f78ce5854a9e567bf8d2b72b",
+        "sha256_actual": "3305a1941c1547093bdd2b3640b456c281aa8519f78ce5854a9e567bf8d2b72b",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            3,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      },
+      "train/t79dBxj1WS.npz": {
+        "path": "E:\\PHASE_TTC_EVENT226\\train\\t79dBxj1WS.npz",
+        "size_bytes": 7894101,
+        "sha256_expected_training_json": "81babfbda9b4d3be55cd47be797f1cbaab70c95811138d91139335f8679430eb",
+        "sha256_actual": "81babfbda9b4d3be55cd47be797f1cbaab70c95811138d91139335f8679430eb",
+        "sha256_matches": true,
+        "npz_keys": [
+          "boxes",
+          "ends",
+          "images",
+          "times"
+        ],
+        "audited_non_image_shapes": {
+          "boxes": [
+            200,
+            3,
+            4
+          ],
+          "times": [
+            200
+          ],
+          "ends": [
+            200
+          ]
+        },
+        "audited_non_image_dtypes": {
+          "boxes": "float32",
+          "times": "int64",
+          "ends": "int64"
+        }
+      }
+    }
+  },
+  "stride16_target_collisions": {
+    "definition": "overwritten_targets=sum(max(0,n_boxes_in_output_cell-1)); mirrors train.py's last-write-wins center target assignment",
+    "output_grid": [
+      45,
+      80
+    ],
+    "native_stride_pixels": 16,
+    "per_train_sequence": {
+      "2JkLL5W891": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 306,
+          "unique_positive_cells": 306,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 306,
+          "unique_positive_cells": 306,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "2cyv0Oedzg": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 281,
+          "unique_positive_cells": 281,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 281,
+          "unique_positive_cells": 281,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "A1Nhv0KtmL": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 268,
+          "unique_positive_cells": 268,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 268,
+          "unique_positive_cells": 268,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "LMHPShQkaU": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 287,
+          "unique_positive_cells": 287,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 287,
+          "unique_positive_cells": 287,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "OBneIVg4Cw": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 326,
+          "unique_positive_cells": 326,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 326,
+          "unique_positive_cells": 326,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "Z30i8WuL2N": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 282,
+          "unique_positive_cells": 282,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 282,
+          "unique_positive_cells": 282,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "eX8t2nGd6O": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 304,
+          "unique_positive_cells": 304,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 304,
+          "unique_positive_cells": 304,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "pakWgyPNTL": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 328,
+          "unique_positive_cells": 328,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 328,
+          "unique_positive_cells": 328,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "pzJcg1OCfc": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 229,
+          "unique_positive_cells": 229,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 229,
+          "unique_positive_cells": 229,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "q2k6O0X6JY": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 213,
+          "unique_positive_cells": 213,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 213,
+          "unique_positive_cells": 213,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "qoohcdtLDH": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 281,
+          "unique_positive_cells": 281,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 281,
+          "unique_positive_cells": 281,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      },
+      "t79dBxj1WS": {
+        "frames": 200,
+        "normal": {
+          "valid_box_assignments": 263,
+          "unique_positive_cells": 263,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        },
+        "mirrored": {
+          "valid_box_assignments": 263,
+          "unique_positive_cells": 263,
+          "overwritten_targets": 0,
+          "collision_cells": 0,
+          "frames_with_collisions": 0
+        }
+      }
+    },
+    "totals": {
+      "normal": {
+        "valid_box_assignments": 3368,
+        "unique_positive_cells": 3368,
+        "overwritten_targets": 0,
+        "collision_cells": 0,
+        "frames_with_collisions": 0
+      },
+      "mirrored": {
+        "valid_box_assignments": 3368,
+        "unique_positive_cells": 3368,
+        "overwritten_targets": 0,
+        "collision_cells": 0,
+        "frames_with_collisions": 0
+      }
+    }
+  },
+  "source_hdf5_identity": {
+    "policy": "Do not hash hundreds of GB: bind prior SHA-256 from the primary public manifest and verify local size/stat. No HDF5 dataset was opened.",
+    "primary_manifest_repository": "NAIL-HNU/eAP-dataset",
+    "primary_manifest_revision": "a814a946e60d37f7242358af5f344542177e50c5",
+    "files": {
+      "2JkLL5W891": {
+        "path": "E:\\eAP_dataset\\data\\train\\2JkLL5W891\\events.h5",
+        "size_bytes_stat": 10281831426,
+        "mtime_ns_stat": 1791150016000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 93454073856
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "ebb7876cdc7591d292c3e12154ec08693cb414b1",
+          "sha256": "182ecf5b9f495a56182dcf569d47717d66e9e8823930ede6d6937afeaefbb571",
+          "size_bytes": 10281831426
+        },
+        "size_matches_prior_manifest": true
+      },
+      "2Y46OkK3ff": {
+        "path": "E:\\eAP_dataset\\data\\train\\2Y46OkK3ff\\events.h5",
+        "size_bytes_stat": 11157935518,
+        "mtime_ns_stat": 1791150456000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 114062393344
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "3379875faf9731bed084d4bd0804e14cd78d3aa4",
+          "sha256": "834447c688f44d06199d29aa0ac7f1a8179bd4ff072c779c3af3d6a39c3ae4c3",
+          "size_bytes": 11157935518
+        },
+        "size_matches_prior_manifest": true
+      },
+      "2cyv0Oedzg": {
+        "path": "E:\\eAP_dataset\\data\\train\\2cyv0Oedzg\\events.h5",
+        "size_bytes_stat": 4073639368,
+        "mtime_ns_stat": 1791147352000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 4082106368
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "470bf6eac0f97aa56a7650ca4938990e28a4ac52",
+          "sha256": "8a18cac193ca57e134bf26c1769c607b31311cd1c868820f05352276a3c0c208",
+          "size_bytes": 4073639368
+        },
+        "size_matches_prior_manifest": true
+      },
+      "5ilM1PX2vz": {
+        "path": "E:\\eAP_dataset\\data\\train\\5ilM1PX2vz\\events.h5",
+        "size_bytes_stat": 11530276951,
+        "mtime_ns_stat": 1791155544000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 358156992512
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "2b95dcbde8de6bcebc1433decfc27ad3e2b2b9ea",
+          "sha256": "0fafd22de648f26225fd8139261d149855c97cb89ed74738a77a4f2bafbc9737",
+          "size_bytes": 11530276951
+        },
+        "size_matches_prior_manifest": true
+      },
+      "6WCDpro5rE": {
+        "path": "E:\\eAP_dataset\\data\\train\\6WCDpro5rE\\events.h5",
+        "size_bytes_stat": 7588541226,
+        "mtime_ns_stat": 1791153762000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 279125950464
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "f455aa4d54584623224b2af70fdd499ed8bd5204",
+          "sha256": "e7377b9c74bc715223d2159588e474c3dccdaf0c00e805660b063760ae17e5df",
+          "size_bytes": 7588541226
+        },
+        "size_matches_prior_manifest": true
+      },
+      "6h5yRW2LGc": {
+        "path": "E:\\eAP_dataset\\data\\train\\6h5yRW2LGc\\events.h5",
+        "size_bytes_stat": 8319570806,
+        "mtime_ns_stat": 1791147924000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 20624310272
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "648e10419dc9360001becc0c9ff866f419c7dfd6",
+          "sha256": "15a653f2f98d3718eac6b982c63cf2ed2abfaa1671cf525f782a7c47f693f947",
+          "size_bytes": 8319570806
+        },
+        "size_matches_prior_manifest": true
+      },
+      "8SdieOgbva": {
+        "path": "E:\\eAP_dataset\\data\\train\\8SdieOgbva\\events.h5",
+        "size_bytes_stat": 9063055821,
+        "mtime_ns_stat": 1791149064000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 55086153728
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "db6957341baa2d7ffe6a5abac5090e6d48e1324c",
+          "sha256": "47fa40035f4bd270ba849c2f3712aaa9399a2f6bd40e1da989f2c0f76a7cc1e1",
+          "size_bytes": 9063055821
+        },
+        "size_matches_prior_manifest": true
+      },
+      "9ITOs4twfk": {
+        "path": "E:\\eAP_dataset\\data\\train\\9ITOs4twfk\\events.h5",
+        "size_bytes_stat": 9550255242,
+        "mtime_ns_stat": 1791149550000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 73654992896
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "1ed21eb54766e3a82e1e8f95bb9c7f1a59453987",
+          "sha256": "de96557b785b3d3676bb3b2daf48d7e157c7e0154643350cfd264a269fc66df4",
+          "size_bytes": 9550255242
+        },
+        "size_matches_prior_manifest": true
+      },
+      "A1Nhv0KtmL": {
+        "path": "E:\\eAP_dataset\\data\\train\\A1Nhv0KtmL\\events.h5",
+        "size_bytes_stat": 11698048311,
+        "mtime_ns_stat": 1791151156000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 148040974336
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "175d4acd90d83e8d8a7a8e3c00dc7d1a8ab09d5e",
+          "sha256": "73db185a4d241fe0df8ca42c3e6fbabcc04cd8771b7ad3fd4766fc7da6ecf375",
+          "size_bytes": 11698048311
+        },
+        "size_matches_prior_manifest": true
+      },
+      "ClXqVoZOFu": {
+        "path": "E:\\eAP_dataset\\data\\train\\ClXqVoZOFu\\events.h5",
+        "size_bytes_stat": 9823716253,
+        "mtime_ns_stat": 1791237354000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 377990021216
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "74f9dc0bbfbbf28e492e61c36aaa85c8b9071e74",
+          "sha256": "65137b82fe3d3f460f908e52ccefe55d96ea4e5f9033885745370ec47e36e1d2",
+          "size_bytes": 9823716253
+        },
+        "size_matches_prior_manifest": true
+      },
+      "CzyQ8HKP6X": {
+        "path": "E:\\eAP_dataset\\data\\train\\CzyQ8HKP6X\\events.h5",
+        "size_bytes_stat": 10239222750,
+        "mtime_ns_stat": 1791149782000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 83210010624
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "75165aeed2eaa04ea64fd92571ec06985513c0d2",
+          "sha256": "533da9558cde7079b3b45396fa49f935f04289336ea96b16dbbdc31ce1f7633e",
+          "size_bytes": 10239222750
+        },
+        "size_matches_prior_manifest": true
+      },
+      "DGqicHUGWb": {
+        "path": "E:\\eAP_dataset\\data\\train\\DGqicHUGWb\\events.h5",
+        "size_bytes_stat": 3563162410,
+        "mtime_ns_stat": 1791236034000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 377989890144
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "171f72696b010aa89e226a2b362ce69a1734d172",
+          "sha256": "050dae0724107f775af3c38649115a5405b8b499e3a0a254a421646c57c9dc1b",
+          "size_bytes": 3563162410
+        },
+        "size_matches_prior_manifest": true
+      },
+      "EllUE6bwVp": {
+        "path": "E:\\eAP_dataset\\data\\train\\EllUE6bwVp\\events.h5",
+        "size_bytes_stat": 9804404526,
+        "mtime_ns_stat": 1791154464000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 326563266560
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "765271d18d623ec4c734baaae19bc76a6c2c31e2",
+          "sha256": "489e9e96100857b1e95ce2e69301668e40a6eb354c73e2be0dc42d1b7503531f",
+          "size_bytes": 9804404526
+        },
+        "size_matches_prior_manifest": true
+      },
+      "EuFGqTcqIz": {
+        "path": "E:\\eAP_dataset\\data\\train\\EuFGqTcqIz\\events.h5",
+        "size_bytes_stat": 12204105878,
+        "mtime_ns_stat": 1791151938000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 186058014720
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "a0681f57d71e41252fbb7dd6dc2e7b57fb3b548c",
+          "sha256": "6ea9aabeb57276fb108d8e0d680848f4ccd32ab1fce6ca75d970cc7173c34346",
+          "size_bytes": 12204105878
+        },
+        "size_matches_prior_manifest": true
+      },
+      "GjMYZjmSQb": {
+        "path": "E:\\eAP_dataset\\data\\train\\GjMYZjmSQb\\events.h5",
+        "size_bytes_stat": 10022792136,
+        "mtime_ns_stat": 1791237360000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 377989759072
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "18f775b1cb02e8feb7de2a959b216c4042ba7dab",
+          "sha256": "18b348d616a812e8741a29569ac0b3b46b1ad34de1e4cfd223206263ee6445e0",
+          "size_bytes": 10022792136
+        },
+        "size_matches_prior_manifest": true
+      },
+      "JaGC4Q9pgU": {
+        "path": "E:\\eAP_dataset\\data\\train\\JaGC4Q9pgU\\events.h5",
+        "size_bytes_stat": 9450129842,
+        "mtime_ns_stat": 1791237806000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 377990676576
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "1ee48b2d980b7625bde46053ee3b09f2acd06301",
+          "sha256": "2e479202740b93d1b79b1ebf6509ea2126839f3638aecec1b7cfcdadf3c9b711",
+          "size_bytes": 9450129842
+        },
+        "size_matches_prior_manifest": true
+      },
+      "L36QTEoVkB": {
+        "path": "E:\\eAP_dataset\\data\\train\\L36QTEoVkB\\events.h5",
+        "size_bytes_stat": 11441160618,
+        "mtime_ns_stat": 1791239474000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 377991331936
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "5925d6d2080e35b45cf763a7147fdde9b495f746",
+          "sha256": "8ba5ed8beaa0056994fac8c8e4fbaf33b0964b53a46c3b6cf5c534850c60597b",
+          "size_bytes": 11441160618
+        },
+        "size_matches_prior_manifest": true
+      },
+      "LMHPShQkaU": {
+        "path": "E:\\eAP_dataset\\data\\train\\LMHPShQkaU\\events.h5",
+        "size_bytes_stat": 8971653898,
+        "mtime_ns_stat": 1791148792000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 46109687808
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "a1d1d40cc21a7efdb50e25cd64485bdf415966aa",
+          "sha256": "ed0f2531fa2cc6463ea6d45ab09f19ce96fd7bbe0511b228371d57e60d5851c2",
+          "size_bytes": 8971653898
+        },
+        "size_matches_prior_manifest": true
+      },
+      "OBneIVg4Cw": {
+        "path": "E:\\eAP_dataset\\data\\train\\OBneIVg4Cw\\events.h5",
+        "size_bytes_stat": 6762496438,
+        "mtime_ns_stat": 1791147672000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 10375921664
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "dc5a07b55903b4e7f5e3ac7b56ba14745c77aa67",
+          "sha256": "4ba07552c3bb5134ee128a3b99966bbc3f39739c0ba6426d46044e31e22262dc",
+          "size_bytes": 6762496438
+        },
+        "size_matches_prior_manifest": true
+      },
+      "OYgB6RGWcq": {
+        "path": "E:\\eAP_dataset\\data\\train\\OYgB6RGWcq\\events.h5",
+        "size_bytes_stat": 11578349977,
+        "mtime_ns_stat": 1791155404000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 345861521408
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "a22f1ae12539f143f985b342de248d4e58d54cd1",
+          "sha256": "262111c47672fc7ddc6089d0befb32ea2aecf265c09214ba90a22d0a801b196c",
+          "size_bytes": 11578349977
+        },
+        "size_matches_prior_manifest": true
+      },
+      "Po6ePjWYAz": {
+        "path": "E:\\eAP_dataset\\data\\train\\Po6ePjWYAz\\events.h5",
+        "size_bytes_stat": 11311159846,
+        "mtime_ns_stat": 1791239476000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 377990807648
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "4f7e19c509fb5dc9ef2e5f50130d24898da486e6",
+          "sha256": "70e967928ecab8e96d6c92cb61ed4b1c17832493cbeaf213701c774bf76348ad",
+          "size_bytes": 11311159846
+        },
+        "size_matches_prior_manifest": true
+      },
+      "Z30i8WuL2N": {
+        "path": "E:\\eAP_dataset\\data\\train\\Z30i8WuL2N\\events.h5",
+        "size_bytes_stat": 12581074665,
+        "mtime_ns_stat": 1791152488000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 198266847232
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "8b1f6fda4f58b9af64d6d2f013194215f925f8dc",
+          "sha256": "1a2b20510ee8db7f10f69c2957b0120387e33daaaf2276dcc6733e9c3ee01ef2",
+          "size_bytes": 12581074665
+        },
+        "size_matches_prior_manifest": true
+      },
+      "eX8t2nGd6O": {
+        "path": "E:\\eAP_dataset\\data\\train\\eX8t2nGd6O\\events.h5",
+        "size_bytes_stat": 11970874958,
+        "mtime_ns_stat": 1791151432000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 159743868928
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "9e4786238dd95dcdce7e2d9970c1f047888ca62a",
+          "sha256": "58769924b95fc81aaa359e401e87011425517bb5e194ec1f60e98a8553c1c22a",
+          "size_bytes": 11970874958
+        },
+        "size_matches_prior_manifest": true
+      },
+      "nRcwUlHyAd": {
+        "path": "E:\\eAP_dataset\\data\\train\\nRcwUlHyAd\\events.h5",
+        "size_bytes_stat": 9484266848,
+        "mtime_ns_stat": 1791154072000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 317625991168
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "f35d5c7a4347391f24577357fa0406053e31ee7d",
+          "sha256": "456b7f057a3ffdd53504484f47a20b26f0b8db762225d564640c7bda9e93e906",
+          "size_bytes": 9484266848
+        },
+        "size_matches_prior_manifest": true
+      },
+      "pakWgyPNTL": {
+        "path": "E:\\eAP_dataset\\data\\train\\pakWgyPNTL\\events.h5",
+        "size_bytes_stat": 7323438241,
+        "mtime_ns_stat": 1791153364000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 267468668928
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "053d3a766069075669548932ee224227e2b56592",
+          "sha256": "3f8aa1e67e94cff7e8a8625545a4c6b7da65fcd1661d89b3fe548cf747aa4456",
+          "size_bytes": 7323438241
+        },
+        "size_matches_prior_manifest": true
+      },
+      "pzJcg1OCfc": {
+        "path": "E:\\eAP_dataset\\data\\train\\pzJcg1OCfc\\events.h5",
+        "size_bytes_stat": 10316906120,
+        "mtime_ns_stat": 1791150230000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 103740735488
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "4503a880f9f7b08c88d21af654d52863add2bcaf",
+          "sha256": "91039c9dd7932722ab0e6542c11e93be972fe3e0938a63beae176ab925f993ac",
+          "size_bytes": 10316906120
+        },
+        "size_matches_prior_manifest": true
+      },
+      "q2k6O0X6JY": {
+        "path": "E:\\eAP_dataset\\data\\train\\q2k6O0X6JY\\events.h5",
+        "size_bytes_stat": 41362740059,
+        "mtime_ns_stat": 1791153842000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 273294950400
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "438a8b184d22bca89f28805bf6a7dc6b744ead65",
+          "sha256": "f7811cf6640e360fcfc249438200de5128b2d46a3d93ac55404e4f7bc91e02e7",
+          "size_bytes": 41362740059
+        },
+        "size_matches_prior_manifest": true
+      },
+      "qGsgzl4Q8B": {
+        "path": "E:\\eAP_dataset\\data\\train\\qGsgzl4Q8B\\events.h5",
+        "size_bytes_stat": 10201847567,
+        "mtime_ns_stat": 1791154908000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 343642341376
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "a8585a6dd6fdb837cdb4ccae7ea1e33772a17a6c",
+          "sha256": "b12c384ae5a53d1879d410ba77d22ec47feadb393505b292f3b3fc0fe8127404",
+          "size_bytes": 10201847567
+        },
+        "size_matches_prior_manifest": true
+      },
+      "qoohcdtLDH": {
+        "path": "E:\\eAP_dataset\\data\\train\\qoohcdtLDH\\events.h5",
+        "size_bytes_stat": 5498737189,
+        "mtime_ns_stat": 1791239312000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 377991725152
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "78e3149a676a24ccd773430b23e6a9459c456a3a",
+          "sha256": "e0281b06788c9082c1f1d12e07e9978298b5710db06839cbbb2e512bc68915cc",
+          "size_bytes": 5498737189
+        },
+        "size_matches_prior_manifest": true
+      },
+      "t79dBxj1WS": {
+        "path": "E:\\eAP_dataset\\data\\train\\t79dBxj1WS\\events.h5",
+        "size_bytes_stat": 12114506274,
+        "mtime_ns_stat": 1791151678000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 173938704384
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "6e536177b72e24ba488d3f12dabf2a894fe779bc",
+          "sha256": "6768ff6286c2794552156c84833fdc7c157765a7903be5f09756112a7cfb2a2c",
+          "size_bytes": 12114506274
+        },
+        "size_matches_prior_manifest": true
+      },
+      "vWp9XNYQ9V": {
+        "path": "E:\\eAP_dataset\\data\\train\\vWp9XNYQ9V\\events.h5",
+        "size_bytes_stat": 12814473044,
+        "mtime_ns_stat": 1791152512000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 161958854656
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "fa7c3d9d352e3c1dadd8eb324c46c9126a0d5708",
+          "sha256": "93548e7949f6f56af518aeae06164b1af0f5df6eb66dc0247a4b713d50b00284",
+          "size_bytes": 12814473044
+        },
+        "size_matches_prior_manifest": true
+      },
+      "xkiVthsGwf": {
+        "path": "E:\\eAP_dataset\\data\\train\\xkiVthsGwf\\events.h5",
+        "size_bytes_stat": 8362301021,
+        "mtime_ns_stat": 1791148182000000000,
+        "file_id_stat": {
+          "st_dev": 1645377596,
+          "st_ino": 28948692992
+        },
+        "content_hash_recomputed": false,
+        "identity_method": "prior_primary_manifest_sha256_plus_local_stat",
+        "prior_manifest": {
+          "git_blob": "05e3356ab08c2e5bec7c8b084c1197d76901aa5f",
+          "sha256": "6669b7f5c352779f2692948889cf99427649552737200e1075001ae173749475",
+          "size_bytes": 8362301021
+        },
+        "size_matches_prior_manifest": true
+      }
+    }
+  },
+  "receipt_environment": {
+    "python": "3.14.2",
+    "numpy": "2.3.5",
+    "platform": "Windows-10-10.0-19041",
+    "os_name": "nt"
+  },
+  "determinism_limitation": "The seed, code and byte-identical inputs are sealed, but train.py does not enable torch deterministic algorithms or deterministic cuDNN settings. Its CUDA/BF16 kernels, reductions and optimizer execution may vary across GPU, driver, CUDA, cuDNN or PyTorch versions; exact weight-byte reproduction is therefore not claimed. The archived weights/proposals are the authoritative run.",
+  "label_access_boundary": "This receipt reads NPZ archive metadata and boxes/times/ends only. It does not read development TTC values, TTC labels, HDF5 contents, or panel box labels."
+}

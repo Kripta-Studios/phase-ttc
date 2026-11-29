@@ -7,6 +7,7 @@
   "proposals": 5096,
   "unmatched_proposals": 4927,
   "calibrated_mae_seconds": 4.363224083769647,
+  "mean_signed_prediction_minus_reference_seconds": 0.05202467644373217,
   "event_packet_to_output_ms": {
     "p50": 7.9940999999999995,
     "p95": 11.792459999999993

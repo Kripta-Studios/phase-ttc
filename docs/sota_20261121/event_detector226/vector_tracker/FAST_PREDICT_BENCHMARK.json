@@ -1,0 +1,23 @@
+{
+  "frames": 320,
+  "frozen_vector_tracker_sha256": "4cb43d949f7228f4abe9670dd942bfcbbecef5ec9f716a8e7e19e35c886e4927",
+  "parity": {
+    "all_noncost_outputs_exact": true,
+    "maximum_abs_association_cost_difference": 2.220446049250313e-16
+  },
+  "tracking_latency": {
+    "frozen_vector": {
+      "p50_ms": 2.52285,
+      "p95_ms": 4.087315,
+      "mean_ms": 2.7146859374999996,
+      "maximum_ms": 53.1978
+    },
+    "fast_predict_vector": {
+      "p50_ms": 1.7946,
+      "p95_ms": 2.409005,
+      "mean_ms": 1.6655909375,
+      "maximum_ms": 2.8282
+    }
+  },
+  "fast_predict_speedup_p95": 1.6966818250688562
+}

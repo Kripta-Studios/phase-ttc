@@ -62,6 +62,12 @@ def score(output: Path, garl_root: Path, report_directory: Path) -> None:
         for name, frames in predictions["frames"].items()
         if name != "monodgp"
     }
+    online_coverage_path = producer.PROTOCOL.parent / "ONLINE_COVERAGE.json"
+    online_coverage = json.loads(online_coverage_path.read_text(encoding="utf-8"))
+    emitter_differences_path = producer.PROTOCOL.parent / "EMITTER_DIFFERENCES.json"
+    emitter_differences = json.loads(
+        emitter_differences_path.read_text(encoding="utf-8")
+    )
     results = {
         "schema": "phase_ttc_event_detector226_results_v2",
         "status": "complete_development_exposed",
@@ -79,6 +85,18 @@ def score(output: Path, garl_root: Path, report_directory: Path) -> None:
             "Predictions and their pre-reference seal remain unchanged. This independent "
             "scorer materializes only schedule[sequence][8:] and enforces 160 ticks/226 objects."
         ),
+        "online_event_only_control": {
+            **online_coverage,
+            "source_sha256": sha256_file(online_coverage_path),
+            "offline_comparison": {
+                **emitter_differences,
+                "source_sha256": sha256_file(emitter_differences_path),
+            },
+            "boundary": (
+                "This timed event-only producer is reported separately from the cached "
+                "offline evaluation. No timed hybrid measurement exists."
+            ),
+        },
         "latency_boundary": (
             "Proposal artifacts contain no per-frame raster/network timings; latency is "
             "reported only from the separately instrumented local runner."
@@ -120,6 +138,18 @@ def score(output: Path, garl_root: Path, report_directory: Path) -> None:
             f"{paired['delta_mae_ci95_seconds'][1]:.3f}])."
         )
     lines += [
+        "",
+        "## Control online event-only",
+        "",
+        f"El emisor cronometrado localizó {online_coverage['localized']}/226, emitió "
+        f"{online_coverage['with_ttc']} TTC y obtuvo MAE "
+        f"{online_coverage['calibrated_mae_seconds']:.3f} s. El caché offline obtuvo "
+        f"{arms['event_only']['errors']['calibrated_mae']['point_seconds']:.3f} s. Son "
+        "productores distintos y no se mezclan sus métricas. La comparación regenerable "
+        f"registró {emitter_differences['over_one_pixel']}/"
+        f"{emitter_differences['proposals_compared']} cajas con diferencia >1 px y "
+        f"{emitter_differences['availability_disagreements']} discordancias de TTC. No "
+        "existe medición online del híbrido.",
         "",
         "El comparador MonoDGP agnóstico a clase emite 144 TTC; el replay histórico "
         "class-aware emitió 145. Son productores distintos y no se sustituyen entre sí.",

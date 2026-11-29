@@ -354,8 +354,10 @@ def _paired_support(
     }
 
 
-def score(output: Path, garl_root: Path, report_directory: Path) -> None:
-    """Verify prediction evidence before loading exact-calendar references and scoring."""
+def _score_legacy_warmup_denominator(
+    output: Path, garl_root: Path, report_directory: Path
+) -> None:
+    """Retain the original scorer bytes for audit; do not call this implementation."""
     from operational import per_object_events as pilot
 
     predictions_path, seal_path = output / "predictions.json", output / "seal.json"
@@ -447,6 +449,13 @@ def score(output: Path, garl_root: Path, report_directory: Path) -> None:
     ]
     report_directory.mkdir(parents=True, exist_ok=True)
     (report_directory / "REPORT.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def score(output: Path, garl_root: Path, report_directory: Path) -> None:
+    """Delegate to the corrected exact-160-tick scorer."""
+    from operational.event_detector226.score import score as corrected_score
+
+    corrected_score(output, garl_root, report_directory)
 
 
 def main(argv: Sequence[str] | None = None) -> int:

@@ -1,0 +1,135 @@
+{
+  "summary": {
+    "native": {
+      "p50_ms": 6.1244,
+      "p95_ms": 13.243675000000009
+    },
+    "numpy": {
+      "p50_ms": 50.9361,
+      "p95_ms": 117.14892000000006
+    }
+  },
+  "rows": [
+    {
+      "sequence": "2Y46OkK3ff",
+      "events": 590459,
+      "numpy": 60.4943,
+      "native": 8.3362
+    },
+    {
+      "sequence": "5ilM1PX2vz",
+      "events": 494553,
+      "native": 4.18,
+      "numpy": 49.2372
+    },
+    {
+      "sequence": "6h5yRW2LGc",
+      "events": 369156,
+      "numpy": 31.7383,
+      "native": 2.2182
+    },
+    {
+      "sequence": "6WCDpro5rE",
+      "events": 831400,
+      "native": 12.5908,
+      "numpy": 79.8056
+    },
+    {
+      "sequence": "8SdieOgbva",
+      "events": 831459,
+      "numpy": 97.5279,
+      "native": 12.4867
+    },
+    {
+      "sequence": "9ITOs4twfk",
+      "events": 1213506,
+      "native": 6.5546,
+      "numpy": 112.685
+    },
+    {
+      "sequence": "ClXqVoZOFu",
+      "events": 763246,
+      "numpy": 49.3843,
+      "native": 10.0769
+    },
+    {
+      "sequence": "CzyQ8HKP6X",
+      "events": 329970,
+      "native": 2.5375,
+      "numpy": 24.1777
+    },
+    {
+      "sequence": "DGqicHUGWb",
+      "events": 355494,
+      "numpy": 35.2797,
+      "native": 4.676
+    },
+    {
+      "sequence": "EllUE6bwVp",
+      "events": 865796,
+      "native": 8.6184,
+      "numpy": 52.4879
+    },
+    {
+      "sequence": "EuFGqTcqIz",
+      "events": 573677,
+      "numpy": 40.4169,
+      "native": 3.5121
+    },
+    {
+      "sequence": "GjMYZjmSQb",
+      "events": 582635,
+      "native": 3.2527,
+      "numpy": 33.8412
+    },
+    {
+      "sequence": "JaGC4Q9pgU",
+      "events": 187680,
+      "numpy": 27.5843,
+      "native": 2.8501
+    },
+    {
+      "sequence": "L36QTEoVkB",
+      "events": 823066,
+      "native": 3.8853,
+      "numpy": 74.0911
+    },
+    {
+      "sequence": "nRcwUlHyAd",
+      "events": 646955,
+      "numpy": 40.9888,
+      "native": 7.4848
+    },
+    {
+      "sequence": "OYgB6RGWcq",
+      "events": 985668,
+      "native": 5.6942,
+      "numpy": 62.9367
+    },
+    {
+      "sequence": "Po6ePjWYAz",
+      "events": 846272,
+      "numpy": 99.0001,
+      "native": 12.5496
+    },
+    {
+      "sequence": "qGsgzl4Q8B",
+      "events": 1347646,
+      "native": 12.5384,
+      "numpy": 111.6037
+    },
+    {
+      "sequence": "vWp9XNYQ9V",
+      "events": 2114831,
+      "numpy": 201.9634,
+      "native": 25.6483
+    },
+    {
+      "sequence": "xkiVthsGwf",
+      "events": 368964,
+      "native": 2.6561,
+      "numpy": 25.9378
+    }
+  ],
+  "pixel_parity": true
+}

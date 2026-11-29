@@ -1,0 +1,37 @@
+{
+  "frames": 320,
+  "sequences": 20,
+  "detections_per_frame": 32,
+  "parity": {
+    "scalar": {
+      "all_noncost_outputs_exact": true,
+      "maximum_abs_association_cost_difference": 1.1102230246251565e-16
+    },
+    "vector": {
+      "all_noncost_outputs_exact": true,
+      "maximum_abs_association_cost_difference": 2.220446049250313e-16
+    }
+  },
+  "tracking_latency": {
+    "original": {
+      "p50_ms": 15.80425,
+      "p95_ms": 124.71708500000001,
+      "mean_ms": 43.305910625,
+      "maximum_ms": 274.1817
+    },
+    "scalar": {
+      "p50_ms": 28.350099999999998,
+      "p95_ms": 35.511015,
+      "mean_ms": 26.334048125000002,
+      "maximum_ms": 98.9465
+    },
+    "vector": {
+      "p50_ms": 7.3651,
+      "p95_ms": 12.037345000000002,
+      "mean_ms": 7.089199687499999,
+      "maximum_ms": 25.4399
+    }
+  },
+  "vector_speedup_p95_vs_original": 10.360846598647791,
+  "vector_speedup_p95_vs_scalar": 2.9500703851223
+}
