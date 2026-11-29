@@ -1,0 +1,77 @@
+{
+  "schema": "phase_ttc_dev32_outer_pilot_summary_v2",
+  "status": "COMPLETE_ORIGINAL_COMPONENTS_REDUCED_PANEL",
+  "inventory": {
+    "rows": 69448,
+    "sequences": 32,
+    "t2_rows": 3144,
+    "t3_rows": 66304,
+    "test_rows_opened": 0
+  },
+  "real_materialization": {
+    "rows": 2,
+    "raw_tar_members": 4,
+    "wall_seconds": 4.463937900000019,
+    "payload_sha256": "9a77814d084d7bc798c92f5509cba81d35cb492a1681a387ee23f9dfd135cae4"
+  },
+  "stable_b32": {
+    "fresh_dino_seconds": 7.6892563000146765,
+    "r_a5_update_seconds": 2.71990409999853,
+    "peak_cuda_bytes": 1286966784,
+    "checkpoint_sha256": "dabaa6f19670aa8e9ca58b387291e38e1e35c24b2890fc2ccc34b5fdc35be45b"
+  },
+  "reduced_fold": {
+    "rows_per_role": 32,
+    "r_a5_18_updates_seconds": 24.51113009999972,
+    "r_c2f_18_updates_seconds": 32.1262631000136,
+    "head_updates": 5,
+    "head_seconds": 0.3286542999849189,
+    "agreement_activated_rows": 0,
+    "reduced_control_overall_mid": 415.00319224401875,
+    "reduced_agreement_overall_mid": 415.00319224401875,
+    "predictions_sha256": "c107898f71d0d85eddfaef38c19d6c0de6fa2ae8a48cbf437c546bc1f09d94f5",
+    "total_seconds": 205.6919034999737,
+    "exact_s7": false,
+    "teacher_historical_preprocessing_exact": false
+  },
+  "complete_components_replay": {
+    "rows_per_role": 32,
+    "row_type": "T2_only",
+    "context_slots": 1,
+    "official_context_slots_max": 8,
+    "pair_r_updates": 5,
+    "pair_r_schedule_sha256": "2384f42eb141653c613d04f53826d6b1801f18062865491bff8c9cb0591c8eeb",
+    "r_ctx_updates": 5,
+    "seed": 7,
+    "agreement_activated_rows": 0,
+    "control_overall_mid": 419.5226524674368,
+    "agreement_overall_mid": 419.5226524674368,
+    "predictions_sha256": "16ab8a85be91ca66596c73fe5b4997c4223378719582ca11beacde47fd5cffb3",
+    "checkpoints_sha256": "fad3aa74f545e702c80250f93a19c6112c2c97b7a8992c16bf15daa7db765b3a",
+    "results_sha256": "6b89a888fe8ec372a86933d445f90b93a27876a4b25f44ff80508fcb40c6668f",
+    "total_seconds": 40.11976329999743,
+    "official_s7_equivalent": false,
+    "limitation": "all original components but reduced population/exposure and L1 context"
+  },
+  "campaign_projection": {
+    "outer_folds": 5,
+    "seeds": 1,
+    "producer_fits": 10,
+    "producer_updates": 234504,
+    "rtx4090_producer_hours_from_wp1_epoch": 19.32,
+    "local_compute_only_hours_from_reduced_updates": 102.4,
+    "full_nested_producer_fits": 50
+  },
+  "stratified_history_panel": {
+    "rows": 768,
+    "rows_per_role": 256,
+    "t2_l1_rows": 384,
+    "t3_l5_rows": 384,
+    "sequences": 32,
+    "timing_parity_max_abs": 0.0,
+    "cpu_seconds": 5.166442799993092,
+    "payload_sha256": "4e9da578823d42983fe887a907ec569d5ce1067cc963308869ac099056eef85b"
+  },
+  "larger_panel_gate": "History identities/timing are ready; next gate is one measured stable producer+feature pass over the 768-row stratified panel before authorizing five folds.",
+  "claim_boundary": "component-complete pilot and resource planning only; not official S7-equivalent and not full dev32 evidence"
+}

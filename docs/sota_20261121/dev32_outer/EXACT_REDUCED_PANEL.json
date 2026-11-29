@@ -1,0 +1,15 @@
+{
+  "schema": "phase_ttc_dev32_outer_reduced_panel_v1",
+  "status": "FROZEN_BEFORE_FINAL_REPLAY",
+  "outer_fold": 0,
+  "inner_fold": 2,
+  "rows_per_role": 32,
+  "selection": "deterministic first T2 per sequence then token-order fill",
+  "role_token_sha256": {
+    "P": "2882a9da354a8c3841282039d9f3fb007b2cc98a4c8ad3b6b6f59218d1878518",
+    "H": "604ab8dcc73817270a4760895e984be3aa026b9e06ac007620be1c980e32a1fc",
+    "V": "b6beb0ffef10a2de77e89d6d6854730354f4b1d078b355c97b8e57cc951482a5"
+  },
+  "score_blind_at_freeze": false,
+  "purpose": "Freeze the already deterministic panel for a final recipe/lineage replay; not a preregistered scientific panel."
+}

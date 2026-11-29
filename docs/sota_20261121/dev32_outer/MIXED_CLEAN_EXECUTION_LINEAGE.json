@@ -1,0 +1,20 @@
+{
+  "schema": "phase_ttc_dev32_mixed_clean_execution_lineage_v1",
+  "captured_at": "2026-11-29T12:38:37.0979952+01:00",
+  "capture_scope": "captured while clean fold0 was running; not a preflight claim",
+  "runner_sha256": "4a46b6209719cc6152ed2ba506c70a220e66b5cdf346c703b60ce3aa54dd27cb",
+  "producer_recipe_sha256": "9ffb221ebe540ee5fe0013d69be07012954f008ffdd988a15acc2b2d2106f0aa",
+  "teacher_receipt_sha256": "78cc840b4ce0511e43cf091ec2fd8d8b0f8a4f6ce0be3cddfc189a740dd91110",
+  "role_rows_sha256": {
+    "P": "d0341f7aedede35e47ba2e8afa1452478fd39ba43615a85627804ab1fa183b94",
+    "H": "137420177757b802abd66b9077cb50ef0a37d8d55951dbcb8582d316d1ee60a1",
+    "V": "c0344a33739e845a5e5f7ddd5d7098c1fbc08a2fb5b6ad426400ee07c8423402"
+  },
+  "panel_sha256": "413f103a10cbe305cddfbe2b8bf49cb1f34d2fc5f7a4ab3d53521064504ece15",
+  "boost_protocol_sha256": "7f42ee800f29a35fb15699bd5e864a8f86dd5c07eb70e8d4f59f9c9688db7dd0",
+  "folds": [0, 1, 2, 3, 4],
+  "output_template": "artifacts/dev32_outer/mixed_clean_fold{fold}_256",
+  "device": "cuda",
+  "microbatch": 32,
+  "source_frozen_during_execution": true
+}
