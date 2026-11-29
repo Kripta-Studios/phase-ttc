@@ -1,0 +1,33 @@
+{
+  "claim_boundary": "post-localization exposed-development replay; no independent confirmation",
+  "evaluation": {
+    "bootstrap_unit": "whole_sequence",
+    "calibrated_mae": true,
+    "localization": true,
+    "paired_common_support_mae": true,
+    "valid_ttc": true
+  },
+  "frozen_at_utc": "2026-11-29T20:47:56.687779+00:00",
+  "known_before_freeze": {
+    "localization_results_226_264": true,
+    "proposal_fusion_changed": false,
+    "rgb_threshold_changed": false
+  },
+  "proposal_protocol_sha256": "ec707285f1d14343b60ec07f8c57e7b279497a78453243c773a1759b121a2aa0",
+  "replay": {
+    "arms": [
+      "live_carry_boxes",
+      "frozen_carry24_plus_rgb8_boxes"
+    ],
+    "association_score": 1.0,
+    "comparison": "paired replay distinct from original live carry",
+    "head": "GEO_LEARNED with frozen pilot12 isotonic calibration",
+    "history": "same eight scored ticks, no historical warmup available",
+    "references_during_prediction": false,
+    "reset": "per arm and sequence",
+    "tracker": "ScalarCostTracker with operational detector TRACKER_CONFIG"
+  },
+  "runner_sha256": "e1c044a30f7fddd0918f5403d474be50c11c43b5afb0eba84d1c746bc60e390f",
+  "schema": "phase_ttc_ssdlite_paired_ttc_replay_protocol_v1",
+  "status": "frozen_after_localization_score_before_ttc_replay"
+}

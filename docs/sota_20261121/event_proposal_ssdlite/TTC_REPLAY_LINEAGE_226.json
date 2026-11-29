@@ -1,0 +1,13 @@
+{
+  "calibration_sha256": "9d201f9e23fbf49cafb3bab8aa450b8f3917076022049d3357ec985ab7e0dcde",
+  "closure": "separate post-score receipt closes the result payload's omitted GEO-head field without rewriting the already sealed producer/scorer bytes",
+  "geo_head_sha256": "88e78a0759e49f8992f38cad987c4dc2478eae4894132436c104ab6c2d3037e5",
+  "panel": "226",
+  "predictions_sha256": "3bfcdf119bfe65b78388869899c448c5dc59f82ef6246919b18120e13884f0b7",
+  "protocol_sha256": "fcfaf2a651bdb8d1daeafbdd931a971df9d51e5224d6f04dd90cfc2bfbe46ca9",
+  "result_sha256": "0d9b35ed4cc2bf4061d2f724dc1a33d607693e39d130772692e155ff09ad2172",
+  "schema": "phase_ttc_ssdlite_ttc_replay_lineage_receipt_v1",
+  "scorer_sha256": "e1c044a30f7fddd0918f5403d474be50c11c43b5afb0eba84d1c746bc60e390f",
+  "seal_sha256": "cb73c4e685b53396b6b3993a757129a5498cbdc85349cfc851a44f15d490855d",
+  "status": "pass"
+}

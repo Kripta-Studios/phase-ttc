@@ -64,3 +64,9 @@ no una mejora de error pareado demostrada.
 Este replay se congeló a `2026-11-29T20:47:56.687779Z`, después de ver localización.
 No equivale al productor live original: carece de warmup histórico y reinicia ambos
 brazos con score fijo. Sus TTC sólo admiten comparación pareada interna al replay.
+
+Los JSON de resultados omitían copiar `geo_head_sha256` aunque el productor sí lo
+selló. `TTC_REPLAY_LINEAGE_226.json` y `TTC_REPLAY_LINEAGE_264.json` cierran ese
+linaje en recibos separados: verifican scorer/protocolo, predicciones, sello, resultado,
+calibración y que el `HeadRunner` resuelto coincide con el SHA sellado. No reescriben
+predicciones ni convierten el replay post-localización en confirmación independiente.
