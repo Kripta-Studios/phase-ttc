@@ -1,0 +1,104 @@
+{
+  "schema": "phase_ttc_combined_event_local_coverage_v1",
+  "status": "complete_exploratory_development_panel",
+  "scientific_role": "exploratory diagnostic ceiling on an exposed development panel; not a confirmatory candidate or production offer",
+  "same_emitter_as_latency": true,
+  "measurement_sha256": "ccaa5fbc2370c112dc8cd289ef7b34cabe78ab6287d169ff2ca5dd383ce8cdcd",
+  "seal_sha256": "c7062e00fc14a266d34c89e8df75240f41cadd4501fc54bcc0003c8c44d8d870",
+  "scorer_sha256": "728da65799e2c91b89aeb4efe4d222f053ceb8c069785561b360fb7bff46501e",
+  "tokens_sha256": "1a0e10ca8d3d5ce02f7fb0d93d4f446f2f5a2b3d5ccf31a13bf595fcc1a2208d",
+  "observations": 226,
+  "localized": 181,
+  "with_ttc": 171,
+  "proposals": 5110,
+  "errors": {
+    "denominator": 171,
+    "calibrated_signed": {
+      "point_seconds": -0.11800334118305845,
+      "ci95_seconds": [
+        -1.9071115036600497,
+        1.9955431880991579
+      ]
+    },
+    "calibrated_mae": {
+      "point_seconds": 4.320285807688981,
+      "ci95_seconds": [
+        3.426311429788789,
+        5.300154167062459
+      ]
+    },
+    "raw_signed": {
+      "point_seconds": -1.0836192052006342,
+      "ci95_seconds": [
+        -3.2673521491004647,
+        1.6332642821493495
+      ]
+    },
+    "raw_mae": {
+      "point_seconds": 6.735081862731188,
+      "ci95_seconds": [
+        5.276114112423944,
+        8.450791912455912
+      ]
+    },
+    "bootstrap": {
+      "unit": "whole_sequence",
+      "replicates": 10000,
+      "seed": 20261129
+    }
+  },
+  "latency": {
+    "measured_ticks": 160,
+    "archive_to_emission_ms": {
+      "p50": 160.84300000000002,
+      "p95": 330.22595499999994,
+      "maximum": 585.407
+    },
+    "inputs_ready_to_emission_ms": {
+      "p50": 22.11605,
+      "p95": 38.71377,
+      "maximum": 43.4921
+    },
+    "stages_ms_diagnostic_only_not_additive": {
+      "candidate_event_graph": {
+        "p50": 1.0144000000000002,
+        "p95": 2.3095199999999987
+      },
+      "combine_16_plus_16": {
+        "p50": 4.04225,
+        "p95": 8.519070000000001
+      },
+      "event_hdf5_read": {
+        "p50": 134.80245,
+        "p95": 290.0365749999999
+      },
+      "frozen_event_graph": {
+        "p50": 1.4608,
+        "p95": 3.520519999999997
+      },
+      "geometry_head": {
+        "p50": 4.677350000000001,
+        "p95": 10.29175
+      },
+      "json_serialization": {
+        "p50": 0.6467,
+        "p95": 1.5004149999999992
+      },
+      "persistent_tracking": {
+        "p50": 4.1883,
+        "p95": 9.222199999999999
+      },
+      "shared_event_raster": {
+        "p50": 2.71805,
+        "p95": 5.747909999999997
+      }
+    }
+  },
+  "proposal_parity_against_4090_cache": {
+    "count_disagreements": 0,
+    "paired": 5110,
+    "over_one_pixel": 20,
+    "maximum_corner_discrepancy_pixels": 473.02130126953125
+  },
+  "references_opened_only_after_seal": true
+}
