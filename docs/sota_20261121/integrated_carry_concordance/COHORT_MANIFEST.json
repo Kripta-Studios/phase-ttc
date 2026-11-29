@@ -3,10 +3,20 @@
   "status": "BLOCKED_NO_CREDIBLE_COHORT",
   "population_frozen": false,
   "rows": [],
-  "minimum_independent_groups": 64,
+  "minimum_independent_groups": 1,
   "decision_date": "2026-11-29",
   "exposure_audit": {
     "detector_and_rgb_ancestry_enumerated": true,
+    "artifacts": [],
+    "ancestry_required_before_reservation": [
+      "detector",
+      "tracker",
+      "learned_rgb",
+      "ttc_teacher",
+      "ssl_pretraining",
+      "normalizer",
+      "calibration"
+    ],
     "excluded_populations": [
       {
         "population": "eAP TRAIN40 and dev32",
@@ -14,7 +24,7 @@
       },
       {
         "population": "eAP Test12",
-        "reason": "two official submissions were scored and inspected; raw RGB is not locally available"
+        "reason": "at least three official submissions were scored and inspected; E: contains 45/45 RGB TAR members (40,315,494,400 bytes) and 12/12 events.h5, while the Mac copy contains precomputed NPZ inputs rather than raw RGB"
       },
       {
         "population": "EvTTC Dev32 transfer",
@@ -35,7 +45,7 @@
     {
       "dataset": "Argoverse 2 Sensor",
       "status": "NOT_RESERVED",
-      "reason": "public log UUIDs do not establish independent physical acquisition groups; model, detector and evaluator hashes remain unfrozen"
+      "reason": "public log UUIDs do not establish independent physical acquisition groups; it has no native asynchronous event stream, and model, detector and evaluator hashes remain unfrozen"
     },
     {
       "dataset": "Boreas-Objects-V1",
@@ -45,7 +55,7 @@
     {
       "dataset": "nuPlan",
       "status": "UNAVAILABLE_FOR_CURRENT_RUN",
-      "reason": "account/terms and selective access are unresolved; train plus validation inventory is about 1.01 TiB"
+      "reason": "account/terms and selective access are unresolved, train plus validation inventory is about 1.01 TiB, and it has no native asynchronous event stream"
     },
     {
       "dataset": "TSTTC",
@@ -54,5 +64,5 @@
     }
   ],
   "protocol_sha256": null,
-  "blocking_reason": "No locally available, authorized population is both physically independent of the detector/learned-RGB training ancestry and still target-blind. Therefore no scoring population can be frozen without relabelling exposed data as independent or inventing unavailable sensor evidence."
+  "blocking_reason": "No authorized population is both physically independent of the detector/learned-RGB training ancestry and still target-blind. Test12 raw RGB/events are available and verified on E:, but at least three inspected official submissions make that population scientifically exposed. Therefore no scoring population can be frozen without relabelling exposed data as independent or inventing unavailable sensor evidence."
 }

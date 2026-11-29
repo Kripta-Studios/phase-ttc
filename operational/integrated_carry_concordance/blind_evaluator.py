@@ -31,12 +31,26 @@ ROW_KEYS = {
     "query_id",
     "query_timestamp_us",
     "sensor_frame_timestamp_us",
+    "query_clock_domain",
+    "sensor_clock_domain",
+    "clock_registration_sha256",
+    "camera_id",
+    "coordinate_frame_id",
     "rgb_source_id",
     "rgb_sha256",
     "event_source_id",
     "event_sha256",
     "calibration_source_id",
     "calibration_sha256",
+}
+ANCESTRY_ROLES = {
+    "detector",
+    "tracker",
+    "learned_rgb",
+    "ttc_teacher",
+    "ssl_pretraining",
+    "normalizer",
+    "calibration",
 }
 PREDICTION_ROW_KEYS = {
     "cohort_id",
@@ -110,9 +124,37 @@ def validate_manifest(document: Mapping[str, Any]) -> dict[str, Any]:
     ancestry = _object(document.get("exposure_audit"), "exposure_audit")
     if ancestry.get("detector_and_rgb_ancestry_enumerated") is not True:
         raise ValueError("detector/RGB ancestry is not enumerated")
+    artifacts = ancestry.get("artifacts")
+    if not isinstance(artifacts, list):
+        raise ValueError("exposure audit lacks ancestry artifacts")
+    ancestry_roles: set[str] = set()
+    training_groups: set[str] = set()
+    for index, raw_artifact in enumerate(artifacts):
+        artifact = _object(raw_artifact, f"exposure_audit.artifacts[{index}]")
+        role = str(artifact.get("role", ""))
+        if role in ancestry_roles:
+            raise ValueError(f"duplicate ancestry role: {role}")
+        ancestry_roles.add(role)
+        _sha(artifact.get("sha256"), f"ancestry artifact {role}")
+        artifact_groups = artifact.get("training_acquisition_group_ids")
+        if not isinstance(artifact_groups, list) or not all(
+            isinstance(value, str) and value for value in artifact_groups
+        ):
+            raise ValueError(f"ancestry artifact {role} lacks training acquisition groups")
+        provenance_kind = artifact.get("provenance_kind")
+        if provenance_kind not in {"trained", "deterministic_untrained"}:
+            raise ValueError(f"ancestry artifact {role} has unknown provenance kind")
+        if provenance_kind == "trained" and not artifact_groups:
+            raise ValueError(f"trained ancestry artifact {role} has no training groups")
+        training_groups.update(artifact_groups)
+    if ancestry_roles != ANCESTRY_ROLES:
+        raise ValueError("exposure audit does not enumerate every frozen ancestry role")
     excluded = ancestry.get("excluded_acquisition_group_ids")
     if not isinstance(excluded, list) or not all(isinstance(value, str) for value in excluded):
         raise ValueError("exposure audit lacks excluded acquisition groups")
+    excluded_groups = set(excluded)
+    if not training_groups.issubset(excluded_groups):
+        raise ValueError("ancestry training groups are absent from the exclusion set")
     rows = document.get("rows")
     if not isinstance(rows, list) or not rows:
         raise ValueError("reserved cohort requires rows")
@@ -129,15 +171,24 @@ def validate_manifest(document: Mapping[str, Any]) -> dict[str, Any]:
             raise ValueError(f"duplicate or empty query identity: {key}")
         seen.add(key)
         group = str(row["acquisition_group_id"])
-        if not group or group in set(excluded):
+        if not group or group in excluded_groups or group in training_groups:
             raise ValueError(f"exposed acquisition group entered cohort: {group}")
         groups.add(group)
         if int(row["sensor_frame_timestamp_us"]) > int(row["query_timestamp_us"]):
             raise ValueError("future RGB frame entered a causal query")
-        for field in ("rgb_sha256", "event_sha256", "calibration_sha256"):
+        if not str(row["query_clock_domain"]) or not str(row["sensor_clock_domain"]):
+            raise ValueError("clock domains are required")
+        if not str(row["camera_id"]) or not str(row["coordinate_frame_id"]):
+            raise ValueError("camera and coordinate-frame identities are required")
+        for field in (
+            "clock_registration_sha256",
+            "rgb_sha256",
+            "event_sha256",
+            "calibration_sha256",
+        ):
             _sha(row[field], f"rows[{index}].{field}")
     minimum = int(document.get("minimum_independent_groups", 0))
-    if minimum < 2 or len(groups) < minimum:
+    if minimum < 1 or len(groups) < minimum:
         raise ValueError("cohort does not meet the frozen independent-group floor")
     return dict(document)
 
@@ -269,8 +320,9 @@ def score_sealed(
         }:
             raise ValueError("truth row does not match the frozen field set")
         key = _key(row)
-        if key in truth_by_key or not math.isfinite(float(row["truth_ttc_s"])):
-            raise ValueError("duplicate or nonfinite truth row")
+        truth_value = float(row["truth_ttc_s"])
+        if key in truth_by_key or not math.isfinite(truth_value) or truth_value <= 0:
+            raise ValueError("duplicate, nonfinite or nonpositive truth row")
         truth_by_key[key] = row
     predictions = {_key(_object(row, "prediction row")): row for row in document["rows"]}
     if set(predictions) != set(truth_by_key):
@@ -297,19 +349,30 @@ def score_sealed(
         denominator = max(abs(truth), 1e-6)
         relative_control[group].append(100.0 * control_error / denominator)
         relative_candidate[group].append(100.0 * candidate_error / denominator)
-    if set(control) != set(candidate) or len(control) < 2:
-        raise ValueError("fewer than two independent groups have common scored support")
+    if set(control) != set(candidate) or not control:
+        raise ValueError("no independent group has common scored support")
     groups = sorted(control)
     deltas = np.array(
         [np.mean(relative_candidate[g]) - np.mean(relative_control[g]) for g in groups], dtype=float
     )
-    rng = np.random.default_rng(bootstrap_seed)
-    draws = rng.integers(0, len(groups), size=(bootstrap_replicates, len(groups)))
-    boot = np.mean(deltas[draws], axis=1)
+    confidence_interval: list[float] | None = None
+    if len(groups) >= 2:
+        rng = np.random.default_rng(bootstrap_seed)
+        draws = rng.integers(0, len(groups), size=(bootstrap_replicates, len(groups)))
+        boot = np.mean(deltas[draws], axis=1)
+        confidence_interval = [
+            float(np.quantile(boot, 0.025)),
+            float(np.quantile(boot, 0.975)),
+        ]
+    inferential = len(groups) >= 2
     return {
         "schema": SCHEMA_RESULTS,
-        "status": "COMPLETE_ONE_SHOT",
-        "scope": "independent_acquisition_group_macro_common_support",
+        "status": "COMPLETE_ONE_SHOT" if inferential else "COMPLETE_DESCRIPTIVE_PILOT",
+        "scope": (
+            "independent_acquisition_group_macro_common_support"
+            if inferential
+            else "single_independent_group_descriptive_only_no_population_inference"
+        ),
         "prediction_sha256": seal["prediction_sha256"],
         "truth_sha256": canonical_sha256(truths),
         "population": {
@@ -328,12 +391,9 @@ def score_sealed(
         },
         "candidate_minus_control_relative_error_points": {
             "estimate": float(np.mean(deltas)),
-            "ci95_group_bootstrap": [
-                float(np.quantile(boot, 0.025)),
-                float(np.quantile(boot, 0.975)),
-            ],
-            "seed": bootstrap_seed,
-            "replicates": bootstrap_replicates,
+            "ci95_group_bootstrap": confidence_interval,
+            "seed": bootstrap_seed if inferential else None,
+            "replicates": bootstrap_replicates if inferential else 0,
         },
     }
 

@@ -26,6 +26,11 @@ def manifest() -> dict:
                     "query_id": f"{group}-{ordinal}",
                     "query_timestamp_us": 1_000_000 + ordinal * 100_000,
                     "sensor_frame_timestamp_us": 990_000 + ordinal * 100_000,
+                    "query_clock_domain": "unified_monotonic_us",
+                    "sensor_clock_domain": "unified_monotonic_us",
+                    "clock_registration_sha256": SHA,
+                    "camera_id": "front_left",
+                    "coordinate_frame_id": "front_left_optical",
                     "rgb_source_id": f"rgb/{group}/{ordinal}",
                     "rgb_sha256": SHA,
                     "event_source_id": f"events/{group}/{ordinal}",
@@ -42,6 +47,23 @@ def manifest() -> dict:
         "exposure_audit": {
             "detector_and_rgb_ancestry_enumerated": True,
             "excluded_acquisition_group_ids": ["exposed"],
+            "artifacts": [
+                {
+                    "role": role,
+                    "sha256": SHA,
+                    "provenance_kind": "trained",
+                    "training_acquisition_group_ids": ["exposed"],
+                }
+                for role in (
+                    "detector",
+                    "tracker",
+                    "learned_rgb",
+                    "ttc_teacher",
+                    "ssl_pretraining",
+                    "normalizer",
+                    "calibration",
+                )
+            ],
         },
         "rows": rows,
     }
@@ -122,6 +144,41 @@ def test_rejects_population_mismatch_and_tampered_seal() -> None:
     seal["prediction_sha256"] = "b" * 64
     with pytest.raises(ValueError, match="seal mismatch"):
         score_sealed(payload, seal, {"schema": "unused", "rows": []})
+
+
+def test_single_group_is_descriptive_without_bootstrap() -> None:
+    cohort = manifest()
+    cohort["minimum_independent_groups"] = 1
+    cohort["rows"] = [row for row in cohort["rows"] if row["acquisition_group_id"] == "g0"]
+    payload, seal = seal_predictions(
+        cohort, predictions(cohort), producer_sha256=SHA, evaluator_sha256=SHA
+    )
+    truths = {
+        "schema": "phase_ttc_integrated_carry_concordance_truth_v1",
+        "rows": [
+            {
+                "cohort_id": row["cohort_id"],
+                "acquisition_group_id": row["acquisition_group_id"],
+                "sequence_id": row["sequence_id"],
+                "query_id": row["query_id"],
+                "truth_ttc_s": 2.0,
+            }
+            for row in cohort["rows"]
+        ],
+    }
+    result = score_sealed(payload, seal, truths, bootstrap_replicates=100)
+    contrast = result["candidate_minus_control_relative_error_points"]
+    assert result["status"] == "COMPLETE_DESCRIPTIVE_PILOT"
+    assert contrast["ci95_group_bootstrap"] is None
+    assert contrast["seed"] is None
+    assert contrast["replicates"] == 0
+
+
+def test_rejects_unexcluded_training_ancestry() -> None:
+    cohort = manifest()
+    cohort["exposure_audit"]["artifacts"][0]["training_acquisition_group_ids"] = ["g0"]
+    with pytest.raises(ValueError, match="absent from the exclusion"):
+        validate_manifest(cohort)
 
 
 def test_checked_in_manifest_is_blocked_not_reserved() -> None:
