@@ -266,3 +266,21 @@ operational/coda_transfer/** -text whitespace=cr-at-eol,-blank-at-eof
 operational/latency20/** -text whitespace=cr-at-eol,-blank-at-eof
 operational/coverage226/** -text whitespace=cr-at-eol,-blank-at-eof
 operational/detector_calibration/** -text whitespace=cr-at-eol,-blank-at-eof
+
+# Preserve the file digests recorded by the development-fold and emitter experiments.
+docs/sota_20261121/dev32_rgb_cache/** -text whitespace=cr-at-eol,-blank-at-eof
+operational/dev32_rgb_cache/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/sota_20261121/dev32_teacher/** -text whitespace=cr-at-eol,-blank-at-eof
+operational/dev32_teacher/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/sota_20261121/dev32_outer/** -text whitespace=cr-at-eol,-blank-at-eof
+operational/dev32_outer/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/sota_20261121/roi_temporal_ablation/** -text whitespace=cr-at-eol,-blank-at-eof
+operational/roi_temporal_ablation/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/sota_20261121/event_detector_aug/** -text whitespace=cr-at-eol,-blank-at-eof
+operational/event_detector_aug/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/sota_20261121/hybrid_latency/** -text whitespace=cr-at-eol,-blank-at-eof
+operational/hybrid_latency/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/sota_20261121/compact_rgb_outer/** -text whitespace=cr-at-eol,-blank-at-eof
+operational/compact_rgb_outer/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/sota_20261121/rgb_scale_matching/** -text whitespace=cr-at-eol,-blank-at-eof
+operational/rgb_scale_matching/** -text whitespace=cr-at-eol,-blank-at-eof
