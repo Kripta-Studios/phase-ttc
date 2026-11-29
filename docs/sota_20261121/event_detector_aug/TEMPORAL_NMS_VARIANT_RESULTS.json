@@ -1,0 +1,121 @@
+{
+  "arms": {
+    "combined16_16_nms": {
+      "errors": {
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "calibrated_mae": {
+          "ci95_seconds": [
+            3.1564949114905207,
+            5.517096120917028
+          ],
+          "point_seconds": 4.351490397075812
+        },
+        "calibrated_signed": {
+          "ci95_seconds": [
+            -1.139545914560784,
+            3.361053111393435
+          ],
+          "point_seconds": 1.1448599348448405
+        },
+        "denominator": 184,
+        "raw_mae": {
+          "ci95_seconds": [
+            5.937767284560888,
+            10.611938108078222
+          ],
+          "point_seconds": 8.178905090410696
+        },
+        "raw_signed": {
+          "ci95_seconds": [
+            -0.8917605972935497,
+            3.4704378434001817
+          ],
+          "point_seconds": 1.2735247012025672
+        }
+      },
+      "matched": 195,
+      "objects": 264,
+      "proposals": 5120,
+      "valid_ttc": 184
+    },
+    "frozen32_nms": {
+      "errors": {
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "calibrated_mae": {
+          "ci95_seconds": [
+            2.947610875983959,
+            5.360411610731238
+          ],
+          "point_seconds": 4.151671134376804
+        },
+        "calibrated_signed": {
+          "ci95_seconds": [
+            -0.4034498282643308,
+            3.7967032233667743
+          ],
+          "point_seconds": 1.7441615886081392
+        },
+        "denominator": 157,
+        "raw_mae": {
+          "ci95_seconds": [
+            4.997089700586659,
+            9.259319026919403
+          ],
+          "point_seconds": 6.983939160346006
+        },
+        "raw_signed": {
+          "ci95_seconds": [
+            -2.2775828827910822,
+            1.7785379321765045
+          ],
+          "point_seconds": -0.3242955566100099
+        }
+      },
+      "matched": 171,
+      "objects": 264,
+      "proposals": 5033,
+      "valid_ttc": 157
+    }
+  },
+  "claim_boundary": "second fixed non-overlapping dev20 clip; development, not external",
+  "cost": {
+    "scope": "320 cached rasters; two CPU networks plus replay, excludes raster extraction",
+    "tracker_head_seconds": 8.578193700057454,
+    "two_network_seconds": 3.914152200013632
+  },
+  "lineage": {
+    "predictions_sha256": "a639f3eabb3a32507b92e0b3e74711a342b1c346b66e783974b53e80452e15cf",
+    "protocol_sha256": "7befe99ae4bd22e76e79875157e0c7254d64dba27c6fc64ba29baa89269f62db",
+    "seal_sha256": "9d03dcd009a3e33c08b15d2f576c06e4bfff8f80aa555b040b20cec460ecdd40"
+  },
+  "schema": "phase_ttc_event_detector_aug_temporal_results_v1",
+  "status": "complete_fixed_temporal_replication",
+  "support_combined_vs_frozen": {
+    "common": 145,
+    "gained": 39,
+    "lost": 12,
+    "paired_mae": {
+      "baseline_mae_seconds": 4.1170032937935614,
+      "bootstrap": {
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "whole_sequence"
+      },
+      "candidate_mae_seconds": 4.268500099290136,
+      "delta_mae_ci95_seconds": [
+        -0.26960776751794807,
+        0.6073362273330614
+      ],
+      "delta_mae_seconds": 0.15149680549657465,
+      "denominator": 145
+    }
+  }
+}

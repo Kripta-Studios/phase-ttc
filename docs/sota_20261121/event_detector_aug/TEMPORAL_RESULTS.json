@@ -1,0 +1,132 @@
+{
+  "arms": {
+    "combined_event_ceiling": {
+      "errors": {
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "calibrated_mae": {
+          "ci95_seconds": [
+            3.3338796562273045,
+            5.636309783188554
+          ],
+          "point_seconds": 4.512140545471075
+        },
+        "calibrated_signed": {
+          "ci95_seconds": [
+            -1.0916934231950102,
+            3.5747945615039365
+          ],
+          "point_seconds": 1.2905319892109428
+        },
+        "denominator": 177,
+        "raw_mae": {
+          "ci95_seconds": [
+            4.679534487826365,
+            8.863166543858679
+          ],
+          "point_seconds": 6.448315025512029
+        },
+        "raw_signed": {
+          "ci95_seconds": [
+            -1.535335170627372,
+            3.107337683827664
+          ],
+          "point_seconds": 0.8199680640014475
+        }
+      },
+      "matched": 194,
+      "objects": 264,
+      "proposals": 5120,
+      "valid_ttc": 177
+    },
+    "frozen_event": {
+      "errors": {
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "calibrated_mae": {
+          "ci95_seconds": [
+            3.1681836980613896,
+            5.463034761964983
+          ],
+          "point_seconds": 4.318796666952376
+        },
+        "calibrated_signed": {
+          "ci95_seconds": [
+            -0.7868609252676679,
+            3.5590936744370234
+          ],
+          "point_seconds": 1.4299282604980665
+        },
+        "denominator": 156,
+        "raw_mae": {
+          "ci95_seconds": [
+            6.136004465519552,
+            10.392099204411423
+          ],
+          "point_seconds": 8.156699146129224
+        },
+        "raw_signed": {
+          "ci95_seconds": [
+            -4.542386193114621,
+            0.368441848866455
+          ],
+          "point_seconds": -1.9805261618129582
+        }
+      },
+      "matched": 171,
+      "objects": 264,
+      "proposals": 5084,
+      "valid_ttc": 156
+    }
+  },
+  "claim_boundary": "second fixed non-overlapping dev20 clip; development, not external",
+  "cost": {
+    "scope": "320 cached rasters; two CPU networks plus replay, excludes raster extraction",
+    "tracker_head_seconds": 13.075006200029748,
+    "two_network_seconds": 8.035837900009938
+  },
+  "lineage": {
+    "predictions_sha256": "d206c1ac38fbe08c08a2c5eb1c8e538d92e57305a2a994c51dfa8401c2c72619",
+    "protocol_sha256": "c50e84f4814d69c2fc012927495417b218a7ba3857697a9d39395385a18b61ef",
+    "seal_sha256": "330a8b4e2bdb9eea80e78da68d39723b90bd71e0b8d860c9c99f97e0a556f93b",
+    "verified_inputs": {
+      "cache_receipt_sha256": "3cd0799a77f050c00fcc8c755655ea22a99120ea2a78a0f0fea7bfb4fc78c412",
+      "calibration_models_sha256": "9d201f9e23fbf49cafb3bab8aa450b8f3917076022049d3357ec985ab7e0dcde",
+      "candidate_model_sha256": "b82556eb2de631f4f0d02f6c8faefc0aa2a210685c5515a51f3e57fad74d5a83",
+      "frozen_model_sha256": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec",
+      "geo_head_sha256": "88e78a0759e49f8992f38cad987c4dc2478eae4894132436c104ab6c2d3037e5",
+      "predictions_sha256": "d206c1ac38fbe08c08a2c5eb1c8e538d92e57305a2a994c51dfa8401c2c72619",
+      "protocol_sha256": "c50e84f4814d69c2fc012927495417b218a7ba3857697a9d39395385a18b61ef",
+      "runner_sha256": "90932538ba51ff5d07e0a9f121e77f519bb09eb6133dfbd54f3ac516b8d6a1d3",
+      "tokens_sha256": "742349fc7a8b50ba57f0fe73d6068422cbc2d038a163403c997fca6d0d573388"
+    }
+  },
+  "schema": "phase_ttc_event_detector_aug_temporal_results_v1",
+  "status": "complete_fixed_temporal_replication",
+  "support_combined_vs_frozen": {
+    "common": 140,
+    "gained": 37,
+    "lost": 16,
+    "paired_mae": {
+      "baseline_mae_seconds": 4.392046838732298,
+      "bootstrap": {
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "whole_sequence"
+      },
+      "candidate_mae_seconds": 4.586762657340258,
+      "delta_mae_ci95_seconds": [
+        -0.20872845898538253,
+        0.542913470113416
+      ],
+      "delta_mae_seconds": 0.19471581860796025,
+      "denominator": 140
+    }
+  }
+}

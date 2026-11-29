@@ -1,0 +1,49 @@
+{
+  "schema": "phase_ttc_event_detector_aug_lineage_v1",
+  "main_panel": {
+    "protocol_path": "docs/sota_20261121/event_detector_aug/PROTOCOL_MAIN_8fb5d815.md",
+    "protocol_sha256": "8fb5d815477cd5aec7e7b878f430bc5a88fa9af80b5d5d7d5cb615ed27c3a97f",
+    "runner_snapshot_path": "docs/sota_20261121/event_detector_aug/SOURCE_MAIN_RUNNER_525cfd4c.py",
+    "runner_sha256": "525cfd4ca6ebaae6f21642ffc76611cc2456afb7cc4186ce69a1d9c1fff29b5b",
+    "seal_path": "artifacts/sota_20261121/event_detector_aug/evaluation/seal.json",
+    "seal_sha256": "1faab57462f00f07aa4b7faec6d1fd2bf5ba1904c6e03621c76fc6013c1b55a5",
+    "predictions_sha256": "945a93b8aded348d3d925277cbda49f4c594135fff9d0f885aa6271c620afaff",
+    "results_path": "docs/sota_20261121/event_detector_aug/RESULTS.json",
+    "results_sha256": "5c3c0849af6269001e2d71224d233b83e3d052b63fa49fe9941f780163798236"
+  },
+  "temporal_nms_variant": {
+    "interpretation": "preserved variant; not an exact replication of the main combined arm",
+    "protocol_path": "docs/sota_20261121/event_detector_aug/PROTOCOL_NMS_VARIANT_7befe99a.md",
+    "protocol_sha256": "7befe99ae4bd22e76e79875157e0c7254d64dba27c6fc64ba29baa89269f62db",
+    "runner_snapshot_path": "docs/sota_20261121/event_detector_aug/SOURCE_NMS_RUNNER_4f1e5b1e.py",
+    "runner_sha256": "4f1e5b1ec31077255d7d59134a16c0e6c1222e2ecb764fb0c36ea2931f7e259d",
+    "seal_path": "artifacts/sota_20261121/event_detector_aug/temporal/seal.json",
+    "seal_sha256": "9d03dcd009a3e33c08b15d2f576c06e4bfff8f80aa555b040b20cec460ecdd40",
+    "predictions_sha256": "a639f3eabb3a32507b92e0b3e74711a342b1c346b66e783974b53e80452e15cf",
+    "results_path": "docs/sota_20261121/event_detector_aug/TEMPORAL_NMS_VARIANT_RESULTS.json",
+    "results_sha256": "e8f0b761d47b11ed0ddf0bf56ef91a22587657a4ddbd7a16a02a7283670324f7"
+  },
+  "temporal_exact_replication": {
+    "amendment_path": "docs/sota_20261121/event_detector_aug/AMENDMENT_EXACT_TEMPORAL.md",
+    "amendment_sha256": "6ba4e4d8bb22a682e70be8de66173c1ea20abbcd5eb09bd2de404461e7697b6a",
+    "protocol_path": "docs/sota_20261121/event_detector_aug/PROTOCOL_EXACT_c50e84f4.md",
+    "protocol_sha256": "c50e84f4814d69c2fc012927495417b218a7ba3857697a9d39395385a18b61ef",
+    "runner_snapshot_path": "docs/sota_20261121/event_detector_aug/SOURCE_EXACT_RUNNER_90932538.py",
+    "runner_sha256": "90932538ba51ff5d07e0a9f121e77f519bb09eb6133dfbd54f3ac516b8d6a1d3",
+    "seal_path": "artifacts/sota_20261121/event_detector_aug/temporal_exact/seal.json",
+    "seal_sha256": "330a8b4e2bdb9eea80e78da68d39723b90bd71e0b8d860c9c99f97e0a556f93b",
+    "predictions_sha256": "d206c1ac38fbe08c08a2c5eb1c8e538d92e57305a2a994c51dfa8401c2c72619",
+    "results_path": "docs/sota_20261121/event_detector_aug/TEMPORAL_RESULTS.json",
+    "results_sha256": "555d8b40991e6b8059d58c25dd6f5c4cc5ae60380acac32c5362e981da40eb97"
+  },
+  "shared_temporal_inputs": {
+    "tokens_path": "artifacts/sota_20261121/detector/track_followup_dev20_temporal/tokens.json",
+    "tokens_sha256": "742349fc7a8b50ba57f0fe73d6068422cbc2d038a163403c997fca6d0d573388",
+    "cache_receipt_path": "E:/PHASE_TTC_EVENT226_TEMPORAL_AUG/receipt.json",
+    "cache_receipt_sha256": "3cd0799a77f050c00fcc8c755655ea22a99120ea2a78a0f0fea7bfb4fc78c412",
+    "frozen_model_sha256": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec",
+    "candidate_model_sha256": "b82556eb2de631f4f0d02f6c8faefc0aa2a210685c5515a51f3e57fad74d5a83",
+    "calibration_models_sha256": "9d201f9e23fbf49cafb3bab8aa450b8f3917076022049d3357ec985ab7e0dcde",
+    "geo_head_sha256": "88e78a0759e49f8992f38cad987c4dc2478eae4894132436c104ab6c2d3037e5"
+  }
+}
