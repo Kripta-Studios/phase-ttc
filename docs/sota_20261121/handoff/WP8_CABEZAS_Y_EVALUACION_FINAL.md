@@ -2,6 +2,8 @@
 
 Antes de empezar, leer el [traspaso](README.md) y los resultados de [WP6](WP6_TOLERANCIA_A_CAJAS.md) y [WP7](WP7_DETECTOR.md).
 
+**Actualización de integridad, 29-11-2026.** El cargador histórico de referencias del piloto de seguimiento materializó en memoria toda la columna TTC de entrenamiento y las cajas antes de seleccionar las secuencias del piloto. La reserva de ocho secuencias formaba parte de esas tablas. Las predicciones del piloto se habían sellado antes y las métricas publicadas utilizaron exclusivamente los doce recorridos previstos. Por tanto, el requisito de reserva intacta de este protocolo ha quedado incumplido. Una afirmación futura de evaluación ciega requiere una cohorte fresca o el test privado administrado por el benchmark. Se conservan las identidades e históricos originales para auditoría.
+
 ## Pregunta
 
 Con detector y seguidor propios, ¿qué cobertura y qué error de TTC por objeto da la cadena completa en secuencias que nadie ha mirado, y cómo queda frente a Garl-TTC con las mismas cajas?

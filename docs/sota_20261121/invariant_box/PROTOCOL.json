@@ -1,0 +1,84 @@
+{
+  "artifact_type": "phase_ttc_invariant_box_protocol_v1",
+  "status": "FROZEN_BEFORE_METRICS_OR_MODEL_FIT",
+  "frozen_at": "2026-11-29",
+  "claim_boundary": "exploratory dev32 box-only OOF measurement; no holdout and no external-generalization claim",
+  "population": {
+    "partition": "docs/sota_20261121/detector/PARTITION.json",
+    "development_sequences": 32,
+    "sealed_sequences_opened": 0,
+    "rows_expected": 69448,
+    "fold_source": "docs/sota_20261121/matched_outer/PROTOCOL.json",
+    "folds": [0, 1, 2, 3, 4],
+    "unit": "complete_sequence"
+  },
+  "source": {
+    "development_geometry": "E:/PHASE_TTC_ROBUST_SCALE_TRAINING/development_geometry.npz",
+    "development_geometry_sha256": "019f4611c7704f71af53cf40fb225b182127e3dce0fd5b36bace918f13ff9aa4",
+    "train_data_sha256": "03dd3022db4b5f43bb10244fc8778476d74351e764f73a90c8566af949c17fd6",
+    "annotations_sha256": "64e9a81232643ecce1d2f66e906c7cff6ea1e9e6958f81588b95e112693b11ad",
+    "parquet_rule": "filter sequence_id to dev32 in read_parquet before box or target materialization"
+  },
+  "jitter": {
+    "family": "independent_frame_lognormal_isotropic_scale_about_center_then_clip",
+    "coefficient_of_variation": 0.05,
+    "training_seed": 2026112901,
+    "evaluation_seed": 2026112902,
+    "clip_xyxy_inclusive": [0.0, 0.0, 1279.0, 719.0],
+    "rule": "reconstruct from filtered parquet with published stable per-physical-frame seeds; compute every feature after clipping"
+  },
+  "features": {
+    "base": "geometry_g_10",
+    "causal_window_us": 600000,
+    "maximum_frames": 7,
+    "invariant_9": [
+      "center_x_current_normalized",
+      "center_y_current_normalized",
+      "center_x_change_normalized",
+      "center_y_change_normalized",
+      "center_x_velocity_normalized_per_second",
+      "center_y_velocity_normalized_per_second",
+      "log_aspect_current",
+      "log_aspect_change",
+      "log_aspect_velocity_per_second"
+    ],
+    "note": "center and log-aspect are exactly invariant to unclipped isotropic scale; clipped boxes are deliberately recomputed and may change"
+  },
+  "arms": {
+    "clean_control": "one clean exposure, geometry_g_10",
+    "mixed_control": "clean plus training-jitter exposure, geometry_g_10",
+    "mixed_invariant": "identical clean plus training-jitter exposure, geometry_g_10 plus invariant_9"
+  },
+  "estimator": {
+    "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+    "target": "official_phase_-log1p(-0.1/TTC)",
+    "loss": "absolute_error",
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 200,
+    "l2_regularization": 0.0,
+    "early_stopping": false,
+    "random_state": 20261129,
+    "band_weighting": "official train-fold-only band mass; duplicated mixed exposures each receive half the row mass"
+  },
+  "evaluation": {
+    "conditions": ["clean", "eval_jitter"],
+    "primary_metric": "official Overall MiD",
+    "secondary_metric": "MAE seconds on finite predictions",
+    "bootstrap_unit": "whole_sequence",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 2026112903,
+    "contrasts": [
+      "mixed_invariant minus clean_control",
+      "mixed_invariant minus mixed_control"
+    ]
+  },
+  "gate": {
+    "clean_mixed_invariant_minus_clean_control_ci95_high_at_most": 3.0,
+    "jitter_mixed_invariant_minus_clean_control_ci95_high_at_most": -10.0,
+    "no_extra_invalids_vs_clean_control_each_condition": true,
+    "all_components_required": true,
+    "deployable_refit_only_if_passes": true
+  }
+}

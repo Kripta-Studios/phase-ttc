@@ -188,9 +188,60 @@ def replay(
 
 
 def references(root: Path, schedule: Schedule) -> Frames:
+    """Load only references explicitly named by the supplied sequence/timestamp calendar.
+
+    Filtering is pushed into both parquet scans.  In particular, TTC labels outside the
+    calendar are never materialized in process memory.
+    """
     fields = ["sample_token", "timestamp_us", "track_id", "sequence_id", "boxes_xyxy"]
-    rows = pd.read_parquet(root / "data/train.parquet", columns=fields)
-    labels = pd.read_parquet(root / "annotations/train.parquet", columns=["sample_token", "ttc"])
+    sequence_ids = sorted(schedule)
+    if not sequence_ids:
+        raise ValueError("Reference calendar must contain at least one sequence")
+    requested = {
+        (sequence_id, int(timestamp))
+        for sequence_id, clip in schedule.items()
+        for timestamp, _ in clip
+    }
+    if not requested:
+        raise ValueError("Reference calendar must contain at least one timestamp")
+    exact_filters = [
+        [
+            ("sequence_id", "==", sequence_id),
+            (
+                "timestamp_us",
+                "in",
+                sorted(
+                    {
+                        timestamp
+                        for candidate, timestamp in requested
+                        if candidate == sequence_id
+                    }
+                ),
+            ),
+        ]
+        for sequence_id in sequence_ids
+    ]
+    rows = pd.read_parquet(
+        root / "data/train.parquet",
+        columns=fields,
+        filters=exact_filters,
+    )
+    rows = rows.loc[
+        [
+            (str(row.sequence_id), int(row.timestamp_us)) in requested
+            for row in rows.itertuples(index=False)
+        ]
+    ].copy()
+    sample_tokens = sorted(map(str, rows.sample_token.unique()))
+    if not sample_tokens:
+        raise ValueError("Reference calendar did not match any public data rows")
+    labels = pd.read_parquet(
+        root / "annotations/train.parquet",
+        columns=["sample_token", "ttc"],
+        filters=[("sample_token", "in", sample_tokens)],
+    )
+    if not set(map(str, labels.sample_token)).issubset(sample_tokens):
+        raise ValueError("Annotation scan returned a token outside the requested calendar")
     data = rows.merge(labels, on="sample_token", validate="one_to_one")
     if len(data) != len(rows):
         raise ValueError("Missing TTC labels")

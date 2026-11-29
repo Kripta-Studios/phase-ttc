@@ -1,0 +1,42 @@
+{
+  "cpu_latency": {
+    "batch1_boost_only_median_ms": 5.491099997016136,
+    "batch1_fusion_filter_overhead_median_ms": 0.13890000263927504,
+    "batch1_repeats": 50,
+    "batch1_total_median_ms": 5.604549995041452,
+    "batch_boost_only_median_ms": 365.3892000002088,
+    "batch_fusion_filter_overhead_median_ms": 4.197900008875877,
+    "batch_repeats": 5,
+    "batch_rows": 69448,
+    "batch_total_median_ms": 475.1808000000892,
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.15",
+    "sklearn": "1.9.0"
+  },
+  "fallback_contract": {
+    "invalid_RGB": "raise",
+    "nonfinite_boost": "RGB",
+    "observed_nonfinite_boost_in_oof_parity": 0
+  },
+  "official_metric_calls": 0,
+  "oof_fusion_parity": {
+    "exact_activation": true,
+    "exact_prediction": true,
+    "fallbacks": 0,
+    "maximum_absolute_difference": 0.0,
+    "rows": 69448
+  },
+  "other_cohorts_opened": 0,
+  "rgb_identity_boundary": "the study RGB OOF arm is a three-seed aggregate and is not the official S7 model",
+  "schema": "phase_ttc_agreement_blend_runtime_benchmark_v1",
+  "scope": "runtime verification only; no new accuracy study or cohort",
+  "signed_inputs": {
+    "dev32_features_sha256": "fe40e28a2d9e9d0b81f224760c383b9d30724d3f036bbc96e75ecd4b6db27c3e",
+    "manifest_sha256": "c6915e6bb356a469c90a486eb208a4ee7d62130ef3fb4a8281dbd59e9f1b8083",
+    "model_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+    "oof_study_sha256": "bac90064902ba7074c61a733b81141c11ff6b246c59790de0affd55685709346"
+  },
+  "status": "PASS",
+  "test12_prepared": false
+}

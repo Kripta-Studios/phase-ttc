@@ -1,0 +1,95 @@
+{
+  "baseline_rgb_unchanged": {
+    "FRc": 0.0,
+    "FRl": 0.0,
+    "FRn": 0.0,
+    "FRs": 0.0,
+    "MiDc": 49.90038579742002,
+    "MiDl": 34.178567139329104,
+    "MiDn": 32.905916029260126,
+    "MiDs": 30.0495241414853,
+    "failed_rate": 0.0,
+    "failures": 0,
+    "invalid_mid": 0.0,
+    "mae": 1.259254211596788,
+    "mean_MiD": 34.33309804047362,
+    "n_c": 8115.0,
+    "n_l": 14037.0,
+    "n_n": 27460.0,
+    "n_s": 19836.0,
+    "num_samples": 69448.0,
+    "overall_MiD": 40.67349845801453
+  },
+  "candidate_blend_75_25": {
+    "FRc": 0.0,
+    "FRl": 0.0,
+    "FRn": 0.03641660597232338,
+    "FRs": 0.01008267795926598,
+    "MiDc": 49.0972987376461,
+    "MiDl": 35.815694924681964,
+    "MiDn": 54.55911861177622,
+    "MiDs": 31.23016861555128,
+    "failed_rate": 0.017279115309296163,
+    "failures": 12,
+    "invalid_mid": 3.0,
+    "mae": 1.202677420406397,
+    "mean_MiD": 43.46865625020338,
+    "n_c": 8115.0,
+    "n_l": 14037.0,
+    "n_n": 27460.0,
+    "n_s": 19836.0,
+    "num_samples": 69448.0,
+    "overall_MiD": 42.955181307134254
+  },
+  "critical_band": {
+    "baseline_MiDc": 49.90038579742002,
+    "candidate_MiDc": 49.0972987376461,
+    "ci95": [
+      -1.432343887260649,
+      -0.12438213256611294
+    ],
+    "delta_MiDc": -0.8030870597739224
+  },
+  "delta_candidate_minus_baseline": {
+    "ci95": [
+      1.2164553162010754,
+      3.4746908363538447
+    ],
+    "mae": -0.05657679119039094,
+    "overall_MiD": 2.2816828491197256
+  },
+  "gates": {
+    "overall_ci95_upper_below_zero": false,
+    "passed": false,
+    "same_coverage": true,
+    "zero_excess_failures_or_invalid": false
+  },
+  "hashes": {
+    "annotations": "64e9a81232643ecce1d2f66e906c7cff6ea1e9e6958f81588b95e112693b11ad",
+    "boost": "f732f8a4a20e9355ae4480b34a29b02db9dab578ad420ce9bda45e3fe5a706b9",
+    "partition": "aec49789dc372d5368aef6f7a974bacd83583bb519456637813d7d6e8ea952c9",
+    "predictions": "5bf23bbaf850e9f30e02ee85bce2ce23d408ca84a3aba9e9fe4dd8a92a4a2f91",
+    "protocol": "480b28d76bdb23672f6ceffbff9c453deb0bc35e58b8e9cd649dc6bde0025ab1",
+    "rgb": "739caa677ba40ede2c35a72b86e41de213cb8191a67f408e80900b1f03fe9cb9",
+    "source": "1af688cf3da1faa71ae71b0be18421d2c35f11a43ecc2b346534ad567bd9b65d"
+  },
+  "lineage": {
+    "fold_alignment_confirmed": true,
+    "sequence_alignment_exact": true,
+    "token_alignment_exact": true
+  },
+  "population": {
+    "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "partition": "dev32",
+    "rows": 69448,
+    "sequences": 32
+  },
+  "schema": "phase_ttc_boost_rgb_blend_results_v1",
+  "status": "COMPLETE"
+}

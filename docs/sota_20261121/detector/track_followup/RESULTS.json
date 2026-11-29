@@ -1,0 +1,223 @@
+{
+  "artifact_type": "phase_ttc_track_followup_results_v1",
+  "claim_boundary": "same historically exposed dev12; not CV or streaming evidence",
+  "paired_ttc_bootstrap": {
+    "0.3": {
+      "GEO_LEARNED": {
+        "ci95_percentage_points": [
+          36.094674556213015,
+          62.962962962962955
+        ],
+        "point_percentage_points": 48.48484848484848,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "ci95_percentage_points": [
+          36.094674556213015,
+          62.962962962962955
+        ],
+        "point_percentage_points": 48.48484848484848,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      }
+    },
+    "0.5": {
+      "GEO_LEARNED": {
+        "ci95_percentage_points": [
+          15.942028985507244,
+          38.51351351351351
+        ],
+        "point_percentage_points": 26.060606060606062,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "ci95_percentage_points": [
+          15.942028985507244,
+          38.51351351351351
+        ],
+        "point_percentage_points": 26.060606060606062,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      }
+    }
+  },
+  "prediction_sha256": "e823a0c2657601870422c982e1344da8e52f274b985c162d567fd791299584c1",
+  "protocol_sha256": "956113846a0c26154e786094029525ffd2143d7c92fa9ce7b4bcbfb0f74bbedb",
+  "reserved_block_opened": false,
+  "scores": {
+    "0.3": {
+      "followup": {
+        "adjacent_pairs": 119,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 8.486174518949385,
+            "with_ttc": 139
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 8.291942170966312,
+            "with_ttc": 139
+          }
+        },
+        "id_switches": 50,
+        "instants": 96,
+        "matched": 141,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 3072
+      },
+      "original": {
+        "adjacent_pairs": 119,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 9.292354414479195,
+            "with_ttc": 59
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 8.585241712643013,
+            "with_ttc": 59
+          }
+        },
+        "id_switches": 84,
+        "instants": 96,
+        "matched": 141,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 3072
+      }
+    },
+    "0.5": {
+      "followup": {
+        "adjacent_pairs": 58,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 7.387458153822241,
+            "with_ttc": 72
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 6.969282388044797,
+            "with_ttc": 72
+          }
+        },
+        "id_switches": 31,
+        "instants": 96,
+        "matched": 73,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 3072
+      },
+      "original": {
+        "adjacent_pairs": 58,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 6.444753869248698,
+            "with_ttc": 29
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 5.681571679741082,
+            "with_ttc": 29
+          }
+        },
+        "id_switches": 43,
+        "instants": 96,
+        "matched": 73,
+        "multi_instants": 45,
+        "objects": 165,
+        "proposals": 3072
+      }
+    }
+  },
+  "status": "complete_development_exposed",
+  "success_gates": {
+    "bootstrap_lower_bound_nonnegative": true,
+    "common_support_mae_noninferior_0_5_seconds": true,
+    "iou_0_5_ttc_at_least_37": true,
+    "localization_identical": true,
+    "primary_success": true
+  },
+  "support": {
+    "0.3": {
+      "GEO_LEARNED": {
+        "common": 58,
+        "followup_common_mae_seconds": 10.103602622817625,
+        "lost": 1,
+        "lost_original_mae_seconds": 6.865889433061918,
+        "newly_covered": 81,
+        "newly_covered_mae_seconds": 7.328016123586939,
+        "original_common_mae_seconds": 9.33419001760708
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "common": 58,
+        "followup_common_mae_seconds": 8.975350666005856,
+        "lost": 1,
+        "lost_original_mae_seconds": 6.880653503572782,
+        "newly_covered": 81,
+        "newly_covered_mae_seconds": 7.802587939950346,
+        "original_common_mae_seconds": 8.614631164523535
+      }
+    },
+    "0.5": {
+      "GEO_LEARNED": {
+        "common": 28,
+        "followup_common_mae_seconds": 5.542884094821979,
+        "lost": 1,
+        "lost_original_mae_seconds": 6.865889433061918,
+        "newly_covered": 44,
+        "newly_covered_mae_seconds": 8.56127800954968,
+        "original_common_mae_seconds": 6.429713313398226
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "common": 28,
+        "followup_common_mae_seconds": 5.801298567674412,
+        "lost": 1,
+        "lost_original_mae_seconds": 6.880653503572782,
+        "newly_covered": 44,
+        "newly_covered_mae_seconds": 7.712544819189588,
+        "original_common_mae_seconds": 5.6387473288899495
+      }
+    }
+  },
+  "timing_by_sequence": {
+    "2JkLL5W891": {
+      "elapsed_seconds": 39.231972299996414
+    },
+    "2cyv0Oedzg": {
+      "elapsed_seconds": 28.682435399998212
+    },
+    "A1Nhv0KtmL": {
+      "elapsed_seconds": 31.984207399989828
+    },
+    "LMHPShQkaU": {
+      "elapsed_seconds": 52.263019999998505
+    },
+    "OBneIVg4Cw": {
+      "elapsed_seconds": 61.19491459999699
+    },
+    "Z30i8WuL2N": {
+      "elapsed_seconds": 43.592872799999896
+    },
+    "eX8t2nGd6O": {
+      "elapsed_seconds": 38.99975880001148
+    },
+    "pakWgyPNTL": {
+      "elapsed_seconds": 55.18835700000636
+    },
+    "pzJcg1OCfc": {
+      "elapsed_seconds": 64.24402369999734
+    },
+    "q2k6O0X6JY": {
+      "elapsed_seconds": 64.58320940000704
+    },
+    "qoohcdtLDH": {
+      "elapsed_seconds": 100.02477540000109
+    },
+    "t79dBxj1WS": {
+      "elapsed_seconds": 162.59470490000967
+    }
+  }
+}

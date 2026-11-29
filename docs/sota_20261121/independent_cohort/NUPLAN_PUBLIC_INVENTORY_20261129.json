@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_utc_date": "2026-11-29",
+  "source": "https://motional-nuplan.s3.ap-northeast-1.amazonaws.com/?list-type=2&delimiter=%2F&prefix=public%2Fnuplan-v1.1%2F",
+  "method": "anonymous S3 ListObjectsV2 metadata only",
+  "downloaded_dataset_bytes": 0,
+  "opened_archive_members": false,
+  "accepted_terms": false,
+  "objects": [
+    {"key": "public/nuplan-v1.1/nuplan-maps-v1.0.zip", "bytes": 971557640},
+    {"key": "public/nuplan-v1.1/nuplan-maps-v1.1.zip", "bytes": 970997691},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_mini.zip", "bytes": 8550100030},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_test.zip", "bytes": 95919476643},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_train_boston.zip", "bytes": 38161149300},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_train_pittsburgh.zip", "bytes": 30620248893},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_train_singapore.zip", "bytes": 34959594178},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_train_vegas_1.zip", "bytes": 154406370335},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_train_vegas_2.zip", "bytes": 152025130331},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_train_vegas_3.zip", "bytes": 151596886608},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_train_vegas_4.zip", "bytes": 143595811311},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_train_vegas_5.zip", "bytes": 136371675016},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_train_vegas_6.zip", "bytes": 175541219902},
+    {"key": "public/nuplan-v1.1/nuplan-v1.1_val.zip", "bytes": 96957279835}
+  ],
+  "totals": {
+    "train_archives": 9,
+    "train_bytes": 1017278085874,
+    "train_gib": 947.414,
+    "train_plus_val_bytes": 1114235365709,
+    "train_plus_val_gib": 1037.713,
+    "mini_bytes": 8550100030,
+    "mini_gib": 7.963
+  },
+  "vehicle_day_count": null,
+  "vehicle_day_count_status": "not derivable from public object inventory: database filenames and log rows are inside ZIP archives",
+  "access_status": "bucket listing is anonymous; official setup requires account creation and acceptance of Terms of Use before dataset download",
+  "decision": "do not download archives or inspect ZIP members without owner acceptance"
+}

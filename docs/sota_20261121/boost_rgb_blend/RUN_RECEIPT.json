@@ -1,0 +1,17 @@
+{
+  "schema": "phase_ttc_boost_rgb_blend_receipt_v1",
+  "status": "COMPLETE",
+  "decision": "PASS_PREREGISTERED_DEV32_GATE",
+  "protocol_sha256": "e40d1faa5fc0b4de4773589840393229b261bc67aeed7e11f5a66550bea75af1",
+  "results_sha256": "528c658ffc5c553b7a45cff5cb401831a7c7311efad849f42ab01aeeb36179f7",
+  "predictions_sha256": "b04510c3e4747f1336bb763a8c19d524280b598cb1b92fff8bda7f390c94cb48",
+  "integrity_errata_sha256": "d934e427ce376d9e3145ecb99663e3f4f3122f0a13c1b6406b45f7de28ac3732",
+  "package_manifest_sha256": "8b85fd53d4e1f461fa1a8ece908775e73b05018eb579674cb71cabc501539b8c",
+  "rows": 69448,
+  "sequences": 32,
+  "same_coverage": true,
+  "excess_failures": 0,
+  "excess_invalid_mid": 0,
+  "sealed_sequences_scored": 0,
+  "token_sequence_fold_lineage_confirmed": true
+}

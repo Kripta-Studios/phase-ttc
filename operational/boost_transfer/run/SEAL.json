@@ -1,0 +1,18 @@
+{
+  "schema": "phase_ttc_clean_box_boost_fcwd_prediction_seal_v1",
+  "status": "SEALED_BEFORE_SCORING",
+  "predictions": "PREDICTIONS_SEALED.csv",
+  "predictions_sha256": "f44e6299f7a2d688ea29df3f0c94b6ba025bf56178b2cc82ca77f438c50f28b1",
+  "queries": 630,
+  "sequences": [
+    "FCWD1",
+    "FCWD2",
+    "FCWD3"
+  ],
+  "protocol_sha256": "4659de99e6714292ead37b5e3b507eb60dff30a2f633d34a6733af94c4a99a64",
+  "candidate_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+  "control_sha256": "a72b1d7a9bd8a0dc7062ae548fc4830e98efbd53db063fd34679750123cd5b8b",
+  "gt_ttc_opened": false,
+  "geometry_compatible": true,
+  "window_domain_difference_ms": 25
+}

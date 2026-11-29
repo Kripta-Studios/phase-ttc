@@ -1,8 +1,18 @@
 # WP4 · candidatos para una cohorte independiente
 
-**Corte de investigación:** 2026-11-28. **Estado:** fase A terminada; fase B no
+**Corte de investigación:** 2026-11-29. **Estado:** fase A terminada; fase B no
 reservada. No se descargaron medios, no se abrieron etiquetas y no se creó ninguna
 cuenta. `PREREGISTRATION.json` debe seguir en `planned`.
+
+> **Actualización de atribución física (2026-11-29).** La auditoría de fuentes
+> primarias concluye que los campos públicos de AV2 no resuelven el viaje/vehículo/día
+> padre del UUID. nuPlan v1.1 ofrece un contrato auditable con agrupación conservadora
+> `(vehicle_name, date)`, pero su inventario público empaqueta las bases en ~1,01 TiB
+> para train+val y no expone el conteo fuera de los ZIP; exige cuenta/términos antes de
+> descargar. Es candidato de contrato, no ruta inmediata. Véase
+> [PHYSICAL_GROUPING_AUDIT_20261129.md](PHYSICAL_GROUPING_AUDIT_20261129.md). Esta
+> actualización sustituye la idea de resolver AV2 mediante ciudad, pose o timestamps;
+> no modifica `PREREGISTRATION.json` ni autoriza descargas.
 
 ## Decisión
 

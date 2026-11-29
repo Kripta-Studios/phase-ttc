@@ -1,0 +1,441 @@
+{
+  "artifact_type": "phase_ttc_track_followup_dev20_results_v1",
+  "claim_boundary": "remaining dev20 in historically exposed TRAIN40; not OOF or external",
+  "mae_sequence_bootstrap": {
+    "0.3": {
+      "followup": {
+        "GEO_LEARNED": {
+          "ci95_seconds": [
+            5.753504788660348,
+            10.955545840037262
+          ],
+          "denominator": 197,
+          "finite_replicates": 10000,
+          "point_seconds": 8.221229843348496,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "sequence"
+        },
+        "GEO_ROBUST_AUG_CS": {
+          "ci95_seconds": [
+            4.9304369410852,
+            10.304335645330777
+          ],
+          "denominator": 197,
+          "finite_replicates": 10000,
+          "point_seconds": 7.46499326778281,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "sequence"
+        }
+      },
+      "original": {
+        "GEO_LEARNED": {
+          "ci95_seconds": [
+            5.048862913946958,
+            13.146966442115433
+          ],
+          "denominator": 61,
+          "finite_replicates": 10000,
+          "point_seconds": 8.586229202939542,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "sequence"
+        },
+        "GEO_ROBUST_AUG_CS": {
+          "ci95_seconds": [
+            4.17051109867116,
+            13.582432942946403
+          ],
+          "denominator": 61,
+          "finite_replicates": 10000,
+          "point_seconds": 8.144152132602072,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "sequence"
+        }
+      }
+    },
+    "0.5": {
+      "followup": {
+        "GEO_LEARNED": {
+          "ci95_seconds": [
+            3.9066990983822953,
+            8.427470617470593
+          ],
+          "denominator": 145,
+          "finite_replicates": 10000,
+          "point_seconds": 6.064686850177573,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "sequence"
+        },
+        "GEO_ROBUST_AUG_CS": {
+          "ci95_seconds": [
+            3.386546675404509,
+            8.465678886378841
+          ],
+          "denominator": 145,
+          "finite_replicates": 10000,
+          "point_seconds": 5.814861504935902,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "sequence"
+        }
+      },
+      "original": {
+        "GEO_LEARNED": {
+          "ci95_seconds": [
+            1.8158738403322183,
+            10.82694771379302
+          ],
+          "denominator": 34,
+          "finite_replicates": 10000,
+          "point_seconds": 5.880661215301371,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "sequence"
+        },
+        "GEO_ROBUST_AUG_CS": {
+          "ci95_seconds": [
+            1.671071264850411,
+            11.225276482462888
+          ],
+          "denominator": 34,
+          "finite_replicates": 10000,
+          "point_seconds": 5.644531651043204,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "sequence"
+        }
+      }
+    }
+  },
+  "paired_common_mae_delta_bootstrap": {
+    "0.3": {
+      "GEO_LEARNED": {
+        "ci95_seconds": [
+          -0.8083137722031106,
+          2.416171840804259
+        ],
+        "denominator": 61,
+        "estimand": "followup_common_mae_minus_original_common_mae_seconds",
+        "finite_replicates": 10000,
+        "point_seconds": 0.8342934135937777,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "ci95_seconds": [
+          -0.06918616270718221,
+          5.2006815833066105
+        ],
+        "denominator": 61,
+        "estimand": "followup_common_mae_minus_original_common_mae_seconds",
+        "finite_replicates": 10000,
+        "point_seconds": 2.1616357017618753,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      }
+    },
+    "0.5": {
+      "GEO_LEARNED": {
+        "ci95_seconds": [
+          0.44274124313849117,
+          3.266937346336284
+        ],
+        "denominator": 34,
+        "estimand": "followup_common_mae_minus_original_common_mae_seconds",
+        "finite_replicates": 10000,
+        "point_seconds": 1.603233094401735,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "ci95_seconds": [
+          0.16261783904074634,
+          5.818089796880858
+        ],
+        "denominator": 34,
+        "estimand": "followup_common_mae_minus_original_common_mae_seconds",
+        "finite_replicates": 10000,
+        "point_seconds": 2.5395973502408924,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      }
+    }
+  },
+  "paired_ttc_coverage_bootstrap": {
+    "0.3": {
+      "GEO_LEARNED": {
+        "ci95_percentage_points": [
+          50.67843137254902,
+          69.95310427587948
+        ],
+        "point_percentage_points": 60.17699115044248,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "ci95_percentage_points": [
+          50.67843137254902,
+          69.95310427587948
+        ],
+        "point_percentage_points": 60.17699115044248,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      }
+    },
+    "0.5": {
+      "GEO_LEARNED": {
+        "ci95_percentage_points": [
+          38.67893081761006,
+          59.649607444024426
+        ],
+        "point_percentage_points": 49.11504424778761,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "ci95_percentage_points": [
+          38.67893081761006,
+          59.649607444024426
+        ],
+        "point_percentage_points": 49.11504424778761,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "sequence"
+      }
+    }
+  },
+  "population": {
+    "reserved_overlap": [],
+    "scored_instants": 160,
+    "sequence_ids": [
+      "2Y46OkK3ff",
+      "5ilM1PX2vz",
+      "6WCDpro5rE",
+      "6h5yRW2LGc",
+      "8SdieOgbva",
+      "9ITOs4twfk",
+      "ClXqVoZOFu",
+      "CzyQ8HKP6X",
+      "DGqicHUGWb",
+      "EllUE6bwVp",
+      "EuFGqTcqIz",
+      "GjMYZjmSQb",
+      "JaGC4Q9pgU",
+      "L36QTEoVkB",
+      "OYgB6RGWcq",
+      "Po6ePjWYAz",
+      "nRcwUlHyAd",
+      "qGsgzl4Q8B",
+      "vWp9XNYQ9V",
+      "xkiVthsGwf"
+    ],
+    "sequences": 20
+  },
+  "prediction_sha256": "77023fa6892fd6c42a11c66b357b23da69d28a69e5a0b41d7330bbd57da7eaf1",
+  "protocol_sha256": "fe7b5e3a1752be4b5dcf3d4c329ce3c8f251d42387e44da6f99f775e6c9f6d6e",
+  "reserved_block_opened": false,
+  "scores": {
+    "0.3": {
+      "followup": {
+        "adjacent_pairs": 164,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 8.221229843348496,
+            "with_ttc": 197
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 7.46499326778281,
+            "with_ttc": 197
+          }
+        },
+        "id_switches": 67,
+        "instants": 160,
+        "matched": 198,
+        "multi_instants": 63,
+        "objects": 226,
+        "proposals": 5120
+      },
+      "original": {
+        "adjacent_pairs": 164,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 8.586229202939542,
+            "with_ttc": 61
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 8.144152132602072,
+            "with_ttc": 61
+          }
+        },
+        "id_switches": 124,
+        "instants": 160,
+        "matched": 198,
+        "multi_instants": 63,
+        "objects": 226,
+        "proposals": 5120
+      }
+    },
+    "0.5": {
+      "followup": {
+        "adjacent_pairs": 117,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 6.064686850177573,
+            "with_ttc": 145
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 5.814861504935902,
+            "with_ttc": 145
+          }
+        },
+        "id_switches": 56,
+        "instants": 160,
+        "matched": 146,
+        "multi_instants": 63,
+        "objects": 226,
+        "proposals": 5120
+      },
+      "original": {
+        "adjacent_pairs": 117,
+        "arms": {
+          "GEO_LEARNED": {
+            "mae_seconds": 5.880661215301371,
+            "with_ttc": 34
+          },
+          "GEO_ROBUST_AUG_CS": {
+            "mae_seconds": 5.644531651043204,
+            "with_ttc": 34
+          }
+        },
+        "id_switches": 98,
+        "instants": 160,
+        "matched": 146,
+        "multi_instants": 63,
+        "objects": 226,
+        "proposals": 5120
+      }
+    }
+  },
+  "status": "complete_development_exposed_dev20",
+  "success_gates": {
+    "common_support_mae_noninferior_0_5_seconds": false,
+    "localization_identical": true,
+    "positive_ttc_coverage_delta_ci_lower_nonnegative": true,
+    "primary_replication": false
+  },
+  "support": {
+    "0.3": {
+      "GEO_LEARNED": {
+        "common": 61,
+        "followup_common_mae_seconds": 9.420522616533322,
+        "lost": 0,
+        "lost_original_mae_seconds": null,
+        "newly_covered": 136,
+        "newly_covered_mae_seconds": 7.683311761258244,
+        "original_common_mae_seconds": 8.586229202939542
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "common": 61,
+        "followup_common_mae_seconds": 10.30578783436395,
+        "lost": 0,
+        "lost_original_mae_seconds": null,
+        "newly_covered": 136,
+        "newly_covered_mae_seconds": 6.190813351889799,
+        "original_common_mae_seconds": 8.144152132602072
+      }
+    },
+    "0.5": {
+      "GEO_LEARNED": {
+        "common": 34,
+        "followup_common_mae_seconds": 7.483894309703106,
+        "lost": 0,
+        "lost_original_mae_seconds": null,
+        "newly_covered": 111,
+        "newly_covered_mae_seconds": 5.629974655367949,
+        "original_common_mae_seconds": 5.880661215301371
+      },
+      "GEO_ROBUST_AUG_CS": {
+        "common": 34,
+        "followup_common_mae_seconds": 8.184129001284097,
+        "lost": 0,
+        "lost_original_mae_seconds": null,
+        "newly_covered": 111,
+        "newly_covered_mae_seconds": 5.089139929477895,
+        "original_common_mae_seconds": 5.644531651043204
+      }
+    }
+  },
+  "timing_by_sequence": {
+    "2Y46OkK3ff": {
+      "elapsed_seconds": 38.7920543999935
+    },
+    "5ilM1PX2vz": {
+      "elapsed_seconds": 24.15870949999953
+    },
+    "6WCDpro5rE": {
+      "elapsed_seconds": 25.439196800012724
+    },
+    "6h5yRW2LGc": {
+      "elapsed_seconds": 28.520080600006622
+    },
+    "8SdieOgbva": {
+      "elapsed_seconds": 22.698804600004223
+    },
+    "9ITOs4twfk": {
+      "elapsed_seconds": 28.21128879999742
+    },
+    "ClXqVoZOFu": {
+      "elapsed_seconds": 53.57253469999705
+    },
+    "CzyQ8HKP6X": {
+      "elapsed_seconds": 52.88576270001067
+    },
+    "DGqicHUGWb": {
+      "elapsed_seconds": 53.88614459999371
+    },
+    "EllUE6bwVp": {
+      "elapsed_seconds": 49.734826700005215
+    },
+    "EuFGqTcqIz": {
+      "elapsed_seconds": 41.806388999990304
+    },
+    "GjMYZjmSQb": {
+      "elapsed_seconds": 31.846815999990213
+    },
+    "JaGC4Q9pgU": {
+      "elapsed_seconds": 35.602227000010316
+    },
+    "L36QTEoVkB": {
+      "elapsed_seconds": 39.17329969999264
+    },
+    "OYgB6RGWcq": {
+      "elapsed_seconds": 37.22997889999533
+    },
+    "Po6ePjWYAz": {
+      "elapsed_seconds": 32.71678209998936
+    },
+    "nRcwUlHyAd": {
+      "elapsed_seconds": 33.02515889999631
+    },
+    "qGsgzl4Q8B": {
+      "elapsed_seconds": 38.47290880000219
+    },
+    "vWp9XNYQ9V": {
+      "elapsed_seconds": 35.25977490001242
+    },
+    "xkiVthsGwf": {
+      "elapsed_seconds": 32.093204799995874
+    }
+  }
+}

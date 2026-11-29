@@ -236,3 +236,22 @@ docs/sota_20261121/outer_comparator_preflight/PILOT_EPOCH_ACCOUNTING.md -text wh
 docs/sota_20261121/outer_comparator_preflight/PREFLIGHT.json -text whitespace=cr-at-eol
 docs/sota_20261121/outer_comparator_preflight/REAL_MATERIALIZER_EVIDENCE.json -text whitespace=cr-at-eol
 docs/sota_20261121/outer_comparator_preflight/REAL_SHARD_EVIDENCE.json -text whitespace=cr-at-eol
+
+# Preserve exact November 29 experiment receipts across Windows and Linux checkouts.
+docs/sota_20261121/agreement_blend/** -text whitespace=cr-at-eol
+docs/sota_20261121/boost_rgb_blend/** -text whitespace=cr-at-eol
+docs/sota_20261121/boost_transfer/** -text whitespace=cr-at-eol
+docs/sota_20261121/clean_ttc_boost/** -text whitespace=cr-at-eol
+docs/sota_20261121/coda_transfer/** -text whitespace=cr-at-eol
+docs/sota_20261121/detector/track_followup/** -text whitespace=cr-at-eol
+docs/sota_20261121/detector/track_followup_dev20/** -text whitespace=cr-at-eol
+docs/sota_20261121/detector/track_followup_dev20_temporal/** -text whitespace=cr-at-eol
+docs/sota_20261121/detector_calibration/** -text whitespace=cr-at-eol
+docs/sota_20261121/invariant_box/** -text whitespace=cr-at-eol
+docs/sota_20261121/kitti_transfer/** -text whitespace=cr-at-eol
+docs/sota_20261121/quality_routing/** -text whitespace=cr-at-eol
+docs/sota_20261121/robust_scale_training/** -text whitespace=cr-at-eol
+docs/sota_20261121/routing_transfer/** -text whitespace=cr-at-eol
+docs/sota_20261121/scale_consistency/** -text whitespace=cr-at-eol
+docs/sota_20261121/track_readout/** -text whitespace=cr-at-eol
+operational/boost_transfer/run/** -text whitespace=cr-at-eol

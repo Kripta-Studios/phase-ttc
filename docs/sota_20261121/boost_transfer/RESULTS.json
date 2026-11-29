@@ -1,0 +1,48 @@
+{
+  "schema": "phase_ttc_clean_box_boost_fcwd_transfer_result_v1",
+  "status": "COMPLETE_DESCRIPTIVE_DEVELOPMENT_EXPOSED",
+  "claim_boundary": "FCWD is development-exposed and has only three sequences; result is descriptive, not independent generalization",
+  "queries": 630,
+  "eligible_queries": 597,
+  "candidate": {
+    "rows": 597,
+    "per_sequence_rte": {
+      "FCWD1": 0.26651706592875235,
+      "FCWD2": 0.23512288589281904,
+      "FCWD3": 0.2723444100040491
+    },
+    "macro_rte": 0.2579947872752068,
+    "micro_rte": 0.2576635271266193,
+    "median_rte": 0.12480678317415482,
+    "mae_s": 1.672099714624025
+  },
+  "control": {
+    "rows": 597,
+    "per_sequence_rte": {
+      "FCWD1": 0.4175556496191799,
+      "FCWD2": 0.2097485992125796,
+      "FCWD3": 0.23027929824692964
+    },
+    "macro_rte": 0.28586118235956304,
+    "micro_rte": 0.2863166249183114,
+    "median_rte": 0.11837834619433257,
+    "mae_s": 2.0530853643651086
+  },
+  "candidate_minus_control": {
+    "per_sequence_rte": {
+      "FCWD1": -0.15103858369042755,
+      "FCWD2": 0.025374286680239444,
+      "FCWD3": 0.04206511175711944
+    },
+    "macro_rte": -0.027866395084356222
+  },
+  "protocol_sha256": "4659de99e6714292ead37b5e3b507eb60dff30a2f633d34a6733af94c4a99a64",
+  "seal_sha256": "1675e2bb359dc9a09210152fbefbd91ebf4134bdb95c289b42e0244140cc1a53",
+  "predictions_sha256": "f44e6299f7a2d688ea29df3f0c94b6ba025bf56178b2cc82ca77f438c50f28b1",
+  "target_sha256": {
+    "FCWD1": "20af46fab5fc4d423f6d6b894b26727b0c4fe26106dd81614fc43f8c6bc4216e",
+    "FCWD2": "ec1c7769def687d9c92f83685ac495dc92e36c7a489fb9d2d88049fc5090e4c8",
+    "FCWD3": "97761ceca733a65e3057ef2beebd28cbf7abc8a690bd20603c3a6fc177d8f862"
+  },
+  "model_selection_after_score": false
+}

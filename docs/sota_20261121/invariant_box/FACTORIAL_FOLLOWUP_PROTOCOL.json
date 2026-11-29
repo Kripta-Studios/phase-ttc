@@ -1,0 +1,28 @@
+{
+  "artifact_type": "phase_ttc_invariant_box_factorial_followup_v1",
+  "status": "FROZEN_BEFORE_METRICS_OR_MODEL_FIT",
+  "frozen_at": "2026-11-29",
+  "claim_boundary": "exploratory dev32 attribution completing the preregistered 2x2; does not modify the primary NO_PASA decision",
+  "fixed_inputs": {
+    "primary_protocol_sha256": "b6b2ba5918f489f30847849f36eaf6c99f21e5f4d4211f5ab42a6c4c4c4c0a23",
+    "primary_results_sha256": "dba1e06f267eb64e9ebf40d1f912f30c1d845b9cd279d4608872b536ef6ed0dd",
+    "development_geometry_sha256": "019f4611c7704f71af53cf40fb225b182127e3dce0fd5b36bace918f13ff9aa4",
+    "invariant_features_sha256": "d9e445fe98955428c1e10ba345cf55a3796b4849b44b1fedb46dbdc636e0ae9c"
+  },
+  "factorial": {
+    "rows": ["clean_training", "mixed_clean_jitter_training"],
+    "columns": ["geometry_g_10", "geometry_g_10_plus_invariant_9"],
+    "missing_cell": "clean_training_plus_19",
+    "primary_contrast": "clean_training_plus_19 minus clean_training_plus_10"
+  },
+  "estimator_and_population": "identical protocol, dev32 rows, five folds, HGB recipe and train-fold band weights as primary protocol",
+  "evaluation": {
+    "conditions": ["clean", "eval_jitter"],
+    "metrics": ["official Overall MiD", "MAE seconds"],
+    "bootstrap_unit": "whole_sequence",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 2026112904,
+    "output": "separate OOF predictions suitable for later RGB complementarity analysis"
+  },
+  "decision": "descriptive attribution only; no promotion gate and no change to primary result"
+}

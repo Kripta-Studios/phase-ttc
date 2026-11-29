@@ -1,0 +1,34 @@
+{
+  "schema": "phase_ttc_clean_box_boost_fcwd_transfer_protocol_v1",
+  "status": "FROZEN_BEFORE_FCWD_SCORING",
+  "frozen_at": "2026-11-29",
+  "purpose": "Descriptive zero-shot transfer of the dev32-only clean-box candidate and matched control to the pre-existing FCWD cohort",
+  "models": {
+    "candidate": "operational/clean_ttc_boost/models/clean_box_boost_dev32.joblib",
+    "candidate_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+    "control": "operational/clean_ttc_boost/models/clean_box_control_dev32.state.pt",
+    "control_sha256": "a72b1d7a9bd8a0dc7062ae548fc4830e98efbd53db063fd34679750123cd5b8b"
+  },
+  "compatibility_gate": {
+    "required": "FCWD causal query geometry must produce exactly the same ordered ten G_FIELDS used by the deployment contract",
+    "feature_order": ["phi_area", "phi_height", "phi_width", "phi_area_last2", "n_frames", "span", "trunc_x_current", "trunc_y_current", "rms_residual", "log_size"],
+    "fcwd_setting": "latency_0_rate_10Hz_window_625ms_existing_second_benchmark_cohort",
+    "training_window": "causal supplied box history capped at 600ms",
+    "interpretation": "compatible interface with a documented 25ms window-domain difference"
+  },
+  "population": {
+    "sequences": ["FCWD1", "FCWD2", "FCWD3"],
+    "cohort": "operational.second_benchmark.fcwd.cohort_anchors",
+    "expected_queries": 630,
+    "expected_eligible_after_scoring": 597
+  },
+  "prediction_stage": "must not open gt_ttc.csv and must seal predictions before scoring",
+  "scoring": {
+    "eligibility": "finite nonzero linearly interpolated gt_ttc at anchor",
+    "primary_metric": "macro mean relative TTC error across the three complete sequences",
+    "secondary_metrics": ["micro mean relative TTC error", "median relative TTC error", "MAE seconds"],
+    "comparison": "candidate minus control paired at sequence level",
+    "selection_after_score": false
+  },
+  "claim_boundary": "FCWD is development-exposed and has only three sequences; result is descriptive, not independent generalization"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "phase_ttc_boost_rgb_blend_errata_v1",
+  "status": "CORRECTED_PHASE_RESULT_IS_PREREGISTERED; TTC_RESULT_IS_EXPLORATORY_ONLY",
+  "chronology": "The original delegated request explicitly required a blend in phase before any blend execution. The first implementation nevertheless encoded the blend in signed TTC seconds and scored it. This was an implementation deviation from the already-preregistered requested operation, not an ambiguity in the request. Its result was exposed before the implementation was corrected.",
+  "issue": "The deviating TTC-space implementation allowed opposite-sign endpoints to cross the invalid TTC interval, contradicting both the explicit phase-blend request and the zero-excess-failure invariant.",
+  "discarded_protocol_sha256": "480b28d76bdb23672f6ceffbff9c453deb0bc35e58b8e9cd649dc6bde0025ab1",
+  "discarded_result_preserved_as": "RESULTS_TTC_SPACE_DISCARDED.json",
+  "classification": "The TTC-space v1 result is exploratory, excluded from selection, gating, and claims. The corrected phase-space result tests the operation fixed by the original request before either result existed.",
+  "correction": "Execute the originally requested fixed 0.75/0.25 convex blend in official phase, then canonical inverse. No weight, row, arm, bootstrap, or gate changed."
+}

@@ -24,6 +24,8 @@ third downloaded scoring record is preserved in commit `8fa8dda6`.
 
 The corrected original transfer study uses 460 eligible queries from 508 fixed candidates across 32 development-exposed sequences. Original fusion improves pooled MAE and p95 over RGB, while median and relative error favor RGB. Paired sequence-level confidence intervals include zero.
 
+On 29 November a local research variant combined the three-seed RGB and geometry estimator with a box-only boosting model when their signed estimates agreed within a factor of two. On 69,448 development queries, Overall MiD fell from 40.6735 to 40.2205 and mean absolute TTC error fell from 1.2593 to 1.2337 seconds. The comparison preserves the same queries and zero failures. This exploratory variant has a batch and streaming implementation. Its evaluation used previously exposed sequences and a different seed policy from the official PHASE-TTC-Geo submission. [Development evidence and runtime](sota_20261121/agreement_blend/REPORT.md)
+
 ## Running and reproducing
 
 The Hub bundles contain weights, exact source dependencies, normalizers, manifests, a tested inference command, synthetic and real-query regression references, evaluation projections and training source/recipes. See [reproducibility.md](reproducibility.md). Inputs require calibrated sensor preprocessing; a generic RGB image is insufficient.

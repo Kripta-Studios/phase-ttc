@@ -1,0 +1,126 @@
+{
+  "artifact_type": "phase_ttc_track_followup_dev20_joint_system_contrast_v1",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261129,
+    "unit": "whole_sequence"
+  },
+  "claim_boundary": "post-hoc internal TRAIN40 dev20 description; not a new gate",
+  "estimand": "old original-association/raw-head system versus persistent-association/pilot12-isotonic-calibrated system at IoU 0.5",
+  "heads": {
+    "GEO_LEARNED": {
+      "common_support": {
+        "denominator": 34,
+        "old_system_mae_seconds": 5.880661215301371,
+        "persistent_calibrated_mae_seconds": 3.9077166447367766,
+        "persistent_calibrated_minus_old": {
+          "ci95_seconds": [
+            -6.881498700221329,
+            1.9386023115095516
+          ],
+          "finite_replicates": 10000,
+          "point_seconds": -1.9729445705645938,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        }
+      },
+      "newly_covered": {
+        "denominator": 111,
+        "persistent_calibrated_mae": {
+          "ci95_seconds": [
+            2.218908974916185,
+            3.9120668652658073
+          ],
+          "finite_replicates": 10000,
+          "point_seconds": 3.0014985698051366,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        }
+      },
+      "persistent_calibrated_all_support": {
+        "denominator": 145,
+        "mae": {
+          "ci95_seconds": [
+            2.2706744970790376,
+            4.283074062398695
+          ],
+          "finite_replicates": 10000,
+          "point_seconds": 3.2139910839270387,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        }
+      },
+      "support": {
+        "common": 34,
+        "lost": 0,
+        "newly_covered": 111,
+        "old_system": 34,
+        "persistent_calibrated_system": 145
+      }
+    },
+    "GEO_ROBUST_AUG_CS": {
+      "common_support": {
+        "denominator": 34,
+        "old_system_mae_seconds": 5.644531651043204,
+        "persistent_calibrated_mae_seconds": 3.785079153794833,
+        "persistent_calibrated_minus_old": {
+          "ci95_seconds": [
+            -6.216419818615851,
+            1.3888605180976248
+          ],
+          "finite_replicates": 10000,
+          "point_seconds": -1.8594524972483715,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        }
+      },
+      "newly_covered": {
+        "denominator": 111,
+        "persistent_calibrated_mae": {
+          "ci95_seconds": [
+            1.9580393037324655,
+            3.8082466629668015
+          ],
+          "finite_replicates": 10000,
+          "point_seconds": 2.7994038015522738,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        }
+      },
+      "persistent_calibrated_all_support": {
+        "denominator": 145,
+        "mae": {
+          "ci95_seconds": [
+            2.051397075615505,
+            4.101157752268959
+          ],
+          "finite_replicates": 10000,
+          "point_seconds": 3.0305276772505283,
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        }
+      },
+      "support": {
+        "common": 34,
+        "lost": 0,
+        "newly_covered": 111,
+        "old_system": 34,
+        "persistent_calibrated_system": 145
+      }
+    }
+  },
+  "lineage": {
+    "association_predictions_sha256": "77023fa6892fd6c42a11c66b357b23da69d28a69e5a0b41d7330bbd57da7eaf1",
+    "association_seal_sha256": "58fc3bc3bc9d7800a432a4e06e735f30ea4f8e672978f0bb07988fae2732f157",
+    "calibrated_predictions_sha256": "e88c4ff44d0ea4c37efb7fb6a8f31f1f6f6115a864463e0828af35ae3a0eb48a",
+    "calibrated_seal_sha256": "280882b273276b549b526cdfbdce9d16f4c521df6bb09ac4a5fdd36480caa0dc"
+  },
+  "raw_preregistered_verdict_unchanged": true,
+  "status": "complete_descriptive_posthoc"
+}

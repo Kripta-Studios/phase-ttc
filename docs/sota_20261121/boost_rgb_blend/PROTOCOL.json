@@ -1,0 +1,18 @@
+{
+  "schema": "phase_ttc_boost_rgb_blend_protocol_v2",
+  "status": "FROZEN_BEFORE_SCORING",
+  "frozen_at": "2026-11-29",
+  "population": "development 32 sequences only; sealed 8 excluded",
+  "blend": {
+    "rgb_arm": "track_readout/predictions.npz member baseline (unchanged RGB_GEO_BAND)",
+    "boost_arm": "clean_ttc_boost/run/OOF_PREDICTIONS.npz member clean_candidate",
+    "rgb_weight": 0.75,
+    "boost_weight": 0.25,
+    "operation": "map both valid signed TTC predictions to official phase -log1p(-0.1/TTC), take the fixed convex 75/25 blend, then invert phase to signed TTC; no clipping beyond the canonical phase inverse, fallback, tuning, or selection"
+  },
+  "primary_contrast": "candidate blend minus unchanged RGB by official Overall MiD",
+  "critical_band": "official c band (MiDc)",
+  "bootstrap": {"unit": "whole sequence", "replicates": 10000, "seed": 20261129, "interval": "percentile paired 95%"},
+  "success_gate": "same coverage; no excess failures or invalid MiD; Overall MiD paired CI95 upper endpoint < 0",
+  "report": ["Overall MiD", "paired CI95", "MAE", "critical-band MiDc and paired CI95", "coverage", "failures", "token/sequence/fold lineage"]
+}

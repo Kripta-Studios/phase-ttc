@@ -1,0 +1,47 @@
+{
+  "schema": "phase_ttc_agreement_blend_protocol_v1",
+  "status": "FROZEN_BEFORE_SCORING",
+  "frozen_at": "2026-11-29",
+  "classification": "independent exploratory follow-up motivated by the observed MiD/MAE divergence of the unfiltered blend",
+  "population": "the 69,448 already aligned dev32 OOF rows only; no other cohort may be opened",
+  "control": "unchanged RGB only",
+  "descriptive_comparator": "existing unfiltered 75/25 phase blend; not a second control and not used for the success gate",
+  "filter": {
+    "same_sign_required": true,
+    "maximum_magnitude_ratio": 2.0,
+    "on_agreement": "phase_blend_rgb_0.75_boost_0.25",
+    "otherwise": "rgb"
+  },
+  "bootstrap": {
+    "unit": "whole sequence",
+    "replicates": 10000,
+    "seed": 20261129,
+    "interval": "paired percentile 95%"
+  },
+  "success_gate": "both paired candidate-minus-RGB CI95 upper endpoints, Overall MiD and MAE seconds, are below zero; same coverage; zero failures and zero invalid MiD",
+  "report": [
+    "activated query count and rate",
+    "official-band MiD and MAE for RGB, filtered candidate, and descriptive unfiltered blend",
+    "paired CI95 by official band",
+    "official parity",
+    "coverage and failures"
+  ],
+  "source_hashes": {
+    "aligned_dev32_rgb_boost": "b04510c3e4747f1336bb763a8c19d524280b598cb1b92fff8bda7f390c94cb48",
+    "dev32_truth_only": "7a335367264cb3c6d24f90d7baf280115c3df4ea9637e3fc18a7c27c34fcd563"
+  },
+  "official_parity_anchors": {
+    "rgb_overall_MiD": 40.67349845801453,
+    "rgb_MAE": 1.259254211596788,
+    "unfiltered_overall_MiD": 40.20650951578818,
+    "unfiltered_MAE": 1.4965465805176648
+  },
+  "prohibited": [
+    "other magnitude ratios",
+    "other blend weights or spaces",
+    "other cohorts",
+    "row selection using labels",
+    "candidate selection after scoring"
+  ]
+}
+

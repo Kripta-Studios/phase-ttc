@@ -1,0 +1,31 @@
+{
+  "prediction_sha256": "42bb283173e1de4ec3180f56e81ec107ff6051caeedde2d641b4fe93a7edb10d",
+  "protocol_sha256": "bfa89ae0393e6f4dd87c5ac784889265193d8793cca3e27903e9e3447c11dcbb",
+  "references": 165,
+  "matched": 73,
+  "common_ttc": 72,
+  "control_mae_s": 6.8763906478472165,
+  "routed_mae_s": 7.658403503005818,
+  "delta_mae_s": 0.7820128551586012,
+  "ci95": [
+    0.1502777565335852,
+    1.5386119435065821
+  ],
+  "mean_robust_weight": 0.6085183819541293,
+  "failed_predictions": 0,
+  "passed": false,
+  "common_support_by_sequence": {
+    "2JkLL5W891": 8,
+    "2cyv0Oedzg": 2,
+    "A1Nhv0KtmL": 11,
+    "LMHPShQkaU": 7,
+    "OBneIVg4Cw": 8,
+    "Z30i8WuL2N": 12,
+    "eX8t2nGd6O": 8,
+    "pakWgyPNTL": 8,
+    "pzJcg1OCfc": 0,
+    "q2k6O0X6JY": 8,
+    "qoohcdtLDH": 0,
+    "t79dBxj1WS": 0
+  }
+}

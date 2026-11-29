@@ -1,0 +1,14 @@
+{
+  "scorer_sha256": "f3bbf089ba6e47edfce1de522c92ddc969db2260fac7544e82bc017fedf82dce",
+  "prediction_sha256": "898a5358fbd81b6de08505b9a04eba74aeb39f4d86d5f342996d36d87d6212ec",
+  "absolute_overall_difference": {
+    "clean_control": 1.4210854715202004e-13,
+    "clean_robust": 1.6342482922482304e-13,
+    "clean_routed": 7.105427357601002e-14,
+    "clean_original": 4.263256414560601e-14,
+    "eval_jitter_control": 1.7053025658242404e-13,
+    "eval_jitter_robust": 1.1368683772161603e-13,
+    "eval_jitter_routed": 1.9895196601282805e-13,
+    "eval_jitter_original": 2.842170943040401e-14
+  }
+}

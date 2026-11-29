@@ -1,0 +1,16 @@
+{
+  "schema": "phase_ttc_kitti_tracking_transfer_blocked_receipt_v1",
+  "status": "BLOCKED_PENDING_USER_AUTHORIZED_OFFICIAL_DOWNLOAD",
+  "protocol_sha256": "e9f2703b47b617e4f4352ae9a4eef2ce134a48e6822383888cbfb1ce77e57eb0",
+  "source_and_access_sha256": "6bdb0f44345d3027b5996eb34a8a9cd7819bfd2a369a74f102031fca8e4a21e5",
+  "runner_sha256": "e30bf2af9d0f535d3fedbbe4e222316e4687b72f9ac3d17506d558744103961b",
+  "candidate_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+  "control_sha256": "a72b1d7a9bd8a0dc7062ae548fc4830e98efbd53db063fd34679750123cd5b8b",
+  "kitti_label_values_opened": false,
+  "kitti_depth_values_opened": false,
+  "predictions_generated": false,
+  "metrics_observed": false,
+  "mirror_used": false,
+  "access_control_bypassed": false,
+  "next_required_external_action": "The user downloads KITTI Tracking training labels and authoritative per-sequence image dimensions from their own registered KITTI session into artifacts/dataset/kitti_tracking_2012 outside Git."
+}

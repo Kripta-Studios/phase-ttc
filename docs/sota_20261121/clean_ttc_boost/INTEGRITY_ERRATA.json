@@ -1,0 +1,25 @@
+{
+  "schema": "phase_ttc_clean_box_boost_integrity_errata_v1",
+  "status": "RESOLVED_BY_STRICT_DEV32_RERUN",
+  "detected_at": "2026-11-29",
+  "issue": "The first runner decompressed TRAIN40 geometry_raw and geometry_g before applying the development identity mask.",
+  "labels_or_scores_from_sealed_rows_used": false,
+  "sealed_geometry_features_materialized_in_process_memory": true,
+  "sealed_rows_used_for_fit_prediction_or_metrics": false,
+  "historical_artifact_sha256": {
+    "RESULTS.json": "00bce58320a964bf80dd279d5bdd820f06a49baadb5a11b98debf1dabcf72d11",
+    "REPORT.md": "3f8b16d588ab780f768a81c648e8bde54417a4995e4247f83ea345381e932163",
+    "RUN_RECEIPT.json": "98c5efc402e5f609fbdba8018a41c435bb0a8b0de764dca2354afb27053051a8",
+    "OFFICIAL_SCORER_AUDIT.json": "63ff35b85255a3c69910cab003d9823514275611dafda89bcd56dfc2855fc825"
+  },
+  "required_correction": "Recompute geometry only from parquet rows filtered to dev32 before materialization; rerun dev32 only and distinguish feature exposure from label/metric integrity.",
+  "resolution": {
+    "results_sha256": "dbd2485b91fd840710efd02ecab6dc3c63d496fa3ead9c26c2a1aedc6e5e4db2",
+    "oof_predictions_sha256": "f732f8a4a20e9355ae4480b34a29b02db9dab578ad420ce9bda45e3fe5a706b9",
+    "official_audit_status": "PASS",
+    "feature_sequences_materialized": 32,
+    "sealed_feature_rows_materialized": 0,
+    "sealed_label_rows_read": 0,
+    "sealed_rows_fit_predicted_or_scored": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "annotations_sha256": "64e9a81232643ecce1d2f66e906c7cff6ea1e9e6958f81588b95e112693b11ad",
+  "development_sequences": 32,
+  "identity_manifest_scope_sequences": 40,
+  "metrics": {
+    "clean_candidate": {
+      "official_absolute_difference": 8.526512829121202e-14,
+      "overall_MiD": 44.90058889841718
+    },
+    "clean_control": {
+      "official_absolute_difference": 8.526512829121202e-14,
+      "overall_MiD": 46.13911418509362
+    },
+    "jitter5_candidate": {
+      "official_absolute_difference": 2.7000623958883807e-13,
+      "overall_MiD": 124.00853583265693
+    },
+    "jitter5_control": {
+      "official_absolute_difference": 1.9895196601282805e-13,
+      "overall_MiD": 136.1575689303924
+    }
+  },
+  "official_scorer_sha256": "f3bbf089ba6e47edfce1de522c92ddc969db2260fac7544e82bc017fedf82dce",
+  "partition_sha256": "aec49789dc372d5368aef6f7a974bacd83583bb519456637813d7d6e8ea952c9",
+  "predictions_sha256": "f732f8a4a20e9355ae4480b34a29b02db9dab578ad420ce9bda45e3fe5a706b9",
+  "rows": 69448,
+  "schema": "phase_ttc_clean_box_boost_official_audit_v1",
+  "sealed_feature_rows_materialized_by_audit": 0,
+  "sealed_label_rows_read_by_audit": 0,
+  "sealed_rows_scored": 0,
+  "source_sha256": "1af688cf3da1faa71ae71b0be18421d2c35f11a43ecc2b346534ad567bd9b65d",
+  "status": "PASS",
+  "tolerance": 1e-06
+}

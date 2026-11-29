@@ -1,0 +1,67 @@
+{
+  "schema": "phase_ttc_kitti_tracking_proxy_transfer_protocol_v1",
+  "status": "FROZEN_BEFORE_DATA_VALUES_AND_SCORING",
+  "frozen_at": "2026-11-29",
+  "population": {
+    "dataset": "KITTI Tracking 2012 training",
+    "sequences_required": ["0000", "0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014", "0015", "0016", "0017", "0018", "0019", "0020"],
+    "frequency_hz": 10,
+    "include_types": ["Car", "Van", "Truck", "Pedestrian", "Person_sitting", "Cyclist", "Tram", "Misc"],
+    "exclude_types": ["DontCare"],
+    "prediction_history_ticks_including_t": 7,
+    "history_requires_consecutive_frames": true
+  },
+  "models": {
+    "candidate_path": "operational/clean_ttc_boost/models/clean_box_boost_dev32.joblib",
+    "candidate_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+    "control_path": "operational/clean_ttc_boost/models/clean_box_control_dev32.state.pt",
+    "control_sha256": "a72b1d7a9bd8a0dc7062ae548fc4830e98efbd53db063fd34679750123cd5b8b",
+    "parameters_fixed": true,
+    "reranking_or_adjustment": false
+  },
+  "prediction_stage": {
+    "permitted_numeric_columns": ["frame", "track_id", "truncated", "occluded", "alpha", "bbox_left", "bbox_top", "bbox_right", "bbox_bottom"],
+    "forbidden_numeric_columns": ["height_3d", "width_3d", "length_3d", "location_x", "location_y", "location_z", "rotation_y", "score"],
+    "note": "The TXT bytes are read linewise, but forbidden suffix fields remain opaque strings and are never converted to numeric values or retained by prediction.",
+    "resolution": "per-sequence width and height from a separately supplied DIMENSIONS.json made from official left images or an official calibration field that explicitly contains rectified dimensions; never infer resolution from boxes and never assume 1280x720",
+    "box_convention": "KITTI 2D 0-based xyxy. Each box is mapped from its declared real sequence width/height to the frozen model canvas 1280x720 (x*=1280/width, y*=720/height), then geometry uses inclusive width/height. Border contact is computed before rescaling in real KITTI coordinates.",
+    "geometry_feature_order": ["phi_area", "phi_height", "phi_width", "phi_area_last2", "n_frames", "span", "trunc_x_current", "trunc_y_current", "rms_residual", "log_size"],
+    "border_contact_tolerance_px": 1.0,
+    "predictions_must_be_sealed_before_score": true
+  },
+  "reference_stage": {
+    "target": "descriptive signed radial TTC proxy, not official KITTI TTC",
+    "future_ticks_including_t": 6,
+    "future_span_seconds": 0.5,
+    "future_requires_same_sequence_track_type_and_consecutive_frames": true,
+    "depth_field": "KITTI camera-coordinate location_z",
+    "slope": "ordinary least squares of z metres against time seconds over frames t..t+5",
+    "ttc_formula": "-z_at_t / dz_dt; approaching is positive and receding is negative",
+    "valid_depth_metres": [0.1, 200.0],
+    "minimum_absolute_radial_speed_mps": 0.05,
+    "valid_absolute_ttc_seconds": [0.1, 60.0],
+    "depth_must_not_be_opened_until_prediction_seal_verified": true
+  },
+  "predefined_exclusions": [
+    "missing sequence 0000..0020",
+    "DontCare or negative track id",
+    "non-finite or non-positive 2D box",
+    "missing or non-consecutive seven-tick causal box history",
+    "missing sequence resolution or box outside declared resolution",
+    "missing or non-consecutive six-tick future depth window",
+    "track type changes inside future window",
+    "non-finite or out-of-range z",
+    "absolute fitted radial speed below 0.05 m/s",
+    "absolute proxy TTC outside 0.1..60 s"
+  ],
+  "reporting": {
+    "coverage": ["all label rows", "2D prediction eligible", "proxy target eligible", "joint scored"],
+    "metrics": ["MAE seconds", "row mean relative error", "row median relative error", "video-macro mean relative error"],
+    "primary_comparison": "candidate minus control video-macro mean relative error",
+    "confidence_interval": "10000-draw percentile cluster bootstrap over complete capture groups; use complete videos when no verified raw-capture mapping is supplied",
+    "bootstrap_seed": 20261129,
+    "bootstrap_draws": 10000,
+    "all_21_sequences_reported": true
+  },
+  "claim_boundary": "External descriptive proxy only; location_z future slope is not official TTC, KITTI training is not a blind test, and 21 videos are not 64 independent sessions. No AV2 val or WP4 data."
+}

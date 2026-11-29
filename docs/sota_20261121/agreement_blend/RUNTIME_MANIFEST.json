@@ -1,0 +1,56 @@
+{
+  "schema": "phase_ttc_agreement_blend_runtime_manifest_v1",
+  "status": "SIGNED",
+  "scope": "reloadable dev32-fitted boost plus caller-supplied current RGB; no accuracy claim",
+  "runtime_environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.0"
+  },
+  "filter": {
+    "same_sign": true,
+    "maximum_magnitude_ratio": 2.0,
+    "rgb_weight": 0.75,
+    "boost_weight": 0.25,
+    "space": "official_phase",
+    "fallback": "rgb"
+  },
+  "feature_order": [
+    "phi_area",
+    "phi_height",
+    "phi_width",
+    "phi_area_last2",
+    "n_frames",
+    "span",
+    "trunc_x_current",
+    "trunc_y_current",
+    "rms_residual",
+    "log_size"
+  ],
+  "inputs": {
+    "protocol": {
+      "path": "docs/sota_20261121/agreement_blend/PROTOCOL.json",
+      "sha256": "7d1bc531a5603e5c676327241259c17da4fcfa959a6f6774453c986d1886c965"
+    },
+    "boost_model": {
+      "path": "operational/clean_ttc_boost/models/clean_box_boost_dev32.joblib",
+      "sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9"
+    },
+    "boost_contract": {
+      "path": "docs/sota_20261121/clean_ttc_boost/INFERENCE_CONTRACT.json",
+      "sha256": "a3a432e024b4c99beafac966e0050ddd00d72f0a82ebf7bde36c6efbe0f52e63"
+    },
+    "oof_study": {
+      "path": "docs/sota_20261121/agreement_blend/PREDICTIONS.npz",
+      "sha256": "bac90064902ba7074c61a733b81141c11ff6b246c59790de0affd55685709346"
+    },
+    "dev32_features": {
+      "path": "artifacts/sota_20261121/scale_consistency/INPUTS.npz",
+      "sha256": "fe40e28a2d9e9d0b81f224760c383b9d30724d3f036bbc96e75ecd4b6db27c3e"
+    }
+  },
+  "order_contract": "tokens must be unique and exactly match caller-declared batch or stream order",
+  "rgb_identity_boundary": "the OOF RGB arm used for parity is a three-seed aggregate; it is not the official S7 model",
+  "prohibited": ["Test12 preparation", "publication", "metric recomputation", "other cohorts"]
+}
+

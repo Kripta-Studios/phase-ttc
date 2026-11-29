@@ -1,0 +1,18 @@
+{
+  "decision": {
+    "gates": {
+      "clean_ci95_high_at_most_plus3": false,
+      "jitter_ci95_high_at_most_minus10": true,
+      "no_extra_invalids_clean": true,
+      "no_extra_invalids_eval_jitter": true
+    },
+    "success": false
+  },
+  "predictions_sha256": "8acd27b5e485867663e8910eadb6d30be7eda2fef29bc7f526ed661f7b986d9d",
+  "protocol_sha256": "b6b2ba5918f489f30847849f36eaf6c99f21e5f4d4211f5ab42a6c4c4c4c0a23",
+  "report_sha256": "bb2e5a5c59b5d40fb0d5e294fbd67f8b91a154297adc6910676a9d78395b4edf",
+  "results_sha256": "dba1e06f267eb64e9ebf40d1f912f30c1d845b9cd279d4608872b536ef6ed0dd",
+  "schema": "phase_ttc_invariant_box_receipt_v1",
+  "sealed_rows": 0,
+  "status": "COMPLETE"
+}

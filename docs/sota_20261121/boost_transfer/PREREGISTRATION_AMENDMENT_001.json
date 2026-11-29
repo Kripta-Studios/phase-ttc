@@ -1,0 +1,12 @@
+{
+  "schema": "phase_ttc_clean_box_boost_fcwd_preregistration_amendment_v1",
+  "status": "FROZEN_BEFORE_FCWD_SCORING",
+  "amended_at": "2026-11-29",
+  "field": "population.expected_queries",
+  "old_value": 597,
+  "new_value": 630,
+  "reason": "The first label-free prediction attempt counted 630 cohort anchors and aborted before writing or scoring. Existing FCWD documentation uses 597 for target-eligible queries, not total label-free anchors.",
+  "gt_ttc_opened_before_amendment": false,
+  "scores_observed_before_amendment": false,
+  "original_preregistration_sha256": "e43390e8d5908ab83cfbc5a58aaced7a921fe67e9aecca08b27a42edba9ea49"
+}

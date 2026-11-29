@@ -1,0 +1,50 @@
+{
+  "artifact_type": "phase_ttc_clean_box_boost_protocol_v1",
+  "status": "FROZEN_BEFORE_SCORING",
+  "frozen_at": "2026-11-29",
+  "population": {
+    "partition": "docs/sota_20261121/detector/PARTITION.json",
+    "development_sequences": 32,
+    "sealed_sequences_opened": 0,
+    "folds": [0, 1, 2, 3, 4],
+    "unit": "complete_sequence"
+  },
+  "source": {
+    "train_inputs_sha256": "1af688cf3da1faa71ae71b0be18421d2c35f11a43ecc2b346534ad567bd9b65d",
+    "partition_sha256": "aec49789dc372d5368aef6f7a974bacd83583bb519456637813d7d6e8ea952c9",
+    "feature_set": "geometry_g_10_from_causal_supplied_box_history",
+    "visual_features_allowed": false
+  },
+  "candidate": {
+    "estimator": "sklearn.ensemble.HistGradientBoostingRegressor",
+    "target": "official_phase_-log1p(-0.1/TTC)",
+    "loss": "absolute_error",
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 200,
+    "l2_regularization": 0.0,
+    "early_stopping": false,
+    "random_state": 20261129
+  },
+  "control": {
+    "estimator": "GEO_LEARNED_retrained_same_development_fold",
+    "seed": 20261129,
+    "inputs": "same_geometry_g_10",
+    "target": "same_official_phase",
+    "training_mass": "same_train_only_official_band_mass"
+  },
+  "conditions": {
+    "primary": "clean",
+    "secondary": "independent_frame_log_scale_jitter_0.05",
+    "perturbation_seed": 20261129
+  },
+  "evaluation": {
+    "primary": "official_overall_MiD_candidate_minus_control",
+    "bootstrap_unit": "whole_sequence",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261129,
+    "report": ["band_MiD", "invalid_mid", "failed_rate", "paired_ci95"]
+  },
+  "claim_boundary": "box-only internal development contrast; no claim against the RGB winner"
+}

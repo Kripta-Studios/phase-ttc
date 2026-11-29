@@ -1,0 +1,33 @@
+{
+  "boost_api": "load_boost(path).predict_ttc(geometry_g_float32_Nx10)",
+  "box_window_us": 600000,
+  "control_api": "predict_head(state, geometry_g, clipped_phi_area_anchor, zeros_Nx2)['ttc']",
+  "feature_definition": {
+    "log_size": "log(sqrt(width*height) / 720)",
+    "n_frames": "causal frame count / 7",
+    "phi_area": "clip(phase(log sqrt area slope), -0.5, 0.5) / 0.03",
+    "phi_area_last2": "clip(phase(last-two log sqrt area slope), -0.5, 0.5) / 0.03",
+    "phi_height": "clip(phase(log height slope), -0.5, 0.5) / 0.03",
+    "phi_width": "clip(phase(log width slope), -0.5, 0.5) / 0.03",
+    "rms_residual": "100 * RMS residual of log sqrt area OLS",
+    "span": "causal span seconds / 0.6 seconds",
+    "trunc_x_current": "binary current horizontal border contact",
+    "trunc_y_current": "binary current vertical border contact"
+  },
+  "feature_order": [
+    "phi_area",
+    "phi_height",
+    "phi_width",
+    "phi_area_last2",
+    "n_frames",
+    "span",
+    "trunc_x_current",
+    "trunc_y_current",
+    "rms_residual",
+    "log_size"
+  ],
+  "output": "signed TTC seconds, finite, clipped by phase_to_ttc to |TTC| <= 60",
+  "schema": "phase_ttc_clean_box_dev32_inference_contract_v1",
+  "scope": "deployment refit on dev32; not a new accuracy measurement",
+  "status": "COMPLETE"
+}

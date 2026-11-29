@@ -1,0 +1,29 @@
+{
+  "schema": "phase_ttc_kitti_tracking_source_access_v1",
+  "checked_at": "2026-11-29",
+  "source": {
+    "owner": "KITTI Vision Benchmark Suite, Karlsruhe Institute of Technology and Toyota Technological Institute at Chicago",
+    "tracking_page": "https://www.cvlibs.net/datasets/kitti/eval_tracking.php",
+    "download_policy": "https://www.cvlibs.net/datasets/kitti/user_login.php",
+    "dataset_page": "https://www.cvlibs.net/datasets/kitti/",
+    "training_videos": 21,
+    "test_videos": 29,
+    "official_training_labels_size": "9 MB",
+    "official_calibration_size": "1 MB"
+  },
+  "license": {
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0",
+    "academic_use_only_statement_on_dataset_page": true,
+    "commercial_use_allowed": false
+  },
+  "access": {
+    "registration_required_for_all_dataset_downloads": true,
+    "personal_purpose_declaration_required": true,
+    "official_links_redirect_to_login_when_unauthenticated": true,
+    "credential_or_acceptance_bypass_attempted": false,
+    "third_party_mirror_used": false,
+    "authorized_attached_copy_found": false,
+    "searched_locations": ["artifacts/dataset", "D:/EVOCON_ARCHIVE_20261119", "E:/"],
+    "status": "BLOCKED_PENDING_USER_AUTHORIZED_OFFICIAL_DOWNLOAD"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "phase_ttc_agreement_blend_freeze_v1",
+  "status": "FROZEN_BEFORE_SCORING",
+  "frozen_at": "2026-11-29",
+  "protocol_sha256": "7d1bc531a5603e5c676327241259c17da4fcfa959a6f6774453c986d1886c965",
+  "aligned_dev32_sha256": "b04510c3e4747f1336bb763a8c19d524280b598cb1b92fff8bda7f390c94cb48",
+  "truth_dev32_sha256": "7a335367264cb3c6d24f90d7baf280115c3df4ea9637e3fc18a7c27c34fcd563",
+  "candidate_metrics_observed_before_freeze": false
+}
