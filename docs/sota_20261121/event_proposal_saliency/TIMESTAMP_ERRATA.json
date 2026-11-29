@@ -1,0 +1,23 @@
+{
+  "schema": "phase_ttc_event_proposal_timestamp_errata_v1",
+  "issue": "The frozen_at_utc literals in PROTOCOL.json and PROTOCOL_V2.json were manually entered and are not valid execution timestamps.",
+  "preservation": "The protocol bytes remain unchanged because prediction seals bind them. This errata must accompany both protocols.",
+  "v1": {
+    "protocol_sha256": "073145ce6a28bc40ac425a3d357a9895ef2536b8d9b3083acd8eec90ad319595",
+    "observed_protocol_mtime_utc": "2026-11-29T20:04:31.231673Z",
+    "observed_panel226_prediction_mtime_utc": "2026-11-29T20:05:14.662968Z",
+    "observed_panel226_result_mtime_utc": "2026-11-29T20:06:06.429463Z",
+    "ordering_only": "Filesystem mtimes show protocol then prediction then result; they do not independently prove wall-clock authenticity. The producer code path did not load references, while scoring was a separate command."
+  },
+  "v2": {
+    "protocol_sha256": "027e918d38876e4611eafae5db474ecaece8ed25c4630dbc252535ed7c08caa6",
+    "observed_protocol_mtime_utc": "2026-11-29T20:09:50.426551Z",
+    "observed_panel226_prediction_mtime_utc": "2026-11-29T20:10:16.505526Z",
+    "observed_panel226_result_mtime_utc": "2026-11-29T20:10:36.723700Z",
+    "ordering_only": "V2 is a post-v1 lineage reproduction and not a preregistered independent evaluation."
+  },
+  "invalid_literals": [
+    "2026-11-29T17:40:00Z",
+    "2026-11-29T18:05:00Z"
+  ]
+}

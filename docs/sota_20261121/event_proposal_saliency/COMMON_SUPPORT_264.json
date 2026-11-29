@@ -1,0 +1,29 @@
+{
+  "baseline": "live_carry_previous",
+  "candidate": "24_live_carry_plus_up_to_8_causal_event_saliency",
+  "claim_boundary": "post-seal exposed-development diagnostic; no selection",
+  "comparison_sha256": "0b6e943007493b9876bba0503ee7e314ff38de2b8857bb4265850c29ad60a3c1",
+  "panel": "264",
+  "schema": "phase_ttc_label_free_saliency_common_support_v1",
+  "valid_ttc_common_support": {
+    "common": 202,
+    "gained": 0,
+    "lost": 5,
+    "paired_mae": {
+      "baseline_mae_seconds": 4.48232997461431,
+      "bootstrap": {
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "whole_sequence"
+      },
+      "candidate_mae_seconds": 4.451219917697921,
+      "delta_mae_ci95_seconds": [
+        -0.08421061570188158,
+        0.0031925043267011463
+      ],
+      "delta_mae_seconds": -0.031110056916388115,
+      "denominator": 202
+    }
+  },
+  "verified_producer_seal_sha256": "beec00a3878769ff3a1d7aeba864db8681b25f6362f484eea69db7d26e0c3647"
+}

@@ -1,0 +1,54 @@
+{
+  "budget": 32,
+  "claim_boundary": "train/dev exposed only; no Test12, reserve, cloud, or reference-tuned proposal parameters",
+  "lineage": {
+    "cache_extractor_sha256": "b11f5d39ed7b28974b5986420fd85af9dc9646977af8b449ba4fe4ca2500d7ae",
+    "cache_npz_sha256": {
+      "2Y46OkK3ff.npz": "2a77ba114f98f7b6baa5162b2d2c9eb4154b99dcc9b746c641571b82a1620fdf",
+      "5ilM1PX2vz.npz": "6bbd1651aba9fbb3724d8835660f497d7a6a418dd371375b29cbd84989fde221",
+      "6WCDpro5rE.npz": "ddfb98eb8b37833657fd71bdb36fc3fcd78986af237a40752daaa48accc01e96",
+      "6h5yRW2LGc.npz": "f0390245a13d1fd01c37b0ab2d920d5e0c98fdbf6514444e09acd10c84f1a6d9",
+      "8SdieOgbva.npz": "8d82f9385dcc4c25f8586c494b7c0f45fe91957836a282ff7aa199d0206937cd",
+      "9ITOs4twfk.npz": "cb6f97429de853e0ce1f901dc57105459b23bb146c092575e7347f8e72b02b35",
+      "ClXqVoZOFu.npz": "3a855bc74dfe31872fa3c0e05940696c8b09110c1de36e472c3c7b8891f0e2a0",
+      "CzyQ8HKP6X.npz": "725e4e39ad376de621e917edf50ea2abca046d985f051154429bf380d297e809",
+      "DGqicHUGWb.npz": "0c106f0c38b3930218a527fa0e8be59d32805fd430b3e7fff6cd4cd49dfdc891",
+      "EllUE6bwVp.npz": "7d83e91d1449a9a004b480ad7fb2933bdf1da99b78cc1dc36ad1c70bb975a9fe",
+      "EuFGqTcqIz.npz": "04760a716604efe113faf828dffb6727bbb82f013a985d326dda876699311cb0",
+      "GjMYZjmSQb.npz": "4e0b23ea13128b2039449770fa6ab07e97a5dea4a067fbec64abfea3fece8651",
+      "JaGC4Q9pgU.npz": "2b01d3666507cf6c13be43b9a91fcaf8805cac9d67e02d0991a38caeec011613",
+      "L36QTEoVkB.npz": "39b6640c4caf718c02931680703808067985ca39cd39510a46010974d4b8e43c",
+      "OYgB6RGWcq.npz": "1fa4bb13bbc3ac3fb901b108527c88a28ff9b1d9ae80c58ac73842640e0fd589",
+      "Po6ePjWYAz.npz": "60e9d00e403a5ceb6ccf9b5e81afc368d63ba927d52563f8befe0052e2674aa9",
+      "nRcwUlHyAd.npz": "9aad8abc5e2384e7202466a721f05a962ee189355897913dcf6444a2ea721cbd",
+      "qGsgzl4Q8B.npz": "1a221d5a648cbce9130f42e4b319545e68d12f77de859e08e66f04e720d548c1",
+      "vWp9XNYQ9V.npz": "3230f2f5482d4b17ed49b5926857e418232e76155a55a6c8dcf3653b8e888998",
+      "xkiVthsGwf.npz": "0785919a068e16a948167f5d779882c93d7c8e9917072b38ef3b5b8d9c03c1dc"
+    },
+    "cache_receipt_sha256": "af113753a5880621c3b6f605b3acec16e16c9f560ce5511ef9c2b334efd29a5d",
+    "carry_predictions_sha256": "d7cb63b34402fa7d22c4325ce9a5defd61387f31e024a8ed4b8ec558da7fb81e",
+    "predictions_sha256": "f36da709f6cff93e836bf93971c31d0e1323aab8060cd9ebaa76ed85fc26727b",
+    "protocol_sha256": "027e918d38876e4611eafae5db474ecaece8ed25c4630dbc252535ed7c08caa6",
+    "runner_sha256": "1cefc10ef01129d15af2385b696ad77e5881bd48fff3d75e8818c3bb34cdcc3f",
+    "seal_sha256": "0252cd9cdf64528766ce2fc50b008d5e4641635683c0d05c9162238d1de5cc4f",
+    "selection_sha256": "7a53e466e0e6ac4d3af6517f55ecabea0b7f308338f4b439b42233d2d10af380",
+    "tokens_sha256": "1a0e10ca8d3d5ce02f7fb0d93d4f446f2f5a2b3d5ccf31a13bf595fcc1a2208d"
+  },
+  "localization_vs_live_carry": {
+    "baseline_localized": 191,
+    "candidate_localized": 190,
+    "candidate_unlocalized": 36,
+    "common": 184,
+    "gained": 6,
+    "lost": 7
+  },
+  "objects": 226,
+  "panel": "226",
+  "proposal_counts": {
+    "carry_retained": 3840,
+    "saliency_added": 1076,
+    "total": 4916
+  },
+  "schema": "phase_ttc_label_free_saliency_results_v1",
+  "status": "complete_exposed_development_no_selection"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "phase_ttc_label_free_saliency_protocol_v1",
+  "status": "frozen_before_reference_access",
+  "frozen_at_utc": "2026-11-29T17:40:00Z",
+  "objective": "Test whether a source-diverse causal event-saliency proposal arm recovers part of the 35 objects missed by live carry on the exposed 226-object panel, with confirmation on the separate 264-object temporal calendar.",
+  "configuration": {
+    "budget": 32,
+    "carry_quota": 24,
+    "saliency_quota": 8,
+    "raster_shape": [2, 180, 320],
+    "raster_scale": 4.0,
+    "smooth_sigma": 2.0,
+    "activity_quantile": 0.9,
+    "binary_closing_size": 5,
+    "minimum_component_pixels": 12,
+    "box_expansion": 0.2,
+    "minimum_native_side": 32.0,
+    "within_source_iou_suppression": 0.7,
+    "cross_source_iou_suppression": 0.6,
+    "carry_order": "producer_emission_order",
+    "component_order": "descending_excess_activity_mass_times_sqrt_area_times_compactness"
+  },
+  "evaluation": {
+    "primary_panel": 226,
+    "confirmation_panel": 264,
+    "iou_threshold": 0.5,
+    "baseline": "live carry_previous on identical calendars and raster caches",
+    "report": ["localized", "unlocalized", "common", "gained", "lost", "proposal_count"]
+  },
+  "integrity": {
+    "proposal_generation_uses_reference_labels": false,
+    "parameters_selected_from_scored_panel": false,
+    "test12_or_reserved_data": false,
+    "external_upload_or_cloud": false
+  }
+}

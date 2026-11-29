@@ -1,0 +1,38 @@
+{
+  "schema": "phase_ttc_label_free_saliency_protocol_v2",
+  "status": "frozen_after_v1_score_for_lineage_reproduction",
+  "frozen_at_utc": "2026-11-29T18:05:00Z",
+  "relationship_to_v1": "Input-lineage hardening only. Proposal parameters and selection code are unchanged from the v1 predictions sealed before their first reference access. V1 scores were known before this v2 reproduction; no parameter was reselected.",
+  "objective": "Reproduce the fixed saliency arm from physically label-free derived raster archives and compare it with live carry on two exposed development calendars.",
+  "configuration": {
+    "budget": 32,
+    "carry_quota": 24,
+    "saliency_quota": 8,
+    "raster_shape": [2, 180, 320],
+    "raster_scale": 4.0,
+    "smooth_sigma": 2.0,
+    "activity_quantile": 0.9,
+    "binary_closing_size": 5,
+    "minimum_component_pixels": 12,
+    "box_expansion": 0.2,
+    "minimum_native_side": 32.0,
+    "within_source_iou_suppression": 0.7,
+    "cross_source_iou_suppression": 0.6,
+    "carry_order": "producer_emission_order",
+    "component_order": "descending_excess_activity_mass_times_sqrt_area_times_compactness"
+  },
+  "evaluation": {
+    "primary_exposed_development_panel": 226,
+    "secondary_exposed_development_replication_panel": 264,
+    "iou_threshold": 0.5,
+    "baseline": "live carry_previous on identical calendars and raster contents",
+    "report": ["localized", "unlocalized", "common", "gained", "lost", "proposal_count"]
+  },
+  "integrity": {
+    "producer_cache_physically_contains_box_member": false,
+    "proposal_generation_indexes_reference_labels": false,
+    "parameters_changed_after_v1_score": false,
+    "test12_or_reserved_data": false,
+    "external_upload_or_cloud": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "budget": 32,
+  "claim_boundary": "train/dev exposed only; no Test12, reserve, cloud, or reference-tuned proposal parameters",
+  "lineage": {
+    "cache_npz_sha256": {
+      "2Y46OkK3ff.npz": "227c84042bd94818c85b5493bacace60258372effaeec343660542cee7da59fc",
+      "5ilM1PX2vz.npz": "2ba73b9d575aa2d8ebb8d68c180593d17794ece708e6eef26fa1c5d9e28bbd8d",
+      "6WCDpro5rE.npz": "42753a3fb97dbd7087e631161efb3ff35d47da65b403d3467d7f5f598849301b",
+      "6h5yRW2LGc.npz": "48c5f30602d4014b6a99a07b9c6b52cecf56addea3ddd572e3bf9359f7e17ba5",
+      "8SdieOgbva.npz": "282541dc3345ad5f6f930813c30e6884283873cc92511a35583fc2f241579c8d",
+      "9ITOs4twfk.npz": "68c78e0ac6165722c46fbbd63ee60f8dc436ea85c59ee3f1f4b023912cb9cbd0",
+      "ClXqVoZOFu.npz": "f4f8cd977273191511f5fe768eea0561df4bccd7ff733e6019553e77647630af",
+      "CzyQ8HKP6X.npz": "c72de888e66650717319de9e1997c821d2f64ec0f31c02a4c2efb9bdf951323c",
+      "DGqicHUGWb.npz": "08d1d572967da6473431ff04e7a08f92a8881af1a98b281237752e24cbca7410",
+      "EllUE6bwVp.npz": "70f95153fb9300da80a41db785c51aaa21c16113e62cd86cfb7400941137ad5b",
+      "EuFGqTcqIz.npz": "d270bd696c50c854458ca25c9c10c84ff6dd71af551b817c8284ff7f6087b839",
+      "GjMYZjmSQb.npz": "4755757e02bf4df75864fa3275291af16c2c8728ee91c565fcceddacb933508f",
+      "JaGC4Q9pgU.npz": "92fdb7726453bbf279ffbce4558b0991cd25aa1e6bb78612032ecdea81521be4",
+      "L36QTEoVkB.npz": "f88f4ade372b62aa9e8cfefe9f06e35c393030698340967e929cbd86107eee78",
+      "OYgB6RGWcq.npz": "a0ad54afb748128409d726fc2aa335f05a5d23e1537d0c9ebdc613a6d43df37f",
+      "Po6ePjWYAz.npz": "f9cc4440ea210cd7f4523681c0dd4b586707b33b81d82230827e63e9527eba22",
+      "nRcwUlHyAd.npz": "0105ec6cfe562e982a3b0dc1ff1272a2467b4857d9f752ce06ba5636ddec3b53",
+      "qGsgzl4Q8B.npz": "1bfd28dc36376c86eb7fcf5cc1cc4cd304fe4f96baff3e49997149941b258047",
+      "vWp9XNYQ9V.npz": "9f958d552be3a3ecd3482ef019573d25c6f7132975d34752ed687a36056da6db",
+      "xkiVthsGwf.npz": "bcd94abbf6ecaf27d215a6dfd3efadb18b595b2658eeaa24ea6d451039282c7b"
+    },
+    "carry_predictions_sha256": "2c8576bd841256a1fadaf511d7fc2b322c602e700b0287c5f8393143f9fc10de",
+    "predictions_sha256": "8c12c8625ee3364c88b2132f70955182c42e7a68b7c6fcd8bc5a45d6364e18af",
+    "protocol_sha256": "073145ce6a28bc40ac425a3d357a9895ef2536b8d9b3083acd8eec90ad319595",
+    "runner_sha256": "e95973537a456342b9458e6a34646bd21d6a2f117e899102d6a8680b47dbb162",
+    "seal_sha256": "8d180a54150e789456369ca32e1df071303dff5ff4cc74c456c66c117c8778d2",
+    "selection_sha256": "7a53e466e0e6ac4d3af6517f55ecabea0b7f308338f4b439b42233d2d10af380",
+    "tokens_sha256": "742349fc7a8b50ba57f0fe73d6068422cbc2d038a163403c997fca6d0d573388"
+  },
+  "localization_vs_live_carry": {
+    "baseline_localized": 215,
+    "candidate_localized": 210,
+    "candidate_unlocalized": 54,
+    "common": 210,
+    "gained": 0,
+    "lost": 5
+  },
+  "objects": 264,
+  "panel": "264",
+  "proposal_counts": {
+    "carry_retained": 3840,
+    "saliency_added": 1088,
+    "total": 4928
+  },
+  "schema": "phase_ttc_label_free_saliency_results_v1",
+  "status": "complete_exposed_development_no_selection"
+}
