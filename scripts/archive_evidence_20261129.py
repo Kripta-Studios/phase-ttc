@@ -24,8 +24,7 @@ DEFAULT_TEACHER_MANIFEST = (
     REPO.parent / "e-jepa-ttc-v13-rgb-port/artifacts/rgb_port_20261008/P_DINO_MANIFEST.json"
 )
 DEFAULT_DETECTOR_P0 = (
-    REPO.parent
-    / "phase-ttc-detection-local/output/portable_experiments/pilot256_seed7_velocity_v1"
+    REPO.parent / "phase-ttc-detection-local/output/portable_experiments/pilot256_seed7_velocity_v1"
 )
 
 # Deliberately narrow: derived predictions, OOF tensors, gates/checkpoints, detector outputs and
@@ -138,6 +137,52 @@ FOLLOWUP_REPO_SOURCES = (
     "scripts/archive_evidence_20261129.py",
 )
 
+CAMPAIGN_REPO_SOURCES = (
+    "docs/sota_20261121/parallel_followup/CARRY_GAPS.json",
+    "docs/sota_20261121/parallel_followup/CARRY_GAPS.md",
+    "docs/sota_20261121/event_proposal_saliency",
+    "artifacts/sota_20261121/event_proposal_saliency/label_free_cache226/receipt.json",
+    "artifacts/sota_20261121/event_proposal_saliency/label_free_cache264/receipt.json",
+    "artifacts/sota_20261121/event_proposal_saliency/panel226_lineage_reproduction",
+    "artifacts/sota_20261121/event_proposal_saliency/panel264_lineage_reproduction",
+    "operational/event_proposal_saliency/__init__.py",
+    "operational/event_proposal_saliency/cache.py",
+    "operational/event_proposal_saliency/selection.py",
+    "operational/event_proposal_saliency/run.py",
+    "operational/event_proposal_saliency/compare.py",
+    "tests/unit/test_event_proposal_saliency.py",
+    "docs/sota_20261121/external_dsec_localization",
+    "operational/external_dsec_localization/run.py",
+    "operational/external_dsec_localization/dual_carry.py",
+    "docs/sota_20261121/learned_box_refiner/PROTOCOL.md",
+    "docs/sota_20261121/learned_box_refiner/REPORT.md",
+    "docs/sota_20261121/learned_box_refiner/RESULTS_226.json",
+    "docs/sota_20261121/learned_box_refiner/RESULTS_264.json",
+    "docs/sota_20261121/learned_box_refiner/EXCLUSIONS.json",
+    "operational/learned_box_refiner/__init__.py",
+    "operational/learned_box_refiner/model.py",
+    "operational/learned_box_refiner/run.py",
+    "tests/test_learned_box_refiner.py",
+    "artifacts/sota_20261121/learned_box_refiner/train_v4/model.pt",
+    "artifacts/sota_20261121/learned_box_refiner/train_v4/training.json",
+    "artifacts/sota_20261121/learned_box_refiner/panel226_blind_v4/predictions.json",
+    "artifacts/sota_20261121/learned_box_refiner/panel226_blind_v4/seal.json",
+    "artifacts/sota_20261121/learned_box_refiner/panel264_blind_v4/predictions.json",
+    "artifacts/sota_20261121/learned_box_refiner/panel264_blind_v4/seal.json",
+    "docs/sota_20261121/event_proposal_ssdlite",
+    "artifacts/sota_20261121/event_proposal_ssdlite/panel226_blind_explicit_weights",
+    "artifacts/sota_20261121/event_proposal_ssdlite/panel264_blind_explicit_weights",
+    "artifacts/sota_20261121/event_proposal_ssdlite/ttc_replay226_blind",
+    "artifacts/sota_20261121/event_proposal_ssdlite/ttc_replay264_blind",
+    "operational/event_proposal_ssdlite",
+    "tests/unit/test_event_proposal_ssdlite.py",
+    "docs/sota_20261121/integrated_carry_concordance/RGB_BATCHED_TIMING_STATUS.md",
+    "docs/sota_20261121/integrated_carry_concordance/RGB_BATCHED_TIMING_PROTOCOL.md",
+    "operational/integrated_carry_concordance/rgb_batched_lower_bound.py",
+    "docs/sota_20261121/storage/EVIDENCE_20261129_RECOVERY.md",
+    "scripts/archive_evidence_20261129.py",
+)
+
 
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -182,8 +227,7 @@ def inventory(
     if not found_detector:
         raise FileNotFoundError(f"missing required detector P0 evidence root: {detector_p0}")
     rows.extend(
-        ("external/detector_p0", path.relative_to(detector_p0), path)
-        for path in found_detector
+        ("external/detector_p0", path.relative_to(detector_p0), path) for path in found_detector
     )
     found_event226 = files_under(event226_inputs)
     if not found_event226:
@@ -601,6 +645,7 @@ def main() -> int:
     parser.add_argument("--snapshot", default=datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"))
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--base-manifest", type=Path)
+    parser.add_argument("--repo-selection", choices=("followup", "campaign"), default="followup")
     parser.add_argument("--destination", type=Path)
     args = parser.parse_args()
     archive = args.archive.resolve()
@@ -616,7 +661,10 @@ def main() -> int:
         )
         print(path)
     elif args.command == "repo-snapshot":
-        print(archive_repo_snapshot(archive, args.snapshot))
+        sources = (
+            FOLLOWUP_REPO_SOURCES if args.repo_selection == "followup" else CAMPAIGN_REPO_SOURCES
+        )
+        print(archive_repo_snapshot(archive, args.snapshot, sources))
     elif args.command == "repo-increment":
         if args.base_manifest is None:
             raise ValueError("--base-manifest is required for repo-increment")
