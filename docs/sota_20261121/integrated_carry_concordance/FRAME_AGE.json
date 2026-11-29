@@ -1,0 +1,42 @@
+{
+  "scope": "Scored ticks only. Age from latest completed RGB exposure end to event acquisition cutoff, assuming immediate frame availability after exposure. This is a sensor age diagnostic, not computation or end-to-end latency.",
+  "media_sha256": "69ffedab74ea28b295fe3ec2c2c83c08716bc31c216bc2ec9971f8ca9644a314",
+  "calendars_in_input_order": [
+    {
+      "calendar_sha256": "1a0e10ca8d3d5ce02f7fb0d93d4f446f2f5a2b3d5ccf31a13bf595fcc1a2208d",
+      "ticks": 160,
+      "routes": 20,
+      "selected_frame_pairs_sha256": "c4212e34d6f4a79ddeb91acac14fc49934dbf45c3f7c29de0f0c699882916272",
+      "rgb_age_ms_min_p50_p95_max": [
+        80.009,
+        98.7865,
+        98.999,
+        98.999
+      ],
+      "rgb_pair_end_interval_ms_min_p50_p95_max": [
+        99.776,
+        100.001,
+        100.0204,
+        100.11
+      ]
+    },
+    {
+      "calendar_sha256": "742349fc7a8b50ba57f0fe73d6068422cbc2d038a163403c997fca6d0d573388",
+      "ticks": 160,
+      "routes": 20,
+      "selected_frame_pairs_sha256": "209fdd73b6a3f8b7093b68d573fd3e43f07142bda2880c031c2c4268c39b78e9",
+      "rgb_age_ms_min_p50_p95_max": [
+        80.009,
+        98.05,
+        98.999,
+        98.999
+      ],
+      "rgb_pair_end_interval_ms_min_p50_p95_max": [
+        99.902,
+        100.001,
+        100.02,
+        100.038
+      ]
+    }
+  ]
+}
