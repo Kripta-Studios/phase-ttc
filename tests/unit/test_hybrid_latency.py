@@ -27,4 +27,3 @@ def test_summary_uses_observed_end_to_end_samples() -> None:
     result = summarize(rows)
     assert result["archive_to_emission_ms"]["p95"] == 92.0
     assert result["inputs_ready_to_emission_ms"]["p95"] == 91.0
-

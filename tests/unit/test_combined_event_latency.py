@@ -32,4 +32,3 @@ def test_vectorized_fusion_preserves_reference_selection() -> None:
     ]
     expected = _proposal_arms([], frozen, candidate)["combined_event_ceiling"]
     assert combined_rows_vectorized(frozen, candidate) == expected
-
