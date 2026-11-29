@@ -1,0 +1,867 @@
+{
+  "schema": "phase_ttc_event_memory_timed_emitter_results_v1",
+  "status": "complete_exposed_development_no_selection",
+  "same_emitter_as_latency": true,
+  "objects": 226,
+  "arms": {
+    "dual_16_16": {
+      "objects": 226,
+      "localized": 181,
+      "valid_ttc": 171,
+      "proposals": 5110,
+      "errors": {
+        "denominator": 171,
+        "calibrated_signed": {
+          "point_seconds": -0.11800334118305845,
+          "ci95_seconds": [
+            -1.9071115036600497,
+            1.9955431880991579
+          ]
+        },
+        "calibrated_mae": {
+          "point_seconds": 4.320285807688981,
+          "ci95_seconds": [
+            3.426311429788789,
+            5.300154167062459
+          ]
+        },
+        "raw_signed": {
+          "point_seconds": -1.0836192052006342,
+          "ci95_seconds": [
+            -3.2673521491004647,
+            1.6332642821493495
+          ]
+        },
+        "raw_mae": {
+          "point_seconds": 6.735081862731188,
+          "ci95_seconds": [
+            5.276114112423944,
+            8.450791912455912
+          ]
+        },
+        "bootstrap": {
+          "unit": "whole_sequence",
+          "replicates": 10000,
+          "seed": 20261129
+        }
+      },
+      "persistent_false_tracks": {
+        "definition": "at_least_two_consecutive_scored_ticks_without_iou_0.5_match_to_annotated_ttc_reference; not proof that an emitted object is nonexistent",
+        "episodes": 959,
+        "maximum_episode_ticks": 8,
+        "episode_emissions": 3803,
+        "track_ids": 920,
+        "never_matched_track_ids": 849,
+        "unmatched_emissions": 4929,
+        "scored_ticks": 160,
+        "unmatched_emissions_per_tick": 30.80625
+      }
+    },
+    "carry_previous": {
+      "objects": 226,
+      "localized": 191,
+      "valid_ttc": 183,
+      "proposals": 5120,
+      "errors": {
+        "denominator": 183,
+        "calibrated_signed": {
+          "point_seconds": -0.3457592520011625,
+          "ci95_seconds": [
+            -2.2225261495000805,
+            1.9076638965416581
+          ]
+        },
+        "calibrated_mae": {
+          "point_seconds": 4.253519913158165,
+          "ci95_seconds": [
+            3.2513294557889925,
+            5.295874639662218
+          ]
+        },
+        "raw_signed": {
+          "point_seconds": -0.6054487061874474,
+          "ci95_seconds": [
+            -2.8452420263603777,
+            2.0950214793814803
+          ]
+        },
+        "raw_mae": {
+          "point_seconds": 6.06440456025319,
+          "ci95_seconds": [
+            4.7893344900637995,
+            7.372680043807511
+          ]
+        },
+        "bootstrap": {
+          "unit": "whole_sequence",
+          "replicates": 10000,
+          "seed": 20261129
+        }
+      },
+      "persistent_false_tracks": {
+        "definition": "at_least_two_consecutive_scored_ticks_without_iou_0.5_match_to_annotated_ttc_reference; not proof that an emitted object is nonexistent",
+        "episodes": 945,
+        "maximum_episode_ticks": 8,
+        "episode_emissions": 4654,
+        "track_ids": 901,
+        "never_matched_track_ids": 814,
+        "unmatched_emissions": 4929,
+        "scored_ticks": 160,
+        "unmatched_emissions_per_tick": 30.80625
+      }
+    },
+    "event_corrected_previous": {
+      "objects": 226,
+      "localized": 192,
+      "valid_ttc": 178,
+      "proposals": 5120,
+      "errors": {
+        "denominator": 178,
+        "calibrated_signed": {
+          "point_seconds": -0.4780342900484175,
+          "ci95_seconds": [
+            -2.3035971947880314,
+            1.7283281344312738
+          ]
+        },
+        "calibrated_mae": {
+          "point_seconds": 4.54614550045315,
+          "ci95_seconds": [
+            3.8004299290105354,
+            5.3568910881573455
+          ]
+        },
+        "raw_signed": {
+          "point_seconds": -1.723433154799225,
+          "ci95_seconds": [
+            -3.788157296429315,
+            0.6343534523125738
+          ]
+        },
+        "raw_mae": {
+          "point_seconds": 7.471604637592374,
+          "ci95_seconds": [
+            6.033085470562384,
+            8.982598396556117
+          ]
+        },
+        "bootstrap": {
+          "unit": "whole_sequence",
+          "replicates": 10000,
+          "seed": 20261129
+        }
+      },
+      "persistent_false_tracks": {
+        "definition": "at_least_two_consecutive_scored_ticks_without_iou_0.5_match_to_annotated_ttc_reference; not proof that an emitted object is nonexistent",
+        "episodes": 955,
+        "maximum_episode_ticks": 8,
+        "episode_emissions": 4691,
+        "track_ids": 901,
+        "never_matched_track_ids": 800,
+        "unmatched_emissions": 4928,
+        "scored_ticks": 160,
+        "unmatched_emissions_per_tick": 30.8
+      }
+    }
+  },
+  "comparisons_vs_dual_16_16": {
+    "carry_previous": {
+      "localization": {
+        "common": 175,
+        "gained": 16,
+        "lost": 6
+      },
+      "valid_ttc": {
+        "common": 159,
+        "gained": 24,
+        "lost": 12,
+        "paired_mae": {
+          "denominator": 159,
+          "candidate_mae_seconds": 4.128189050182057,
+          "baseline_mae_seconds": 4.185510885689513,
+          "delta_mae_seconds": -0.05732183550745605,
+          "delta_mae_ci95_seconds": [
+            -0.5549803721051394,
+            0.37937251383177534
+          ],
+          "bootstrap": {
+            "unit": "whole_sequence",
+            "replicates": 10000,
+            "seed": 20261129
+          }
+        }
+      }
+    },
+    "event_corrected_previous": {
+      "localization": {
+        "common": 175,
+        "gained": 17,
+        "lost": 6
+      },
+      "valid_ttc": {
+        "common": 155,
+        "gained": 23,
+        "lost": 16,
+        "paired_mae": {
+          "denominator": 155,
+          "candidate_mae_seconds": 4.463181844268898,
+          "baseline_mae_seconds": 4.290952419118181,
+          "delta_mae_seconds": 0.17222942515071657,
+          "delta_mae_ci95_seconds": [
+            -0.29093963217807706,
+            0.6173790859323388
+          ],
+          "bootstrap": {
+            "unit": "whole_sequence",
+            "replicates": 10000,
+            "seed": 20261129
+          }
+        }
+      }
+    }
+  },
+  "event_corrected_previous_vs_carry_previous": {
+    "localization": {
+      "common": 189,
+      "gained": 3,
+      "lost": 2
+    },
+    "valid_ttc": {
+      "common": 170,
+      "gained": 8,
+      "lost": 13,
+      "paired_mae": {
+        "denominator": 170,
+        "candidate_mae_seconds": 4.436823602982779,
+        "baseline_mae_seconds": 4.316498246163426,
+        "delta_mae_seconds": 0.12032535681935336,
+        "delta_mae_ci95_seconds": [
+          -0.3490129237918575,
+          0.6285012612897968
+        ],
+        "bootstrap": {
+          "unit": "whole_sequence",
+          "replicates": 10000,
+          "seed": 20261129
+        }
+      }
+    }
+  },
+  "latency": {
+    "per_replicate": {
+      "0": {
+        "dual_16_16": {
+          "measured_ticks": 160,
+          "archive_to_emission_ms": {
+            "p50": 49.21955,
+            "p95": 85.76822999999995,
+            "maximum": 119.2232
+          },
+          "inputs_ready_to_emission_ms": {
+            "p50": 8.1085,
+            "p95": 12.208389999999996,
+            "maximum": 13.3882
+          },
+          "stages_ms_diagnostic_only_not_additive": {
+            "dual_event_graph": {
+              "p50": 1.147,
+              "p95": 3.15089499999999
+            },
+            "event_hdf5_read": {
+              "p50": 40.3809,
+              "p95": 76.500695
+            },
+            "geometry_head": {
+              "p50": 1.2461000000000002,
+              "p95": 1.79425
+            },
+            "json_serialization": {
+              "p50": 0.18775,
+              "p95": 0.302205
+            },
+            "persistent_tracking": {
+              "p50": 2.9303999999999997,
+              "p95": 4.884225
+            },
+            "proposal_selection": {
+              "p50": 1.2719,
+              "p95": 2.1039999999999996
+            },
+            "shared_event_raster": {
+              "p50": 0.7643,
+              "p95": 1.2355549999999995
+            }
+          },
+          "cluster_bootstrap_p95_ci": {
+            "inputs_ready_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 11.376664999999992,
+              "high": 12.7297
+            },
+            "archive_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 69.59638999999994,
+              "high": 104.0567
+            }
+          }
+        },
+        "carry_previous": {
+          "measured_ticks": 160,
+          "archive_to_emission_ms": {
+            "p50": 20.28445,
+            "p95": 45.33254499999993,
+            "maximum": 70.3052
+          },
+          "inputs_ready_to_emission_ms": {
+            "p50": 6.41325,
+            "p95": 10.61291,
+            "maximum": 12.2747
+          },
+          "stages_ms_diagnostic_only_not_additive": {
+            "dual_event_graph": {
+              "p50": 1.1072000000000002,
+              "p95": 2.9761249999999984
+            },
+            "event_hdf5_read": {
+              "p50": 13.33325,
+              "p95": 35.674199999999985
+            },
+            "geometry_head": {
+              "p50": 0.9633,
+              "p95": 1.5169199999999996
+            },
+            "json_serialization": {
+              "p50": 0.14565,
+              "p95": 0.2232049999999998
+            },
+            "persistent_tracking": {
+              "p50": 1.92835,
+              "p95": 3.2613749999999984
+            },
+            "proposal_selection": {
+              "p50": 1.2923499999999999,
+              "p95": 2.192415
+            },
+            "shared_event_raster": {
+              "p50": 0.67725,
+              "p95": 1.2388099999999989
+            }
+          },
+          "cluster_bootstrap_p95_ci": {
+            "inputs_ready_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 8.720004999999999,
+              "high": 11.632
+            },
+            "archive_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 31.310494999999996,
+              "high": 58.7113
+            }
+          }
+        },
+        "event_corrected_previous": {
+          "measured_ticks": 160,
+          "archive_to_emission_ms": {
+            "p50": 23.0002,
+            "p95": 50.60100999999997,
+            "maximum": 69.1585
+          },
+          "inputs_ready_to_emission_ms": {
+            "p50": 9.50465,
+            "p95": 14.143899999999988,
+            "maximum": 16.3941
+          },
+          "stages_ms_diagnostic_only_not_additive": {
+            "dual_event_graph": {
+              "p50": 1.1364,
+              "p95": 3.4083449999999993
+            },
+            "event_hdf5_read": {
+              "p50": 13.58665,
+              "p95": 37.040979999999976
+            },
+            "geometry_head": {
+              "p50": 1.1012499999999998,
+              "p95": 1.6052199999999999
+            },
+            "json_serialization": {
+              "p50": 0.16360000000000002,
+              "p95": 0.24929999999999997
+            },
+            "persistent_tracking": {
+              "p50": 2.1454,
+              "p95": 3.291134999999999
+            },
+            "proposal_selection": {
+              "p50": 3.58155,
+              "p95": 5.588154999999999
+            },
+            "shared_event_raster": {
+              "p50": 0.7315,
+              "p95": 1.2745499999999998
+            }
+          },
+          "cluster_bootstrap_p95_ci": {
+            "inputs_ready_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 12.926174999999999,
+              "high": 15.5924
+            },
+            "archive_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 40.199545,
+              "high": 57.279
+            }
+          }
+        }
+      },
+      "1": {
+        "dual_16_16": {
+          "measured_ticks": 160,
+          "archive_to_emission_ms": {
+            "p50": 21.266849999999998,
+            "p95": 49.93573499999996,
+            "maximum": 61.0702
+          },
+          "inputs_ready_to_emission_ms": {
+            "p50": 7.3733,
+            "p95": 11.21638499999999,
+            "maximum": 14.1355
+          },
+          "stages_ms_diagnostic_only_not_additive": {
+            "dual_event_graph": {
+              "p50": 1.1314,
+              "p95": 3.306389999999995
+            },
+            "event_hdf5_read": {
+              "p50": 13.6388,
+              "p95": 38.66890499999994
+            },
+            "geometry_head": {
+              "p50": 1.0502,
+              "p95": 1.6298099999999998
+            },
+            "json_serialization": {
+              "p50": 0.1637,
+              "p95": 0.26152000000000003
+            },
+            "persistent_tracking": {
+              "p50": 2.64795,
+              "p95": 4.325374999999999
+            },
+            "proposal_selection": {
+              "p50": 1.1219,
+              "p95": 1.8137049999999997
+            },
+            "shared_event_raster": {
+              "p50": 0.7325999999999999,
+              "p95": 1.3328299999999995
+            }
+          },
+          "cluster_bootstrap_p95_ci": {
+            "inputs_ready_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 9.898749999999994,
+              "high": 12.2701
+            },
+            "archive_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 38.148064999999995,
+              "high": 57.3582
+            }
+          }
+        },
+        "carry_previous": {
+          "measured_ticks": 160,
+          "archive_to_emission_ms": {
+            "p50": 20.9972,
+            "p95": 42.017844999999994,
+            "maximum": 75.4865
+          },
+          "inputs_ready_to_emission_ms": {
+            "p50": 6.9428,
+            "p95": 9.97481,
+            "maximum": 11.9364
+          },
+          "stages_ms_diagnostic_only_not_additive": {
+            "dual_event_graph": {
+              "p50": 1.1113,
+              "p95": 3.2948699999999973
+            },
+            "event_hdf5_read": {
+              "p50": 13.1994,
+              "p95": 32.40908499999999
+            },
+            "geometry_head": {
+              "p50": 1.016,
+              "p95": 1.54991
+            },
+            "json_serialization": {
+              "p50": 0.1498,
+              "p95": 0.24231999999999998
+            },
+            "persistent_tracking": {
+              "p50": 2.0284,
+              "p95": 3.3743599999999985
+            },
+            "proposal_selection": {
+              "p50": 1.3676499999999998,
+              "p95": 2.227149999999999
+            },
+            "shared_event_raster": {
+              "p50": 0.7023999999999999,
+              "p95": 1.1859049999999987
+            }
+          },
+          "cluster_bootstrap_p95_ci": {
+            "inputs_ready_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 9.264604999999998,
+              "high": 11.0172
+            },
+            "archive_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 30.072264999999998,
+              "high": 55.9625
+            }
+          }
+        },
+        "event_corrected_previous": {
+          "measured_ticks": 160,
+          "archive_to_emission_ms": {
+            "p50": 25.67185,
+            "p95": 44.98144999999996,
+            "maximum": 57.498
+          },
+          "inputs_ready_to_emission_ms": {
+            "p50": 8.8086,
+            "p95": 13.255129999999994,
+            "maximum": 16.4936
+          },
+          "stages_ms_diagnostic_only_not_additive": {
+            "dual_event_graph": {
+              "p50": 1.0187,
+              "p95": 1.3173499999999998
+            },
+            "event_hdf5_read": {
+              "p50": 15.648900000000001,
+              "p95": 32.954924999999996
+            },
+            "geometry_head": {
+              "p50": 1.07585,
+              "p95": 1.6168099999999994
+            },
+            "json_serialization": {
+              "p50": 0.15685,
+              "p95": 0.24483
+            },
+            "persistent_tracking": {
+              "p50": 2.0799,
+              "p95": 3.4224099999999997
+            },
+            "proposal_selection": {
+              "p50": 3.4379999999999997,
+              "p95": 5.424224999999998
+            },
+            "shared_event_raster": {
+              "p50": 0.7461,
+              "p95": 1.2433149999999997
+            }
+          },
+          "cluster_bootstrap_p95_ci": {
+            "inputs_ready_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 12.499039999999997,
+              "high": 14.217599999999972
+            },
+            "archive_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 38.78689499999999,
+              "high": 49.087
+            }
+          }
+        }
+      },
+      "2": {
+        "dual_16_16": {
+          "measured_ticks": 160,
+          "archive_to_emission_ms": {
+            "p50": 23.4649,
+            "p95": 50.57620999999999,
+            "maximum": 69.7568
+          },
+          "inputs_ready_to_emission_ms": {
+            "p50": 7.9365000000000006,
+            "p95": 11.012609999999999,
+            "maximum": 14.8994
+          },
+          "stages_ms_diagnostic_only_not_additive": {
+            "dual_event_graph": {
+              "p50": 1.09945,
+              "p95": 3.038979999999997
+            },
+            "event_hdf5_read": {
+              "p50": 15.544599999999999,
+              "p95": 40.581055
+            },
+            "geometry_head": {
+              "p50": 1.16965,
+              "p95": 1.6587049999999997
+            },
+            "json_serialization": {
+              "p50": 0.18,
+              "p95": 0.258525
+            },
+            "persistent_tracking": {
+              "p50": 2.85055,
+              "p95": 4.408839999999999
+            },
+            "proposal_selection": {
+              "p50": 1.2422499999999999,
+              "p95": 2.017474999999999
+            },
+            "shared_event_raster": {
+              "p50": 0.75325,
+              "p95": 1.462409999999999
+            }
+          },
+          "cluster_bootstrap_p95_ci": {
+            "inputs_ready_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 10.2317,
+              "high": 11.798269999999988
+            },
+            "archive_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 36.611394999999995,
+              "high": 60.5493
+            }
+          }
+        },
+        "carry_previous": {
+          "measured_ticks": 160,
+          "archive_to_emission_ms": {
+            "p50": 22.87545,
+            "p95": 47.196424999999984,
+            "maximum": 61.4731
+          },
+          "inputs_ready_to_emission_ms": {
+            "p50": 7.6617,
+            "p95": 10.821594999999997,
+            "maximum": 12.9205
+          },
+          "stages_ms_diagnostic_only_not_additive": {
+            "dual_event_graph": {
+              "p50": 1.1309,
+              "p95": 3.5213249999999956
+            },
+            "event_hdf5_read": {
+              "p50": 15.0181,
+              "p95": 37.54325999999999
+            },
+            "geometry_head": {
+              "p50": 1.1715,
+              "p95": 1.7191899999999996
+            },
+            "json_serialization": {
+              "p50": 0.18015,
+              "p95": 0.2780099999999999
+            },
+            "persistent_tracking": {
+              "p50": 2.31635,
+              "p95": 3.5683849999999997
+            },
+            "proposal_selection": {
+              "p50": 1.5173,
+              "p95": 2.4826249999999996
+            },
+            "shared_event_raster": {
+              "p50": 0.72605,
+              "p95": 1.32435
+            }
+          },
+          "cluster_bootstrap_p95_ci": {
+            "inputs_ready_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 10.38514,
+              "high": 11.7595
+            },
+            "archive_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 36.33616499999996,
+              "high": 54.42052999999995
+            }
+          }
+        },
+        "event_corrected_previous": {
+          "measured_ticks": 160,
+          "archive_to_emission_ms": {
+            "p50": 24.7643,
+            "p95": 49.42371,
+            "maximum": 59.8739
+          },
+          "inputs_ready_to_emission_ms": {
+            "p50": 9.225349999999999,
+            "p95": 14.359564999999996,
+            "maximum": 17.8032
+          },
+          "stages_ms_diagnostic_only_not_additive": {
+            "dual_event_graph": {
+              "p50": 1.14175,
+              "p95": 3.2819449999999986
+            },
+            "event_hdf5_read": {
+              "p50": 14.51415,
+              "p95": 35.498729999999966
+            },
+            "geometry_head": {
+              "p50": 1.10375,
+              "p95": 1.747605
+            },
+            "json_serialization": {
+              "p50": 0.16820000000000002,
+              "p95": 0.27104
+            },
+            "persistent_tracking": {
+              "p50": 2.13725,
+              "p95": 3.62119
+            },
+            "proposal_selection": {
+              "p50": 3.5382,
+              "p95": 5.852339999999998
+            },
+            "shared_event_raster": {
+              "p50": 0.7435499999999999,
+              "p95": 1.2220999999999986
+            }
+          },
+          "cluster_bootstrap_p95_ci": {
+            "inputs_ready_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 13.340204999999996,
+              "high": 15.245874999999993
+            },
+            "archive_to_emission_ms": {
+              "seed": 7,
+              "draws": 10000,
+              "unit": "sequence",
+              "low": 39.166444999999996,
+              "high": 53.44292499999999
+            }
+          }
+        }
+      }
+    },
+    "across_replicates": {
+      "dual_16_16": {
+        "inputs_ready_to_emission_ms": {
+          "p95_points": [
+            12.208389999999996,
+            11.21638499999999,
+            11.012609999999999
+          ],
+          "median_p95": 11.21638499999999,
+          "minimum_p95": 11.012609999999999,
+          "maximum_p95": 12.208389999999996
+        },
+        "archive_to_emission_ms": {
+          "p95_points": [
+            85.76822999999995,
+            49.93573499999996,
+            50.57620999999999
+          ],
+          "median_p95": 50.57620999999999,
+          "minimum_p95": 49.93573499999996,
+          "maximum_p95": 85.76822999999995
+        }
+      },
+      "carry_previous": {
+        "inputs_ready_to_emission_ms": {
+          "p95_points": [
+            10.61291,
+            9.97481,
+            10.821594999999997
+          ],
+          "median_p95": 10.61291,
+          "minimum_p95": 9.97481,
+          "maximum_p95": 10.821594999999997
+        },
+        "archive_to_emission_ms": {
+          "p95_points": [
+            45.33254499999993,
+            42.017844999999994,
+            47.196424999999984
+          ],
+          "median_p95": 45.33254499999993,
+          "minimum_p95": 42.017844999999994,
+          "maximum_p95": 47.196424999999984
+        }
+      },
+      "event_corrected_previous": {
+        "inputs_ready_to_emission_ms": {
+          "p95_points": [
+            14.143899999999988,
+            13.255129999999994,
+            14.359564999999996
+          ],
+          "median_p95": 14.143899999999988,
+          "minimum_p95": 13.255129999999994,
+          "maximum_p95": 14.359564999999996
+        },
+        "archive_to_emission_ms": {
+          "p95_points": [
+            50.60100999999997,
+            44.98144999999996,
+            49.42371
+          ],
+          "median_p95": 49.42371,
+          "minimum_p95": 44.98144999999996,
+          "maximum_p95": 50.60100999999997
+        }
+      }
+    }
+  },
+  "lineage": {
+    "measurement_sha256": "9eaf05bae693f98f7ab5434586fea51806f47aa21a34bef321cb4b9f8c95befd",
+    "seal_sha256": "73ce9de20522789d565ec90950472be3842a8e637b75fbf05d9e15cc2e164108",
+    "scorer_sha256": "c27ccb24e8196f5fd2deb33b550c22f86ca679e334012e08712b98e43ca7f149",
+    "tokens_sha256": "1a0e10ca8d3d5ce02f7fb0d93d4f446f2f5a2b3d5ccf31a13bf595fcc1a2208d"
+  },
+  "references_opened_only_after_seal": true,
+  "claim_boundary": "dev20 development only; no Test12, reserved data, or cloud"
+}

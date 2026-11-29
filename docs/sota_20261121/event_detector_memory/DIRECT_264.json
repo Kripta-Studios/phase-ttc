@@ -1,0 +1,37 @@
+{
+  "baseline": "carry_previous",
+  "candidate": "event_corrected_previous",
+  "lineage": {
+    "prediction_was_sealed_before_reference_access": true,
+    "predictions_sha256": "2c8576bd841256a1fadaf511d7fc2b322c602e700b0287c5f8393143f9fc10de",
+    "scorer_sha256": "42011b211d8ec6523259327267fa2fffe2343c3684ac058e1c0758b2a4b9f77e",
+    "seal_sha256": "0755bf655a46fb5b5607e6c0de97e58e0af56531ee8792d26d5cb64df88dcbb4"
+  },
+  "localization": {
+    "common": 210,
+    "gained": 3,
+    "lost": 5
+  },
+  "panel": "264",
+  "schema": "phase_ttc_event_detector_memory_direct_comparison_v1",
+  "valid_ttc": {
+    "common": 194,
+    "gained": 9,
+    "lost": 13,
+    "paired_mae": {
+      "baseline_mae_seconds": 4.434054368789102,
+      "bootstrap": {
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "whole_sequence"
+      },
+      "candidate_mae_seconds": 4.417884524330842,
+      "delta_mae_ci95_seconds": [
+        -0.4267703722877019,
+        0.3695906222922804
+      ],
+      "delta_mae_seconds": -0.016169844458261234,
+      "denominator": 194
+    }
+  }
+}

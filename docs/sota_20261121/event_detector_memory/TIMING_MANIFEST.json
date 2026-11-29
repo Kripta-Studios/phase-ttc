@@ -1,0 +1,49 @@
+{
+  "schema": "phase_ttc_event_memory_timing_manifest_v1",
+  "created_date": "2026-11-29",
+  "git_head_at_runs": "15b08ac9e9bd0ae7a873dae66f4fd509ea726703",
+  "cloud_used": false,
+  "reserved_data_opened": false,
+  "artifacts": {
+    "measurement_226": {
+      "path": "docs/sota_20261121/event_detector_memory/TIMING_MEASUREMENT.json",
+      "sha256": "9eaf05bae693f98f7ab5434586fea51806f47aa21a34bef321cb4b9f8c95befd",
+      "bytes": 6726147
+    },
+    "seal_226": {
+      "path": "docs/sota_20261121/event_detector_memory/TIMING_MEASUREMENT.seal.json",
+      "sha256": "73ce9de20522789d565ec90950472be3842a8e637b75fbf05d9e15cc2e164108",
+      "bytes": 453
+    },
+    "results_226": {
+      "path": "docs/sota_20261121/event_detector_memory/TIMING_RESULTS_226.json",
+      "sha256": "d351bfc9ca7c066b39675f4814fdbd642975bc622cfd51aecd72f9f10b501637",
+      "bytes": 26273
+    },
+    "measurement_264": {
+      "path": "docs/sota_20261121/event_detector_memory/TIMING264_MEASUREMENT.json",
+      "sha256": "fb673bedc55eff244c3e01c3184604b91566b99961010b4348aec42808732450",
+      "bytes": 5922315
+    },
+    "seal_264": {
+      "path": "docs/sota_20261121/event_detector_memory/TIMING264_MEASUREMENT.seal.json",
+      "sha256": "18661c34d3c87c54a444531437dec103cf69bdf6107c925955bee977d83c62c1",
+      "bytes": 462
+    },
+    "results_264": {
+      "path": "docs/sota_20261121/event_detector_memory/TIMING264_RESULTS.json",
+      "sha256": "744f37a2b9da08685234d6b2455cab2e1f79908cec87590f0c7d19013c81546d",
+      "bytes": 12541
+    }
+  },
+  "code": {
+    "runner_226_sha256": "a4ae10a47329b182ee6f0c30d0919a63858ff99aa768e12e12ebaf287e51455a",
+    "scorer_226_sha256": "c27ccb24e8196f5fd2deb33b550c22f86ca679e334012e08712b98e43ca7f149",
+    "runner_264_sha256": "1886371b5c82af741ce742a0f0c31c5d40fae3be264345cf4a7d2f7a0f80214e",
+    "scorer_264_sha256": "33a774b9b8dcbe7e4a1f5a51012969f5951f9c73ca70d6e28cafd1f447f371a4"
+  },
+  "weights": {
+    "frozen_sha256": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec",
+    "candidate_sha256": "b82556eb2de631f4f0d02f6c8faefc0aa2a210685c5515a51f3e57fad74d5a83"
+  }
+}

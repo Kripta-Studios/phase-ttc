@@ -1,0 +1,151 @@
+{
+  "predictions_sha256": "fb673bedc55eff244c3e01c3184604b91566b99961010b4348aec42808732450",
+  "unit": "whole route",
+  "seed": 20261129,
+  "replicates": 10000,
+  "observations": 264,
+  "routes": [
+    "2Y46OkK3ff",
+    "5ilM1PX2vz",
+    "6WCDpro5rE",
+    "6h5yRW2LGc",
+    "8SdieOgbva",
+    "9ITOs4twfk",
+    "ClXqVoZOFu",
+    "CzyQ8HKP6X",
+    "DGqicHUGWb",
+    "EllUE6bwVp",
+    "EuFGqTcqIz",
+    "GjMYZjmSQb",
+    "JaGC4Q9pgU",
+    "L36QTEoVkB",
+    "OYgB6RGWcq",
+    "Po6ePjWYAz",
+    "nRcwUlHyAd",
+    "qGsgzl4Q8B",
+    "vWp9XNYQ9V",
+    "xkiVthsGwf"
+  ],
+  "denominators": [
+    8,
+    16,
+    20,
+    16,
+    8,
+    23,
+    16,
+    8,
+    9,
+    14,
+    14,
+    16,
+    16,
+    8,
+    15,
+    8,
+    9,
+    24,
+    8,
+    8
+  ],
+  "valid": {
+    "dual_16_16": [
+      7,
+      9,
+      13,
+      6,
+      2,
+      16,
+      15,
+      2,
+      5,
+      12,
+      5,
+      8,
+      12,
+      7,
+      15,
+      8,
+      7,
+      15,
+      7,
+      8
+    ],
+    "carry_previous": [
+      8,
+      9,
+      17,
+      7,
+      2,
+      19,
+      15,
+      5,
+      4,
+      13,
+      10,
+      11,
+      14,
+      8,
+      15,
+      8,
+      9,
+      18,
+      8,
+      8
+    ],
+    "event_corrected_previous": [
+      8,
+      9,
+      15,
+      8,
+      2,
+      18,
+      15,
+      3,
+      4,
+      12,
+      10,
+      14,
+      14,
+      8,
+      15,
+      8,
+      9,
+      17,
+      7,
+      7
+    ]
+  },
+  "contrasts": {
+    "carry_previous_minus_dual_16_16": {
+      "delta_percentage_points": 10.984848484848484,
+      "ci95_percentage_points": [
+        6.437768240343348,
+        15.73435171385991
+      ],
+      "routes_gain": 13,
+      "routes_loss": 1,
+      "routes_tied": 6
+    },
+    "event_corrected_previous_minus_dual_16_16": {
+      "delta_percentage_points": 9.090909090909092,
+      "ci95_percentage_points": [
+        3.9855072463768115,
+        14.909170653907495
+      ],
+      "routes_gain": 11,
+      "routes_loss": 2,
+      "routes_tied": 7
+    },
+    "event_corrected_previous_minus_carry_previous": {
+      "delta_percentage_points": -1.893939393939394,
+      "ci95_percentage_points": [
+        -5.179282868525896,
+        1.7669410821241487
+      ],
+      "routes_gain": 2,
+      "routes_loss": 7,
+      "routes_tied": 11
+    }
+  }
+}
