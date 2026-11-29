@@ -1,0 +1,12 @@
+{
+  "schema": "phase_ttc_dev32_natural_executed_code_lineage_v1",
+  "status": "POST_SCORE_EXECUTED_CODE_IDENTITY_NOT_A_PRE_V_TIME_SEAL",
+  "panel_sha256": "3b6a09eb8753d3ab9b21254ee0d6094396412c08a2f68d11739711d4dea81202",
+  "protocol_sha256": "75b8113f2972c0e6fb4b94265b44a02e613bd2510c108a7c05050f6c042c4f9e",
+  "label_free_census_sha256": "9545139c57192255e0bbb193bef8284482f19e6620dc8d9ece7fe501473e9241",
+  "runner_sha256": "e2106031007dc9bdb82dbd36d17e4e3959b85263b0c1455180ad370c13f32f6e",
+  "scorer_sha256": "214cd09a5491c4622de011be3ae992f878207806464d713562e8c66e63d58062",
+  "aggregator_sha256": "840280f60fb7ba19b43989952b4e6a58b619b6ed02d50963ee239566dad5ffc9",
+  "amendment": "POST_SCORE_LINEAGE_AMENDMENT.json",
+  "purpose": "Replay-time self-hash checks for the code that produced the archived scored and aggregate artifacts."
+}

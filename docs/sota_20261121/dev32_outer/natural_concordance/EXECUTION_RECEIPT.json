@@ -1,0 +1,73 @@
+{
+  "schema": "phase_ttc_dev32_natural_concordance_execution_receipt_v1",
+  "status": "COMPLETE_GATE_PASS",
+  "git_commit_at_execution": "7ca5b497858cd3ecb06afb8c5b12b53dabd78cb3",
+  "environment": {
+    "python": "3.11.15",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "seed": 7,
+    "bitwise_refit_determinism_claimed": false
+  },
+  "pre_v_declared_seals": {
+    "panel_sha256": "3b6a09eb8753d3ab9b21254ee0d6094396412c08a2f68d11739711d4dea81202",
+    "protocol_sha256": "75b8113f2972c0e6fb4b94265b44a02e613bd2510c108a7c05050f6c042c4f9e",
+    "census_sha256": "9545139c57192255e0bbb193bef8284482f19e6620dc8d9ece7fe501473e9241",
+    "producer_recipe_sha256": "9ffb221ebe540ee5fe0013d69be07012954f008ffdd988a15acc2b2d2106f0aa",
+    "boost_protocol_sha256": "7f42ee800f29a35fb15699bd5e864a8f86dd5c07eb70e8d4f59f9c9688db7dd0",
+    "teacher_receipt_sha256": "78cc840b4ce0511e43cf091ec2fd8d8b0f8a4f6ce0be3cddfc189a740dd91110",
+    "runner_sha256": "e2106031007dc9bdb82dbd36d17e4e3959b85263b0c1455180ad370c13f32f6e",
+    "scorer_sha256": "39cd535613f5ede1e76c32c84ebaf902f42ce2834afb9eb8d79d265f7ea6cef9",
+    "aggregator_sha256": "e53a3addb13fb7667ec90c05a9b14262ee2366a394d193efd4a50e1fba208efa"
+  },
+  "executed_final_code": {
+    "runner_sha256": "e2106031007dc9bdb82dbd36d17e4e3959b85263b0c1455180ad370c13f32f6e",
+    "scorer_sha256": "214cd09a5491c4622de011be3ae992f878207806464d713562e8c66e63d58062",
+    "aggregator_sha256": "840280f60fb7ba19b43989952b4e6a58b619b6ed02d50963ee239566dad5ffc9",
+    "lineage_amendment": "POST_SCORE_LINEAGE_AMENDMENT.json"
+  },
+  "folds": {
+    "0": {
+      "checkpoint_sha256": "591857c5aaf93422f575aa0af61da5eb64bd2e41ed79b42b8444df1224cd3162",
+      "blind_sha256": "f692165f1c18578421f755bb31fdaa9ca649e85a0fdc9a965e5f7eeabae9eb84",
+      "scored_sha256": "e7848d4cc224f8daa6d00258432ea1e5c8dbc733b9ebf4c1d93b88cab53fdbec"
+    },
+    "1": {
+      "checkpoint_sha256": "886417d91b1861fae183e5a35c8f2f28d136569701fc5f0b9c0b525bae1ee91e",
+      "blind_sha256": "3954a2f64a7445fa168452b1624bf41b5379554e96c403c2765d1be0b89a9802",
+      "scored_sha256": "7baeb56ca9935bab317f09305bb45681a501a5d3ab578cba81d74ca757c78c59"
+    },
+    "2": {
+      "checkpoint_sha256": "b2c5b1726e99a861fc44ab8d50168c4ace12ad9c598c0677c5a1496fe5cd41a6",
+      "blind_sha256": "34a66cf6cf5d4f8047048819a1f949a984234394e6c6e4ba8830646c4d747a3a",
+      "scored_sha256": "8ba708d988013f7ee7dd95b8d92eea299d8843eaf6462a416610813a84852be0"
+    },
+    "3": {
+      "checkpoint_sha256": "a3a5eac62d7e24f99e52c55d372e654db6659294eba7e633cfad3194e851074e",
+      "blind_sha256": "f7f07c7358a586eafbf106dbea083b627425f75ee5cb1aa03f086272c08f2d05",
+      "scored_sha256": "a09b91dbba097f7f48c6c1d2e17fa3cedcb44e8d4f03f03468a4c640845d7c79"
+    },
+    "4": {
+      "checkpoint_sha256": "230fec5f5b2d6d0a8370517707fece6d44bb0c50a912c7b032cf34573d2f9cdf",
+      "blind_sha256": "0f753602cd34c07a0d4e1a3680f7f51a20f56138ae196acc18e727e029f312a2",
+      "scored_sha256": "538e89fb97e8fad8bc2345cf31fc760fdf30f1f715d53062910a01b3aca43891"
+    }
+  },
+  "aggregate": {
+    "oof_predictions_sha256": "127a433af58b24900cf341ca30dce20cb6a30099510ad2953edac333c82714a7",
+    "sequence_bootstrap_sha256": "ad2e556e876328710820e9ae082b1161b8d3dfefa02c575b9d77e2160eecedce",
+    "summary_sha256": "47233ac7079f50f8ca8ea536312e58653b0485f63b7d9e69139be204c15078e1"
+  },
+  "integrity": {
+    "five_blinds_verified_before_any_v_target_access": true,
+    "panel_sha256_before_equals_after_all_folds": true,
+    "predicate_pushdown": true,
+    "test12_or_reserve_access": false,
+    "rows": 1280,
+    "sequences": 32,
+    "failed_rows": 0,
+    "external_immutable_time_attestation": false,
+    "independent_numeric_replay": true
+  }
+}

@@ -188,7 +188,8 @@ def _infer_records(
 def run(args: argparse.Namespace) -> dict[str, Any]:
     began = time.perf_counter()
     panel_sha_before = _sha256(args.panel)
-    if panel_sha_before != PINNED_PANEL_SHA256:
+    expected_panel_sha256 = getattr(args, "expected_panel_sha256", None) or PINNED_PANEL_SHA256
+    if panel_sha_before != expected_panel_sha256:
         raise RuntimeError("panel differs from pinned pre-output identity")
     frozen = json.loads(args.panel.read_text(encoding="utf-8"))["folds"][str(args.fold)]
     allowed = [token for role in ("P", "H", "V") for token in frozen[role]["tokens"]]
@@ -358,13 +359,30 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         boost_cfg = json.loads(args.boost_protocol.read_text(encoding="utf-8"))["candidate"]
         boost_truth = np.concatenate((roles["P"].target_ttc.to_numpy(np.float64), h_truth))
         boost_geometry = np.concatenate((geometry["P"], geometry["H"]), axis=0)
-        boost = fit_boost(
-            boost_geometry, boost_truth, band_mass(boost_truth), boost_cfg
-        ).predict_ttc(geometry["V"])
+        boost_model = fit_boost(boost_geometry, boost_truth, band_mass(boost_truth), boost_cfg)
+        boost = boost_model.predict_ttc(geometry["V"])
         activated = agreement_mask(control, boost, 2.0)
         candidate = np.where(activated, phase_blend(control, boost), control)
         # Persist and hash the target-free V outputs before labels become available.
         args.output_dir.mkdir(parents=True, exist_ok=False)
+        checkpoint = args.output_dir / "CHECKPOINT.pt"
+        torch.save(
+            {
+                "schema": "phase_ttc_dev32_mixed_fold_checkpoint_v1",
+                "fold": args.fold,
+                "panel_sha256": panel_sha_before,
+                "producer": {name: model.state_dict() for name, model in models.items()},
+                "pair": pair_model.state_dict(),
+                "context": ctx.state_dict(),
+                "head": head.state_dict,
+                "normalization_mean": mean,
+                "normalization_scale": scale,
+                "boost_estimator": boost_model.estimator,
+                "boost_recipe": boost_cfg,
+            },
+            checkpoint,
+        )
+        checkpoint_sha256 = _sha256(checkpoint)
         blind_predictions = args.output_dir / "BLIND_PREDICTIONS.npz"
         np.savez_compressed(
             blind_predictions,
@@ -381,6 +399,31 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 archive["sample_token"], roles["V"].sample_token.to_numpy(str)
             ):
                 raise RuntimeError("blind prediction read-back failed before V opening")
+        if args.predict_only:
+            result = {
+                "schema": "phase_ttc_dev32_mixed_fold_blind_v1",
+                "status": "BLIND_COMPLETE",
+                "fold": args.fold,
+                "rows_per_role": {role: len(frame) for role, frame in roles.items()},
+                "history_lengths": {role: sorted(set(map(len, histories[role]))) for role in roles},
+                "stages": stages,
+                "activation_rows": int(activated.sum()),
+                "blind_predictions_sha256": blind_sha256,
+                "checkpoint_sha256": checkpoint_sha256,
+                "seconds": time.perf_counter() - began,
+                "panel_sha256_before": panel_sha_before,
+                "panel_sha256_after": _sha256(args.panel),
+                "parquet_pushdown": True,
+                "v_targets_loaded_after_prediction": False,
+                "v_targets_loaded": False,
+                "boost_fit_roles": ["P", "H"],
+            }
+            (args.output_dir / "BLIND_RESULTS.json").write_text(
+                json.dumps(json_safe(result), indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            print(json.dumps(result, indent=2, default=str))
+            return result
         # V labels are loaded only after every prediction is physically frozen.
         v_targets = _load_targets(args.role_rows, frozen["V"]["tokens"])
         truth = roles["V"].sample_token.astype(str).map(v_targets).to_numpy(np.float64)
@@ -398,7 +441,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "schema": "phase_ttc_dev32_mixed_fold_v1",
             "status": "COMPLETE",
             "fold": args.fold,
-            "rows_per_role": 256,
+            "rows_per_role": {role: len(frame) for role, frame in roles.items()},
             "history_lengths": {role: sorted(set(map(len, histories[role]))) for role in roles},
             "stages": stages,
             "activation_rows": int(activated.sum()),
@@ -408,6 +451,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             },
             "predictions_sha256": _sha256(predictions),
             "blind_predictions_sha256": blind_sha256,
+            "checkpoint_sha256": checkpoint_sha256,
             "seconds": time.perf_counter() - began,
             "panel_sha256_before": panel_sha_before,
             "panel_sha256_after": _sha256(args.panel),
@@ -435,6 +479,8 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--output-dir", type=Path, required=True)
     p.add_argument("--fold", type=int, required=True)
     p.add_argument("--device", type=torch.device, default=torch.device("cuda"))
+    p.add_argument("--expected-panel-sha256")
+    p.add_argument("--predict-only", action="store_true")
     return p
 
 

@@ -1,0 +1,29 @@
+{
+  "schema": "phase_ttc_dev32_natural_concordance_protocol_v1",
+  "status": "FROZEN_BEFORE_FIT_OR_V_LABEL_ACCESS",
+  "frozen_at": "2026-11-29",
+  "question": "Does the already-frozen concordance rule improve its unchanged control when V follows the natural T2/T3 and causal-history distribution?",
+  "training": "Regenerate the identical reduced mixed-clean P/H fit independently in each of five strict sequence folds; only V sampling changes.",
+  "sampling": "Copy P/H tokens from FIVEFOLD_MIXED_PANEL. Within every held-out V sequence, allocate a near-equal quota and sample systematically over ordered query time. Do not condition selection on target, T2/T3, history length, prediction, or score.",
+  "rows_per_v_fold": 256,
+  "folds": 5,
+  "seed": 7,
+  "v_sampling_seed": 20261129,
+  "rule": {
+    "same_sign": true,
+    "maximum_magnitude_ratio": 2.0,
+    "on_agreement": "official-phase blend 0.75 control plus 0.25 clean boost",
+    "otherwise": "unchanged control"
+  },
+  "primary": "Overall MiD agreement minus control on concatenated strict OOF V predictions",
+  "secondary": "MAE seconds agreement minus control",
+  "uncertainty": "10,000 paired whole-sequence bootstrap draws, seed 20261129",
+  "preexisting_joint_gate": "MiD paired bootstrap95 upper endpoint < -0.5; MAE paired bootstrap95 upper endpoint <= 0; identical coverage; zero excess failures or invalid MiD",
+  "required_analyses": [
+    "per-fold and per-sequence heterogeneity",
+    "leave-one-sequence-out contribution to pooled MiD and MAE deltas"
+  ],
+  "label_access": "P and H labels only for fitting; all V predictions and checkpoints must be sealed and read back before V truth is loaded.",
+  "data_access": "Exact parquet predicate pushdown by frozen tokens. Test12 and the eight historical reserve sequences are outside scope.",
+  "adaptation_forbidden": "No threshold, weight, recipe, panel, fold, or analysis change after any V label or score is observed."
+}

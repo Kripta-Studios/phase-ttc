@@ -1,0 +1,29 @@
+{
+  "schema": "phase_ttc_dev32_natural_aggregate_replay_receipt_v1",
+  "status": "EXACT_REPLAY_PASS",
+  "lineage": "EXECUTED_CODE_LINEAGE.json",
+  "output_dir": "tmp/natural_concordance_replay_20261129",
+  "inputs": "five local scored fold archives plus repository panel, protocol and label-free census",
+  "e_drive_or_target_access": false,
+  "exact_fields_compared": [
+    "status",
+    "rows",
+    "sequences",
+    "control",
+    "agreement",
+    "paired deltas",
+    "primary bootstrap",
+    "census-standardized analyses",
+    "per-fold",
+    "per-sequence",
+    "heterogeneity",
+    "leave-one-sequence-out",
+    "gates"
+  ],
+  "artifacts": {
+    "OOF_PREDICTIONS.npz": "127a433af58b24900cf341ca30dce20cb6a30099510ad2953edac333c82714a7",
+    "SEQUENCE_BOOTSTRAP.npz": "ad2e556e876328710820e9ae082b1161b8d3dfefa02c575b9d77e2160eecedce",
+    "SUMMARY.json": "47233ac7079f50f8ca8ea536312e58653b0485f63b7d9e69139be204c15078e1"
+  },
+  "byte_identity_with_archived_aggregate": true
+}

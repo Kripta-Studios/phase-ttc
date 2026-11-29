@@ -1,0 +1,39 @@
+{
+  "schema": "phase_ttc_dev32_natural_post_score_lineage_amendment_v1",
+  "status": "DISCLOSED_LINEAGE_CHRONOLOGY_LIMITATION",
+  "pre_v_declared_hashes_restored": {
+    "runner_sha256": "e2106031007dc9bdb82dbd36d17e4e3959b85263b0c1455180ad370c13f32f6e",
+    "scorer_sha256": "39cd535613f5ede1e76c32c84ebaf902f42ce2834afb9eb8d79d265f7ea6cef9",
+    "aggregator_sha256": "e53a3addb13fb7667ec90c05a9b14262ee2366a394d193efd4a50e1fba208efa"
+  },
+  "executed_final_hashes": {
+    "runner_sha256": "e2106031007dc9bdb82dbd36d17e4e3959b85263b0c1455180ad370c13f32f6e",
+    "scorer_sha256": "214cd09a5491c4622de011be3ae992f878207806464d713562e8c66e63d58062",
+    "aggregator_sha256": "840280f60fb7ba19b43989952b4e6a58b619b6ed02d50963ee239566dad5ffc9"
+  },
+  "changes": [
+    {
+      "component": "score_natural.py",
+      "content": "Added self-hash and panel-hash checks against lineage, plus Ruff-only line wrapping.",
+      "scientific_effect": "No target selection, prediction, metric, bootstrap, or gate formula changed."
+    },
+    {
+      "component": "aggregate_natural.py",
+      "content": "Added lineage guards and Ruff-only wrapping; after scoring, removed a duplicate sequence_id keyword that prevented NPZ persistence.",
+      "scientific_effect": "No prediction, target, metric, bootstrap, or gate formula changed."
+    }
+  ],
+  "independent_replay": {
+    "status": "PASS",
+    "scope": "Independent read-only recomputation from the five scored archives reproduced pooled MiD, MAE, route bootstrap intervals, invalid counts and the joint gate.",
+    "overall_mid_control": 292.7173130734193,
+    "overall_mid_agreement": 289.0931083953947,
+    "delta_mid": -3.6242046780245687,
+    "delta_mid_ci95": [-5.602505742916047, -1.6595803689273982],
+    "delta_mae_s": -0.06925278433295468,
+    "delta_mae_ci95": [-0.10218677736364794, -0.04079501788033932],
+    "joint_gate": true
+  },
+  "temporal_evidence_limitation": "The restored PRE_FIT_LINEAGE file has no external immutable timestamp or transparency-log proof. Repository mtimes and this amendment document chronology but are not an external time attestation.",
+  "interpretation": "The numerical result is an exposed, independently reproduced development result. The current scorer/aggregator hashes must not be described as the original immutable pre-V seal."
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "phase_ttc_dev32_natural_post_score_mechanical_correction_v1",
+  "status": "RECORDED_BEFORE_SUCCESSFUL_AGGREGATE_RETRY",
+  "stage": "persistence after all metrics had been computed in process but before any summary was written or printed",
+  "failure": "numpy.savez_compressed received sequence_id both explicitly and through the already-verified scored values mapping",
+  "correction": "Remove only the redundant explicit sequence_id keyword; retain fold_id and the unchanged scored values mapping.",
+  "forbidden_changes_confirmed": [
+    "no panel change",
+    "no prediction change",
+    "no target change",
+    "no metric or bootstrap formula change",
+    "no gate change"
+  ]
+}

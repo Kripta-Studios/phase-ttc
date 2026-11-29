@@ -1,0 +1,20 @@
+{
+  "schema": "phase_ttc_dev32_natural_concordance_analysis_addendum_v1",
+  "status": "FROZEN_AFTER_ABORTED_P_ONLY_FIT_AND_BEFORE_ANY_V_LABEL_OR_METRIC_ACCESS",
+  "frozen_at": "2026-11-29",
+  "reason": "The primary panel is route-balanced rather than self-weighting for all 69,448 dev32 queries.",
+  "primary_unchanged": "Unweighted concatenated 1,280-row route-balanced panel and whole-route bootstrap specified in PROTOCOL.json.",
+  "secondary_query_census_standardization": {
+    "weight": "For sampled row i in sequence s, N_s/n_s, where N_s is the label-free dev32 metadata census and n_s is the frozen panel count.",
+    "estimands": ["Overall MiD agreement-control", "MAE agreement-control"],
+    "uncertainty": "10,000 paired whole-route bootstrap draws with seed 20261129, retaining census weights.",
+    "interpretation": "Descriptive standardization to the query census; not an exact 69,448-row inference."
+  },
+  "secondary_t2_t3_calibration": {
+    "target_t2_fraction": 0.04527,
+    "method": "Within census-standardized rows, multiply T2 and T3 weights by constants that attain the target fraction while preserving relative sequence census weights.",
+    "support_rule": "Compute only if both T2 and T3 occur in every required comparison support; otherwise report unsupported without imputation.",
+    "estimands": ["Overall MiD agreement-control", "MAE agreement-control"]
+  },
+  "forbidden": "No change to panel, model, concordance rule, primary gate, or fit based on either secondary analysis."
+}

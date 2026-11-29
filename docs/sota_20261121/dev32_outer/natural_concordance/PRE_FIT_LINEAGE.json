@@ -1,0 +1,27 @@
+{
+  "schema": "phase_ttc_dev32_natural_concordance_pre_fit_lineage_v1",
+  "status": "SEALED_BEFORE_VALID_FOLD_FITS",
+  "panel_sha256": "3b6a09eb8753d3ab9b21254ee0d6094396412c08a2f68d11739711d4dea81202",
+  "protocol_sha256": "75b8113f2972c0e6fb4b94265b44a02e613bd2510c108a7c05050f6c042c4f9e",
+  "analysis_addendum_sha256": "af74f2aceaf7a3b39c913337fe13f02013d8eb2ebef0c8b7d6fca2569c330a1e",
+  "runner_sha256": "e2106031007dc9bdb82dbd36d17e4e3959b85263b0c1455180ad370c13f32f6e",
+  "scorer_sha256": "39cd535613f5ede1e76c32c84ebaf902f42ce2834afb9eb8d79d265f7ea6cef9",
+  "aggregator_sha256": "e53a3addb13fb7667ec90c05a9b14262ee2366a394d193efd4a50e1fba208efa",
+  "label_free_census_sha256": "9545139c57192255e0bbb193bef8284482f19e6620dc8d9ece7fe501473e9241",
+  "producer_recipe_sha256": "9ffb221ebe540ee5fe0013d69be07012954f008ffdd988a15acc2b2d2106f0aa",
+  "boost_protocol_sha256": "7f42ee800f29a35fb15699bd5e864a8f86dd5c07eb70e8d4f59f9c9688db7dd0",
+  "teacher_receipt_sha256": "78cc840b4ce0511e43cf091ec2fd8d8b0f8a4f6ce0be3cddfc189a740dd91110",
+  "git_commit": "7ca5b497858cd3ecb06afb8c5b12b53dabd78cb3",
+  "seed": 7,
+  "python": "3.11.15",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "determinism": "same seed and recipe as mixed-clean; CUDA bitwise determinism is not claimed; saved checkpoint and prediction hashes identify this execution",
+  "scoring_boundary": "all five BLIND_RESULTS, BLIND_PREDICTIONS and CHECKPOINT hashes must verify before the scorer opens any V target",
+  "aborted_attempts": [
+    "fold0 was interrupted during P-only computation before output directory creation and before V target or metric access because the checkpoint schema initially omitted the boost estimator; it is excluded",
+    "fold0 reached checkpoint construction but failed before output directory creation and before V target or metric access because the boost prediction array shadowed the estimator variable; it is excluded"
+  ],
+  "valid_output_template": "artifacts/dev32_outer/natural_concordance_fold{fold}_256"
+}
