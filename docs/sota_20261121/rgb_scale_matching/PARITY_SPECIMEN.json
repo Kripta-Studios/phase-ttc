@@ -1,0 +1,40 @@
+{
+  "array_exact_equality": {
+    "boxes_in_crop_xyxy": true,
+    "requested_roi_xyxy": true,
+    "rgb_uint8": true,
+    "roi_xyxy": true,
+    "sensor_frame_times_us": true
+  },
+  "backend": "measure_cached_batch_PyTorch",
+  "cached_measurement": {
+    "anchor_us": 1584600000,
+    "box_alpha": 0.9900163412094116,
+    "dt_s": 0.200003,
+    "geometry_valid": true,
+    "margin": 0.03897982835769653,
+    "photo_alpha": 1.0109479249565352,
+    "photo_valid": true,
+    "roi_retained": 0.999995375187883,
+    "score": 0.8146182298660278
+  },
+  "classification": "protocol implementation correction; not model selection, promotion, tuning, or a new hypothesis",
+  "correction_protocol_sha256": "5f8dcb532d3ba2216a0389db091df34a9f101e1eaccea820df6d95c054e68216",
+  "measurement_exact_equality": true,
+  "prepared_shard": "E:\\E_JEPA_TTC_RGB_PORT\\prepared\\P\\T3\\shard_00000.npz",
+  "raw_measurement": {
+    "anchor_us": 1584600000,
+    "box_alpha": 0.9900163412094116,
+    "dt_s": 0.200003,
+    "geometry_valid": true,
+    "margin": 0.03897982835769653,
+    "photo_alpha": 1.0109479249565352,
+    "photo_valid": true,
+    "roi_retained": 0.999995375187883,
+    "score": 0.8146182298660278
+  },
+  "sample_token": "2Y46OkK3ff_000001_1584600000",
+  "schema": "phase_rgb_scale_matching_real_parity_specimen_v1",
+  "sequence_id": "2Y46OkK3ff",
+  "status": "PASS"
+}

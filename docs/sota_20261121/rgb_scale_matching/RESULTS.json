@@ -1,9 +1,17 @@
 {
   "claim_boundary": "exploratory dev32 OOF comparison on an already exposed cohort; not independent confirmation or benchmark SOTA",
+  "correction": {
+    "classification": "protocol implementation correction; not model selection, promotion, tuning, or a new hypothesis",
+    "control_trace_audit_sha256": "194e63d94b8454455295ddb34f44f4f13b96ef8cff60cf33eb1199e1d3c1cbb1",
+    "correction_protocol_sha256": "5f8dcb532d3ba2216a0389db091df34a9f101e1eaccea820df6d95c054e68216",
+    "full_feature_rebuild": true,
+    "schema": "phase_rgb_scale_matching_implementation_parity_correction_v1",
+    "uniform_backend": "measure_cached_batch_PyTorch_after_decode_query_128px"
+  },
   "diagnostics": {
     "BOX_MS": {
-      "mae_seconds": 2.10089775358198,
-      "median_absolute_error_seconds": 0.6608036917218092,
+      "mae_seconds": 2.1003724049963886,
+      "median_absolute_error_seconds": 0.6618692615100645,
       "sequence_macro": {
         "per_sequence": {
           "2JkLL5W891": {
@@ -12,38 +20,38 @@
                 "count": 343,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 69.01953750058826,
-                "rte_pct": 21.92915625993196
+                "mid": 69.57788797547727,
+                "rte_pct": 21.799983405349316
               },
               "large": {
                 "count": 323,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 42.59497238400485,
-                "rte_pct": 55.84396614572471
+                "mid": 42.81172825510484,
+                "rte_pct": 56.55225316851876
               },
               "negative": {
                 "count": 576,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 35.55235730267372,
-                "rte_pct": 42.04138059017469
+                "mid": 35.41186235898903,
+                "rte_pct": 42.03525501250722
               },
               "small": {
                 "count": 704,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 40.99856816571943,
-                "rte_pct": 32.10561777901581
+                "mid": 41.16144704756157,
+                "rte_pct": 32.23608775592604
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1946,
-            "paper_MiD_overall": 54.62407216867781,
+            "paper_MiD_overall": 54.95973716341649,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 30.384798137260663
+            "weighted_RTE_pct": 30.429568847555068
           },
           "2Y46OkK3ff": {
             "bins": {
@@ -51,38 +59,38 @@
                 "count": 273,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 74.282604310634,
-                "rte_pct": 27.110158397745913
+                "mid": 75.1391134193994,
+                "rte_pct": 28.355995309737875
               },
               "large": {
                 "count": 673,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 37.065008361119396,
-                "rte_pct": 41.63705761598026
+                "mid": 36.83111214866817,
+                "rte_pct": 42.166932951841176
               },
               "negative": {
                 "count": 1328,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 30.08590820047875,
-                "rte_pct": 30.818088306105167
+                "mid": 29.955399498013534,
+                "rte_pct": 31.34735269101111
               },
               "small": {
                 "count": 897,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 33.46873404052035,
-                "rte_pct": 18.136726209590982
+                "mid": 33.63570786137006,
+                "rte_pct": 17.99513638759169
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 3171,
-            "paper_MiD_overall": 53.89701402363293,
+            "paper_MiD_overall": 54.33892023277889,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 26.241611653958795
+            "weighted_RTE_pct": 26.927967135431672
           },
           "2cyv0Oedzg": {
             "bins": {
@@ -90,38 +98,38 @@
                 "count": 173,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 106.59938238562482,
-                "rte_pct": 36.43012998958492
+                "mid": 106.62894399475208,
+                "rte_pct": 36.305186278509176
               },
               "large": {
                 "count": 261,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 58.19445821472535,
-                "rte_pct": 61.07313703669957
+                "mid": 57.87010697334059,
+                "rte_pct": 56.56718041440536
               },
               "negative": {
                 "count": 718,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 45.75328449325866,
-                "rte_pct": 39.573388508760864
+                "mid": 46.05381602910647,
+                "rte_pct": 40.34791558266421
               },
               "small": {
                 "count": 379,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 47.480597435476284,
-                "rte_pct": 40.68802752827412
+                "mid": 47.17313927314488,
+                "rte_pct": 39.065696358818364
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1531,
-            "paper_MiD_overall": 77.93864469425371,
+            "paper_MiD_overall": 77.8588060795642,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 40.48612580782074
+            "weighted_RTE_pct": 39.56381164660705
           },
           "5ilM1PX2vz": {
             "bins": {
@@ -129,38 +137,38 @@
                 "count": 191,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 86.0295638054386,
-                "rte_pct": 29.378429036480384
+                "mid": 86.14932789750137,
+                "rte_pct": 29.50606145679889
               },
               "large": {
                 "count": 255,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 48.46510718363166,
-                "rte_pct": 58.733515883041036
+                "mid": 48.30705298841965,
+                "rte_pct": 57.73399891476194
               },
               "negative": {
                 "count": 1225,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 56.513143052162924,
-                "rte_pct": 66.51953797408417
+                "mid": 56.527549647066365,
+                "rte_pct": 67.25472352700187
               },
               "small": {
                 "count": 456,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.464038223959044,
-                "rte_pct": 27.340847173981448
+                "mid": 39.32465072412995,
+                "rte_pct": 25.842344961522517
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2127,
-            "paper_MiD_overall": 65.35181839348647,
+            "paper_MiD_overall": 65.35551942953826,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 35.41677405614715
+            "weighted_RTE_pct": 35.00460646103258
           },
           "6WCDpro5rE": {
             "bins": {
@@ -168,38 +176,38 @@
                 "count": 112,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 83.40179268239056,
-                "rte_pct": 36.570351508260465
+                "mid": 83.92466295794078,
+                "rte_pct": 35.78364317483247
               },
               "large": {
                 "count": 529,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 36.057515998160866,
-                "rte_pct": 49.545189414577045
+                "mid": 36.02716100410534,
+                "rte_pct": 50.03847426677463
               },
               "negative": {
                 "count": 1153,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 38.722428970518735,
-                "rte_pct": 36.63330153803351
+                "mid": 38.482868008565646,
+                "rte_pct": 36.78230597854253
               },
               "small": {
                 "count": 565,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 37.53413462004233,
-                "rte_pct": 28.108339817013213
+                "mid": 37.31078398139244,
+                "rte_pct": 27.196718622157782
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2359,
-            "paper_MiD_overall": 60.43913122407594,
+            "paper_MiD_overall": 60.60656957465522,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 35.33552679449525
+            "weighted_RTE_pct": 34.732915198595286
           },
           "6h5yRW2LGc": {
             "bins": {
@@ -207,38 +215,38 @@
                 "count": 375,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 94.30059011763595,
-                "rte_pct": 22.42201678906085
+                "mid": 95.00644790504556,
+                "rte_pct": 23.113550280405533
               },
               "large": {
                 "count": 501,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 45.54813277037875,
-                "rte_pct": 33.742600770804465
+                "mid": 45.5145936863393,
+                "rte_pct": 34.52624252033013
               },
               "negative": {
                 "count": 610,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 34.053203613263676,
-                "rte_pct": 32.07800319872314
+                "mid": 33.96685379568488,
+                "rte_pct": 31.417613620863065
               },
               "small": {
                 "count": 617,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 42.41609194159143,
-                "rte_pct": 26.493555230361412
+                "mid": 46.26605150979485,
+                "rte_pct": 26.206953034589343
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2103,
-            "paper_MiD_overall": 67.83525627965966,
+            "paper_MiD_overall": 69.33118415366364,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 25.741135360591613
+            "weighted_RTE_pct": 26.01324666469889
           },
           "8SdieOgbva": {
             "bins": {
@@ -246,38 +254,38 @@
                 "count": 454,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 83.37909534088972,
-                "rte_pct": 24.232811885953975
+                "mid": 83.44843484017218,
+                "rte_pct": 23.870549416317825
               },
               "large": {
                 "count": 502,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 44.01149769237675,
-                "rte_pct": 50.69109206659406
+                "mid": 44.2720194053187,
+                "rte_pct": 50.57667950316593
               },
               "negative": {
                 "count": 1161,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 44.001099304985246,
-                "rte_pct": 32.82979698253557
+                "mid": 44.37867486960652,
+                "rte_pct": 33.47788101212337
               },
               "small": {
                 "count": 793,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 51.032751396889296,
-                "rte_pct": 36.798283292823754
+                "mid": 50.71156194772167,
+                "rte_pct": 36.8992255520233
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2910,
-            "paper_MiD_overall": 65.80063278924786,
+            "paper_MiD_overall": 65.80275543189512,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 31.507979835737075
+            "weighted_RTE_pct": 31.410498425294833
           },
           "9ITOs4twfk": {
             "bins": {
@@ -285,38 +293,38 @@
                 "count": 444,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 62.76031959443464,
-                "rte_pct": 21.698972281048217
+                "mid": 62.27546198641839,
+                "rte_pct": 25.767303857024164
               },
               "large": {
                 "count": 636,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 44.957822209644334,
-                "rte_pct": 59.20763870139368
+                "mid": 44.74275808786107,
+                "rte_pct": 57.60388172693349
               },
               "negative": {
                 "count": 1257,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 36.914714606824326,
-                "rte_pct": 44.63999277123921
+                "mid": 37.44941133760992,
+                "rte_pct": 46.39184685113599
               },
               "small": {
                 "count": 880,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 40.38355760439863,
-                "rte_pct": 27.80029036783011
+                "mid": 40.450778886799775,
+                "rte_pct": 27.639353373344772
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 3217,
-            "paper_MiD_overall": 51.68248076018378,
+            "paper_MiD_overall": 51.49218160179622,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 29.57433639813643
+            "weighted_RTE_pct": 31.575030798322462
           },
           "A1Nhv0KtmL": {
             "bins": {
@@ -324,38 +332,38 @@
                 "count": 238,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 82.34710189417686,
-                "rte_pct": 30.084701138931457
+                "mid": 82.65073416561805,
+                "rte_pct": 29.30351503689706
               },
               "large": {
                 "count": 234,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 45.01424176913868,
-                "rte_pct": 48.23132306998887
+                "mid": 44.89025240448581,
+                "rte_pct": 49.64625832760735
               },
               "negative": {
                 "count": 749,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 44.23281315793158,
-                "rte_pct": 46.4241081343146
+                "mid": 44.30973237764815,
+                "rte_pct": 47.25302102512902
               },
               "small": {
                 "count": 457,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 41.41119810983228,
-                "rte_pct": 28.472208450261007
+                "mid": 41.213226333167555,
+                "rte_pct": 29.80540950084349
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1678,
-            "paper_MiD_overall": 62.52161587274513,
+            "paper_MiD_overall": 62.60933346097269,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 33.049556224974374
+            "weighted_RTE_pct": 33.28330830397521
           },
           "ClXqVoZOFu": {
             "bins": {
@@ -363,38 +371,38 @@
                 "count": 222,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 61.54916431249004,
-                "rte_pct": 18.81861879661351
+                "mid": 61.92583048974328,
+                "rte_pct": 19.080092484016934
               },
               "large": {
                 "count": 586,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 36.490376196106325,
-                "rte_pct": 32.96230347862236
+                "mid": 36.563815300575044,
+                "rte_pct": 33.32846699999533
               },
               "negative": {
                 "count": 949,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 29.43585419166778,
-                "rte_pct": 33.38557115673884
+                "mid": 29.349063052177993,
+                "rte_pct": 34.63384012725794
               },
               "small": {
                 "count": 805,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 33.26260374093566,
-                "rte_pct": 24.74178079901249
+                "mid": 33.19581456363514,
+                "rte_pct": 24.462172801440158
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2562,
-            "paper_MiD_overall": 47.34598631730313,
+            "paper_MiD_overall": 47.51294744923748,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 23.466631101546625
+            "weighted_RTE_pct": 23.67492879516584
           },
           "CzyQ8HKP6X": {
             "bins": {
@@ -402,38 +410,38 @@
                 "count": 246,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 97.71784850749582,
-                "rte_pct": 48.70648081338509
+                "mid": 97.01507162688678,
+                "rte_pct": 47.2333168831516
               },
               "large": {
                 "count": 404,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 35.833447911411625,
-                "rte_pct": 32.85861269049598
+                "mid": 35.962546143572474,
+                "rte_pct": 33.689109113615274
               },
               "negative": {
                 "count": 715,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.58714256130069,
-                "rte_pct": 37.003770339452494
+                "mid": 39.265558156693686,
+                "rte_pct": 36.51259746603065
               },
               "small": {
                 "count": 581,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 38.26326187033587,
-                "rte_pct": 25.47046684391806
+                "mid": 38.230496363206335,
+                "rte_pct": 25.636561923559665
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1946,
-            "paper_MiD_overall": 67.8799618621199,
+            "paper_MiD_overall": 67.4994951524319,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 38.98061876286281
+            "weighted_RTE_pct": 38.32779767660829
           },
           "DGqicHUGWb": {
             "bins": {
@@ -441,38 +449,38 @@
                 "count": 187,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 68.3169796233325,
-                "rte_pct": 14.19367504023137
+                "mid": 67.88305754617217,
+                "rte_pct": 14.2353531127301
               },
               "large": {
                 "count": 228,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 29.781912028336667,
-                "rte_pct": 39.92662692199585
+                "mid": 29.606584078272206,
+                "rte_pct": 41.222729261279916
               },
               "negative": {
                 "count": 74,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.0443693128967,
-                "rte_pct": 20.298284802765775
+                "mid": 39.100428764331014,
+                "rte_pct": 20.351126637555435
               },
               "small": {
                 "count": 393,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 33.34627100193384,
-                "rte_pct": 16.698189279996644
+                "mid": 33.32222060595255,
+                "rte_pct": 16.549666640159796
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 882,
-            "paper_MiD_overall": 51.04499924636974,
+            "paper_MiD_overall": 50.80889623913217,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 18.12878547659084
+            "weighted_RTE_pct": 18.239962138296526
           },
           "EllUE6bwVp": {
             "bins": {
@@ -480,38 +488,38 @@
                 "count": 469,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 110.93370875284471,
-                "rte_pct": 49.21285245964062
+                "mid": 110.31443532646392,
+                "rte_pct": 49.80971137835717
               },
               "large": {
                 "count": 502,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 51.6473645609879,
-                "rte_pct": 67.17121565381117
+                "mid": 51.73325156518753,
+                "rte_pct": 65.85497510017099
               },
               "negative": {
                 "count": 1048,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 41.666213292723846,
-                "rte_pct": 48.73731789961877
+                "mid": 42.10805089193022,
+                "rte_pct": 49.10070292895319
               },
               "small": {
                 "count": 707,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 44.33071486102131,
-                "rte_pct": 25.399813454686438
+                "mid": 44.54153556618376,
+                "rte_pct": 25.822036191721097
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2726,
-            "paper_MiD_overall": 78.09742662009992,
+            "paper_MiD_overall": 77.90380857879886,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 43.81722362156924
+            "weighted_RTE_pct": 44.14703434960733
           },
           "EuFGqTcqIz": {
             "bins": {
@@ -519,38 +527,38 @@
                 "count": 156,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 70.62315144972682,
-                "rte_pct": 25.002723240974493
+                "mid": 69.93274526723333,
+                "rte_pct": 23.678734649559313
               },
               "large": {
                 "count": 445,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 33.11252640953307,
-                "rte_pct": 45.367353539395005
+                "mid": 32.76267775656142,
+                "rte_pct": 44.43866594702428
               },
               "negative": {
                 "count": 1067,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 34.55037757766164,
-                "rte_pct": 30.200939925442803
+                "mid": 34.37510940534185,
+                "rte_pct": 30.320027214493138
               },
               "small": {
                 "count": 602,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 35.25953426880976,
-                "rte_pct": 27.27708480522108
+                "mid": 35.26360579501486,
+                "rte_pct": 27.491808497810073
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2270,
-            "paper_MiD_overall": 52.65572640422581,
+            "paper_MiD_overall": 52.25923308831145,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 28.24131640853735
+            "weighted_RTE_pct": 27.56277919027442
           },
           "GjMYZjmSQb": {
             "bins": {
@@ -558,38 +566,38 @@
                 "count": 134,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 77.07784030316915,
-                "rte_pct": 28.291385065009376
+                "mid": 77.28314822838632,
+                "rte_pct": 28.276811986948225
               },
               "large": {
                 "count": 698,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 36.0126256895795,
-                "rte_pct": 36.0363198505035
+                "mid": 35.94488006488084,
+                "rte_pct": 37.28309841876506
               },
               "negative": {
                 "count": 1056,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 31.57835129832952,
-                "rte_pct": 28.681234811808874
+                "mid": 31.647461844231685,
+                "rte_pct": 28.37708834067269
               },
               "small": {
                 "count": 845,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 27.900668104192704,
-                "rte_pct": 16.758287444058528
+                "mid": 28.0604280817259,
+                "rte_pct": 16.87913398336135
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2733,
-            "paper_MiD_overall": 53.668218281633294,
+            "paper_MiD_overall": 53.81893672962218,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 25.644934231953485
+            "weighted_RTE_pct": 25.76816486442629
           },
           "JaGC4Q9pgU": {
             "bins": {
@@ -597,38 +605,38 @@
                 "count": 280,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 78.77089041392966,
-                "rte_pct": 25.43059795387488
+                "mid": 78.0686640496502,
+                "rte_pct": 25.973034317565606
               },
               "large": {
                 "count": 432,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 32.08005983620682,
-                "rte_pct": 33.76446574744673
+                "mid": 32.188878945765545,
+                "rte_pct": 33.68438603870673
               },
               "negative": {
                 "count": 952,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 29.95841923488241,
-                "rte_pct": 26.925732772550454
+                "mid": 30.034752743928813,
+                "rte_pct": 27.48401347625467
               },
               "small": {
                 "count": 719,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 35.364687920051665,
-                "rte_pct": 20.377521946538515
+                "mid": 35.387745754188785,
+                "rte_pct": 20.503369518145334
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2383,
-            "paper_MiD_overall": 56.198699490089254,
+            "paper_MiD_overall": 55.873018920051166,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 24.897575412898714
+            "weighted_RTE_pct": 25.254367965722544
           },
           "L36QTEoVkB": {
             "bins": {
@@ -636,38 +644,38 @@
                 "count": 190,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 70.3430601341614,
-                "rte_pct": 18.5227836422772
+                "mid": 69.96720248896506,
+                "rte_pct": 18.58137744581096
               },
               "large": {
                 "count": 551,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 38.01848036751504,
-                "rte_pct": 39.29130886714329
+                "mid": 37.95531252111588,
+                "rte_pct": 38.90559425524047
               },
               "negative": {
                 "count": 667,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 41.60570759932391,
-                "rte_pct": 41.24486924149526
+                "mid": 41.7302555240477,
+                "rte_pct": 40.97063294752548
               },
               "small": {
                 "count": 772,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 31.96557515073743,
-                "rte_pct": 23.204808586159754
+                "mid": 31.677730271732823,
+                "rte_pct": 23.617047468203097
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2180,
-            "paper_MiD_overall": 52.72362140898582,
+            "paper_MiD_overall": 52.45547713051873,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 24.276452207850383
+            "weighted_RTE_pct": 24.363425683643005
           },
           "LMHPShQkaU": {
             "bins": {
@@ -675,38 +683,38 @@
                 "count": 313,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 93.48795750429308,
-                "rte_pct": 51.53013857698532
+                "mid": 93.83688277518533,
+                "rte_pct": 55.38329442069348
               },
               "large": {
                 "count": 369,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 45.16424009422974,
-                "rte_pct": 53.012819687332644
+                "mid": 44.49946590834153,
+                "rte_pct": 46.09010482671403
               },
               "negative": {
                 "count": 1301,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 32.93477359013563,
-                "rte_pct": 23.620139097701372
+                "mid": 32.86251295983974,
+                "rte_pct": 24.697559410935398
               },
               "small": {
                 "count": 574,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 48.25782823639825,
-                "rte_pct": 50.05364550018432
+                "mid": 47.98498803824995,
+                "rte_pct": 46.184264514738594
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2557,
-            "paper_MiD_overall": 69.03122859150255,
+            "paper_MiD_overall": 69.05013568588578,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 48.444458817051355
+            "weighted_RTE_pct": 48.62569298853326
           },
           "OBneIVg4Cw": {
             "bins": {
@@ -714,38 +722,38 @@
                 "count": 488,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 92.32733370760515,
-                "rte_pct": 33.164079305608745
+                "mid": 93.00735573769751,
+                "rte_pct": 33.01233983204426
               },
               "large": {
                 "count": 388,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 41.628804403882285,
-                "rte_pct": 55.49125813205186
+                "mid": 41.47924057287004,
+                "rte_pct": 55.938841257836344
               },
               "negative": {
                 "count": 596,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.472539008635735,
-                "rte_pct": 39.25872576717588
+                "mid": 39.49872722223602,
+                "rte_pct": 41.102500422279974
               },
               "small": {
                 "count": 630,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 52.40290750772406,
-                "rte_pct": 48.0513049806382
+                "mid": 52.48348151667292,
+                "rte_pct": 47.21846615607954
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2102,
-            "paper_MiD_overall": 69.9946734473716,
+            "paper_MiD_overall": 70.34651910336123,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 40.472429536918604
+            "weighted_RTE_pct": 40.37584393085762
           },
           "OYgB6RGWcq": {
             "bins": {
@@ -753,38 +761,38 @@
                 "count": 179,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 50.409605551053154,
-                "rte_pct": 13.052970928170216
+                "mid": 50.94038144312914,
+                "rte_pct": 13.32148741796646
               },
               "large": {
                 "count": 413,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.274402801840246,
-                "rte_pct": 47.0718286894878
+                "mid": 39.26436773167484,
+                "rte_pct": 46.70000507389492
               },
               "negative": {
                 "count": 1888,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 37.013235668521446,
-                "rte_pct": 32.52864166061879
+                "mid": 37.068844410045656,
+                "rte_pct": 33.225268256706826
               },
               "small": {
                 "count": 522,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 32.273985865459395,
-                "rte_pct": 18.993771504773928
+                "mid": 32.1891725865597,
+                "rte_pct": 18.91518279444077
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 3002,
-            "paper_MiD_overall": 42.51576238220056,
+            "paper_MiD_overall": 42.76026371170453,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 20.184663950527945
+            "weighted_RTE_pct": 20.327825880375634
           },
           "Po6ePjWYAz": {
             "bins": {
@@ -792,38 +800,38 @@
                 "count": 278,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 63.98625547226999,
-                "rte_pct": 15.922725263620839
+                "mid": 64.41562310155993,
+                "rte_pct": 16.164058784197028
               },
               "large": {
                 "count": 369,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.24917828159594,
-                "rte_pct": 45.57035686982012
+                "mid": 39.26205916139787,
+                "rte_pct": 46.32913928310714
               },
               "negative": {
                 "count": 609,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 55.330936882294175,
-                "rte_pct": 68.68721881244183
+                "mid": 54.97113519521881,
+                "rte_pct": 69.04391405451648
               },
               "small": {
                 "count": 630,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 35.09630798582153,
-                "rte_pct": 23.418990097160904
+                "mid": 34.99971217202522,
+                "rte_pct": 23.95961106327134
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1886,
-            "paper_MiD_overall": 51.98003164827047,
+            "paper_MiD_overall": 52.1310446380492,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 26.41281722918489
+            "weighted_RTE_pct": 26.807218044842276
           },
           "Z30i8WuL2N": {
             "bins": {
@@ -831,38 +839,38 @@
                 "count": 299,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 58.874563200931334,
-                "rte_pct": 16.52591682987367
+                "mid": 59.420499126102186,
+                "rte_pct": 16.508828189922085
               },
               "large": {
                 "count": 607,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.72226526926727,
-                "rte_pct": 41.49244604387098
+                "mid": 39.51963931411498,
+                "rte_pct": 40.225489825946696
               },
               "negative": {
                 "count": 670,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 53.86402124807304,
-                "rte_pct": 65.10355170843327
+                "mid": 53.61557853929063,
+                "rte_pct": 64.93380418531468
               },
               "small": {
                 "count": 658,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 37.40175106931053,
-                "rte_pct": 20.23425324554774
+                "mid": 37.16159824268893,
+                "rte_pct": 19.700058589947457
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2234,
-            "paper_MiD_overall": 50.016435572992854,
+            "paper_MiD_overall": 50.17225082119833,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 24.99283416383158
+            "weighted_RTE_pct": 24.68036107307142
           },
           "eX8t2nGd6O": {
             "bins": {
@@ -870,38 +878,38 @@
                 "count": 281,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 73.33664312646862,
-                "rte_pct": 20.80961222527021
+                "mid": 71.3977847374326,
+                "rte_pct": 20.363033854346536
               },
               "large": {
                 "count": 430,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 43.869836795645085,
-                "rte_pct": 49.70265896058416
+                "mid": 43.753433959336185,
+                "rte_pct": 51.98585851271517
               },
               "negative": {
                 "count": 733,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.680585472068856,
-                "rte_pct": 47.03021803770701
+                "mid": 39.554163636089015,
+                "rte_pct": 46.21020610530785
               },
               "small": {
                 "count": 748,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 46.11078616943556,
-                "rte_pct": 31.05828206739083
+                "mid": 45.76015801546009,
+                "rte_pct": 31.65993844471305
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2192,
-            "paper_MiD_overall": 58.85659964083637,
+            "paper_MiD_overall": 57.75769953289685,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 29.395578432681475
+            "weighted_RTE_pct": 29.499104922389485
           },
           "nRcwUlHyAd": {
             "bins": {
@@ -909,38 +917,38 @@
                 "count": 278,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 91.37206200363904,
-                "rte_pct": 37.16726940922269
+                "mid": 90.96696884843746,
+                "rte_pct": 36.46409901693163
               },
               "large": {
                 "count": 604,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 44.19781057455039,
-                "rte_pct": 47.89421913399294
+                "mid": 44.243606206691574,
+                "rte_pct": 46.90711358786938
               },
               "negative": {
                 "count": 365,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 55.72796254580762,
-                "rte_pct": 67.92998731883702
+                "mid": 55.860358902134,
+                "rte_pct": 67.35012555850537
               },
               "small": {
                 "count": 902,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 35.64014623285202,
-                "rte_pct": 21.37521576972117
+                "mid": 35.37749058649083,
+                "rte_pct": 20.72451888303523
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2149,
-            "paper_MiD_overall": 66.37065218371093,
+            "paper_MiD_overall": 66.10712811104854,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 36.578620080810694
+            "weighted_RTE_pct": 35.87512908801386
           },
           "pakWgyPNTL": {
             "bins": {
@@ -948,38 +956,38 @@
                 "count": 333,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 87.21941926600283,
-                "rte_pct": 35.91188981647328
+                "mid": 86.77853213690354,
+                "rte_pct": 38.199316170139966
               },
               "large": {
                 "count": 479,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 38.93864525117657,
-                "rte_pct": 43.5023640747074
+                "mid": 38.85599319639205,
+                "rte_pct": 44.25611509348622
               },
               "negative": {
                 "count": 561,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 43.344755325278,
-                "rte_pct": 43.14923497220274
+                "mid": 43.30302914751016,
+                "rte_pct": 42.61753278576511
               },
               "small": {
                 "count": 636,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 48.09218097607469,
-                "rte_pct": 35.317818395958824
+                "mid": 47.69178849112066,
+                "rte_pct": 36.696024693858384
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2009,
-            "paper_MiD_overall": 66.26570398346928,
+            "paper_MiD_overall": 65.91270485017819,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 37.21645033171529
+            "weighted_RTE_pct": 38.79583028115263
           },
           "pzJcg1OCfc": {
             "bins": {
@@ -987,38 +995,38 @@
                 "count": 129,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 63.9533167058904,
-                "rte_pct": 17.777259917420672
+                "mid": 63.64245553743725,
+                "rte_pct": 17.63508206211269
               },
               "large": {
                 "count": 260,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 44.03403462677903,
-                "rte_pct": 50.155044273827734
+                "mid": 43.91400045093238,
+                "rte_pct": 46.108845510796584
               },
               "negative": {
                 "count": 826,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 38.97360607733588,
-                "rte_pct": 40.111978054710924
+                "mid": 38.944296101253194,
+                "rte_pct": 40.89802039899538
               },
               "small": {
                 "count": 422,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 35.926500317376146,
-                "rte_pct": 23.85472995470043
+                "mid": 35.87011280814709,
+                "rte_pct": 22.503055831249785
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1637,
-            "paper_MiD_overall": 51.055372518569534,
+            "paper_MiD_overall": 50.868091266381306,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 25.071751177974328
+            "weighted_RTE_pct": 24.269144371410476
           },
           "q2k6O0X6JY": {
             "bins": {
@@ -1026,38 +1034,38 @@
                 "count": 116,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 88.57325676401723,
-                "rte_pct": 63.27095240059405
+                "mid": 88.58320668746985,
+                "rte_pct": 85.1992977708553
               },
               "large": {
                 "count": 159,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.165036609721376,
-                "rte_pct": 39.78776102588761
+                "mid": 38.96278773314467,
+                "rte_pct": 39.75023159684894
               },
               "negative": {
                 "count": 626,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 33.26410322518907,
-                "rte_pct": 26.537523423344396
+                "mid": 33.1982501434939,
+                "rte_pct": 27.764561693454304
               },
               "small": {
                 "count": 343,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 34.864671605406414,
-                "rte_pct": 17.18580666731274
+                "mid": 34.972285427747,
+                "rte_pct": 17.341978573349337
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1244,
-            "paper_MiD_overall": 61.98894384712159,
+            "paper_MiD_overall": 61.99939275972288,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 43.42374664541405
+            "weighted_RTE_pct": 54.55372178646277
           },
           "qGsgzl4Q8B": {
             "bins": {
@@ -1065,38 +1073,38 @@
                 "count": 150,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 62.67407265553734,
-                "rte_pct": 22.300468019067097
+                "mid": 63.18010354347355,
+                "rte_pct": 22.4942701348185
               },
               "large": {
                 "count": 483,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 34.18280083199146,
-                "rte_pct": 26.735065852304846
+                "mid": 34.09208144744947,
+                "rte_pct": 26.34282464382381
               },
               "negative": {
                 "count": 609,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 45.326729064534646,
-                "rte_pct": 58.27659066326587
+                "mid": 45.54400660222567,
+                "rte_pct": 57.58024795708863
               },
               "small": {
                 "count": 580,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 27.96326928538219,
-                "rte_pct": 14.256560467042979
+                "mid": 28.008715729781763,
+                "rte_pct": 14.290282456960293
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1822,
-            "paper_MiD_overall": 47.67697010303593,
+            "paper_MiD_overall": 47.95627529563882,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 23.928367801203514
+            "weighted_RTE_pct": 23.92652706458858
           },
           "qoohcdtLDH": {
             "bins": {
@@ -1104,38 +1112,38 @@
                 "count": 185,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 69.05065282982896,
-                "rte_pct": 19.705707756299798
+                "mid": 68.1766504402235,
+                "rte_pct": 19.5757739790277
               },
               "large": {
                 "count": 460,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 38.74340558260427,
-                "rte_pct": 36.562388991236396
+                "mid": 38.52233642380946,
+                "rte_pct": 36.267146889073054
               },
               "negative": {
                 "count": 589,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 39.61357773254335,
-                "rte_pct": 44.20845432150355
+                "mid": 39.503000944690136,
+                "rte_pct": 43.538854335405226
               },
               "small": {
                 "count": 362,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 37.72878337797669,
-                "rte_pct": 36.414755442640946
+                "mid": 37.68411039319177,
+                "rte_pct": 36.71737773955004
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1596,
-            "paper_MiD_overall": 53.67965975982225,
+            "paper_MiD_overall": 53.19609207491924,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 28.854364842216178
+            "weighted_RTE_pct": 28.78370043382669
           },
           "t79dBxj1WS": {
             "bins": {
@@ -1143,38 +1151,38 @@
                 "count": 183,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 56.13432883575199,
-                "rte_pct": 13.067897978404805
+                "mid": 56.55035722329759,
+                "rte_pct": 13.132820647242756
               },
               "large": {
                 "count": 510,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 52.78989643617444,
-                "rte_pct": 59.23255202445975
+                "mid": 52.87528225077689,
+                "rte_pct": 56.76943642141312
               },
               "negative": {
                 "count": 637,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 40.724498520120505,
-                "rte_pct": 46.2533495704961
+                "mid": 40.53694024915698,
+                "rte_pct": 46.48458229523919
               },
               "small": {
                 "count": 687,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 35.71132750894385,
-                "rte_pct": 23.146235150787774
+                "mid": 35.73778962976877,
+                "rte_pct": 23.759490152656795
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2017,
-            "paper_MiD_overall": 48.13200216618864,
+            "paper_MiD_overall": 48.33773775057281,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 24.02640969393432
+            "weighted_RTE_pct": 24.019659241083644
           },
           "vWp9XNYQ9V": {
             "bins": {
@@ -1182,38 +1190,38 @@
                 "count": 104,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 46.19645199933248,
-                "rte_pct": 11.360481675817105
+                "mid": 45.00654827724548,
+                "rte_pct": 11.030896959546375
               },
               "large": {
                 "count": 330,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 45.777197548146304,
-                "rte_pct": 63.526855808680786
+                "mid": 45.60111008681267,
+                "rte_pct": 63.45902236521513
               },
               "negative": {
                 "count": 592,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 55.03665204184886,
-                "rte_pct": 80.81295751812303
+                "mid": 54.962692407584115,
+                "rte_pct": 79.34390075538018
               },
               "small": {
                 "count": 580,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 40.89875048927226,
-                "rte_pct": 30.67747781165185
+                "mid": 41.07401862109317,
+                "rte_pct": 30.97176366330873
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1606,
-            "paper_MiD_overall": 45.44923610544743,
+            "paper_MiD_overall": 44.881859974390366,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 29.31746551408449
+            "weighted_RTE_pct": 29.08726989082534
           },
           "xkiVthsGwf": {
             "bins": {
@@ -1221,47 +1229,47 @@
                 "count": 312,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 97.51173240236517,
-                "rte_pct": 29.506156827379716
+                "mid": 96.67366940831636,
+                "rte_pct": 29.450853833840817
               },
               "large": {
                 "count": 416,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 35.800350192020105,
-                "rte_pct": 32.57667074926161
+                "mid": 35.87312787593054,
+                "rte_pct": 33.366086916702024
               },
               "negative": {
                 "count": 1553,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 45.65977481046039,
-                "rte_pct": 47.10188920682078
+                "mid": 45.713860961528646,
+                "rte_pct": 47.775440873146856
               },
               "small": {
                 "count": 390,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 45.025134195401215,
-                "rte_pct": 34.58885777072056
+                "mid": 45.030554631707695,
+                "rte_pct": 34.696963490292866
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2671,
-            "paper_MiD_overall": 70.409418960051,
+            "paper_MiD_overall": 70.00469997741641,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 33.09759174051426
+            "weighted_RTE_pct": 33.248668742993154
           }
         },
         "protocol": "garl_signed_v1",
-        "sequence_macro_paper_MiD_overall": 58.53524989835566
+        "sequence_macro_paper_MiD_overall": 58.49902237405466
       }
     },
     "PHOTO_MS": {
-      "mae_seconds": 5.653882727356164,
-      "median_absolute_error_seconds": 1.5574774830865707,
+      "mae_seconds": 5.657912353171094,
+      "median_absolute_error_seconds": 1.5634092185295505,
       "sequence_macro": {
         "per_sequence": {
           "2JkLL5W891": {
@@ -1270,38 +1278,38 @@
                 "count": 343,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 194.10845838482362,
-                "rte_pct": 99.54360863739498
+                "mid": 192.79803587532479,
+                "rte_pct": 94.89474896653354
               },
               "large": {
                 "count": 323,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 72.98209885089393,
-                "rte_pct": 141.74200537615286
+                "mid": 73.6142500904755,
+                "rte_pct": 139.03767076896608
               },
               "negative": {
                 "count": 576,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 58.00828861496796,
-                "rte_pct": 79.15916723070183
+                "mid": 56.98264094289098,
+                "rte_pct": 78.23186057833547
               },
               "small": {
                 "count": 704,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 72.61031634306966,
-                "rte_pct": 86.1306821139133
+                "mid": 73.32746555978272,
+                "rte_pct": 90.09020052989108
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1946,
-            "paper_MiD_overall": 131.93636284191888,
+            "paper_MiD_overall": 131.45694670893386,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 97.70112621355696
+            "weighted_RTE_pct": 96.20138777696425
           },
           "2Y46OkK3ff": {
             "bins": {
@@ -1309,38 +1317,38 @@
                 "count": 273,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 182.20774610413352,
-                "rte_pct": 93.1947589038894
+                "mid": 180.88486077000684,
+                "rte_pct": 96.0615616541311
               },
               "large": {
                 "count": 673,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 75.66786217087414,
-                "rte_pct": 85.59737177972396
+                "mid": 74.65038853061321,
+                "rte_pct": 87.57158199455704
               },
               "negative": {
                 "count": 1328,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 74.0161523093736,
-                "rte_pct": 107.94675671977873
+                "mid": 73.02539214618616,
+                "rte_pct": 106.79245463638986
               },
               "small": {
                 "count": 897,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 75.41889296724234,
-                "rte_pct": 78.20578707810573
+                "mid": 75.18869527802903,
+                "rte_pct": 78.78999827667458
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 3171,
-            "paper_MiD_overall": 128.69794239026425,
+            "paper_MiD_overall": 127.76661703609206,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 89.41352842532667
+            "weighted_RTE_pct": 91.10418397316262
           },
           "2cyv0Oedzg": {
             "bins": {
@@ -1348,38 +1356,38 @@
                 "count": 173,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 259.92393489105865,
-                "rte_pct": 169.52300207179917
+                "mid": 260.5467468187825,
+                "rte_pct": 177.97027005608274
               },
               "large": {
                 "count": 261,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 78.92146107874845,
-                "rte_pct": 106.36778926713868
+                "mid": 78.23177123110733,
+                "rte_pct": 109.45406318958095
               },
               "negative": {
                 "count": 718,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 114.79773739164871,
-                "rte_pct": 122.31799866095422
+                "mid": 113.45237932322132,
+                "rte_pct": 124.9318034183195
               },
               "small": {
                 "count": 379,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 86.50917183675297,
-                "rte_pct": 84.50593118138717
+                "mid": 87.22395924847443,
+                "rte_pct": 84.0536341111001
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1531,
-            "paper_MiD_overall": 175.28663884359494,
+            "paper_MiD_overall": 175.60897623936643,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 132.98185918312504
+            "weighted_RTE_pct": 137.63981192216144
           },
           "5ilM1PX2vz": {
             "bins": {
@@ -1387,38 +1395,38 @@
                 "count": 191,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 298.94830240126527,
-                "rte_pct": 158.53840498504317
+                "mid": 299.31177649250645,
+                "rte_pct": 151.3681140558227
               },
               "large": {
                 "count": 255,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 81.76892094191925,
-                "rte_pct": 143.41224377237958
+                "mid": 81.10847835110846,
+                "rte_pct": 143.35409687148186
               },
               "negative": {
                 "count": 1225,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 131.51408279037213,
-                "rte_pct": 165.81924489677965
+                "mid": 130.97656553359363,
+                "rte_pct": 174.12395311206592
               },
               "small": {
                 "count": 456,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 84.08480121045913,
-                "rte_pct": 98.15783697141477
+                "mid": 84.77557661549812,
+                "rte_pct": 101.51036517481822
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2127,
-            "paper_MiD_overall": 196.0278919369995,
+            "paper_MiD_overall": 196.2970656193729,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 139.63970245086196
+            "weighted_RTE_pct": 137.8849715787116
           },
           "6WCDpro5rE": {
             "bins": {
@@ -1426,38 +1434,38 @@
                 "count": 112,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 198.78395015038808,
-                "rte_pct": 129.1421489761284
+                "mid": 200.8620482351429,
+                "rte_pct": 129.866140691812
               },
               "large": {
                 "count": 529,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 65.56721867537289,
-                "rte_pct": 68.86920203814029
+                "mid": 65.01767030211123,
+                "rte_pct": 67.71095424769187
               },
               "negative": {
                 "count": 1153,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 99.43612339033037,
-                "rte_pct": 149.19733670405014
+                "mid": 99.39544961338338,
+                "rte_pct": 147.91028945350828
               },
               "small": {
                 "count": 565,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 65.31138699474674,
-                "rte_pct": 55.74079396827878
+                "mid": 65.82318914760705,
+                "rte_pct": 58.39660927629489
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2359,
-            "paper_MiD_overall": 135.4857253801884,
+            "paper_MiD_overall": 136.61929285340304,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 103.09996655276689
+            "weighted_RTE_pct": 104.01417749891448
           },
           "6h5yRW2LGc": {
             "bins": {
@@ -1465,38 +1473,38 @@
                 "count": 375,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 256.2960806772298,
-                "rte_pct": 148.42550727608315
+                "mid": 256.38898783141025,
+                "rte_pct": 148.3245633183882
               },
               "large": {
                 "count": 501,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 69.45764816451182,
-                "rte_pct": 119.41678198501357
+                "mid": 68.84480473189122,
+                "rte_pct": 119.37252919243241
               },
               "negative": {
                 "count": 610,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 56.803534631096625,
-                "rte_pct": 71.963697224043
+                "mid": 56.33400444283026,
+                "rte_pct": 73.36410260889214
               },
               "small": {
                 "count": 617,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 80.09925486718983,
-                "rte_pct": 99.52251736249421
+                "mid": 79.78613306191819,
+                "rte_pct": 98.23796560352265
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2103,
-            "paper_MiD_overall": 164.80393507833267,
+            "paper_MiD_overall": 164.64821475175273,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 123.2075567676955
+            "weighted_RTE_pct": 122.90733452038333
           },
           "8SdieOgbva": {
             "bins": {
@@ -1504,38 +1512,38 @@
                 "count": 454,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 263.6461160836177,
-                "rte_pct": 216.28048663760342
+                "mid": 266.12371651633555,
+                "rte_pct": 204.02308234346202
               },
               "large": {
                 "count": 502,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 85.94585707139571,
-                "rte_pct": 101.95730350323569
+                "mid": 85.68086248025725,
+                "rte_pct": 107.57230483055906
               },
               "negative": {
                 "count": 1161,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 121.24508912790058,
-                "rte_pct": 158.00472682828712
+                "mid": 121.3348863733838,
+                "rte_pct": 161.23867927068304
               },
               "small": {
                 "count": 793,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 87.6136408108301,
-                "rte_pct": 96.43696158706565
+                "mid": 86.86571390313237,
+                "rte_pct": 93.78394225209165
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2910,
-            "paper_MiD_overall": 178.8262449049875,
+            "paper_MiD_overall": 179.8231473144716,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 163.0675348280737
+            "weighted_RTE_pct": 157.02782225748274
           },
           "9ITOs4twfk": {
             "bins": {
@@ -1543,38 +1551,38 @@
                 "count": 444,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 174.33604523996974,
-                "rte_pct": 71.38236749785732
+                "mid": 177.40008936566534,
+                "rte_pct": 71.13880057313068
               },
               "large": {
                 "count": 636,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 86.43241265265064,
-                "rte_pct": 99.69455738520534
+                "mid": 85.41841983578017,
+                "rte_pct": 96.66890488301827
               },
               "negative": {
                 "count": 1257,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 103.65488286103039,
-                "rte_pct": 131.26505927766672
+                "mid": 103.32262906681166,
+                "rte_pct": 133.5956208987432
               },
               "small": {
                 "count": 880,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 71.75756957032401,
-                "rte_pct": 65.71421412674452
+                "mid": 73.23585535380958,
+                "rte_pct": 64.74966781810606
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 3217,
-            "paper_MiD_overall": 127.70402304245017,
+            "paper_MiD_overall": 129.54490617923472,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 78.50140965323922
+            "weighted_RTE_pct": 78.02075321017331
           },
           "A1Nhv0KtmL": {
             "bins": {
@@ -1582,38 +1590,38 @@
                 "count": 238,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 215.08860923188226,
-                "rte_pct": 89.15315929916038
+                "mid": 213.68604691187798,
+                "rte_pct": 95.41989637287146
               },
               "large": {
                 "count": 234,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 58.63446096963336,
-                "rte_pct": 81.35836505417817
+                "mid": 56.99657935755363,
+                "rte_pct": 83.12198407974135
               },
               "negative": {
                 "count": 749,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 96.9531537034995,
-                "rte_pct": 147.6662711863805
+                "mid": 96.22312513023084,
+                "rte_pct": 145.88414733158015
               },
               "small": {
                 "count": 457,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 64.70029363112836,
-                "rte_pct": 35.002320054932596
+                "mid": 63.90411650376725,
+                "rte_pct": 34.39332553900781
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1678,
-            "paper_MiD_overall": 142.51315417259295,
+            "paper_MiD_overall": 141.3362288558476,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 77.97973929011584
+            "weighted_RTE_pct": 80.92855898927023
           },
           "ClXqVoZOFu": {
             "bins": {
@@ -1621,38 +1629,38 @@
                 "count": 222,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 143.82735290269284,
-                "rte_pct": 52.90223478940694
+                "mid": 143.59849308447622,
+                "rte_pct": 53.22958473975078
               },
               "large": {
                 "count": 586,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 65.25429538774303,
-                "rte_pct": 93.71453495364842
+                "mid": 65.53197673110667,
+                "rte_pct": 94.88411885726889
               },
               "negative": {
                 "count": 949,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 71.88593545926031,
-                "rte_pct": 75.39510461488769
+                "mid": 71.36771371226963,
+                "rte_pct": 77.64430829801871
               },
               "small": {
                 "count": 805,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 67.92354556886785,
-                "rte_pct": 54.80754256046279
+                "mid": 68.29307530038336,
+                "rte_pct": 52.71963103167476
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2562,
-            "paper_MiD_overall": 106.00476320670711,
+            "paper_MiD_overall": 105.97713817669074,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 59.80434411969592
+            "weighted_RTE_pct": 59.68352439490658
           },
           "CzyQ8HKP6X": {
             "bins": {
@@ -1660,38 +1668,38 @@
                 "count": 246,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 250.2471760235627,
-                "rte_pct": 171.63393022505468
+                "mid": 246.03186764623538,
+                "rte_pct": 164.72419238896924
               },
               "large": {
                 "count": 404,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 56.503314103747094,
-                "rte_pct": 88.45086736826096
+                "mid": 56.557717626956624,
+                "rte_pct": 81.83280411501684
               },
               "negative": {
                 "count": 715,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 81.40813407933977,
-                "rte_pct": 106.44126071682989
+                "mid": 79.91529469355972,
+                "rte_pct": 102.96847894359492
               },
               "small": {
                 "count": 581,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 56.92520907379337,
-                "rte_pct": 42.45555357657212
+                "mid": 56.504425260996804,
+                "rte_pct": 42.28839108476527
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1946,
-            "paper_MiD_overall": 155.99229555222806,
+            "paper_MiD_overall": 153.61456263346835,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 118.04284399400805
+            "weighted_RTE_pct": 113.52874182577537
           },
           "DGqicHUGWb": {
             "bins": {
@@ -1699,38 +1707,38 @@
                 "count": 187,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 283.5961767741289,
-                "rte_pct": 214.72726132399026
+                "mid": 283.78104229598006,
+                "rte_pct": 234.06580825730674
               },
               "large": {
                 "count": 228,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 96.48326121077072,
-                "rte_pct": 91.12422745748957
+                "mid": 96.65367809098126,
+                "rte_pct": 93.73811088418897
               },
               "negative": {
                 "count": 74,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 277.3288841324864,
-                "rte_pct": 283.62014694688503
+                "mid": 277.086049484055,
+                "rte_pct": 286.08992404183863
               },
               "small": {
                 "count": 393,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 99.52800115123482,
-                "rte_pct": 111.13600556740131
+                "mid": 100.58501032225081,
+                "rte_pct": 123.97995460476692
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 882,
-            "paper_MiD_overall": 209.03770326676062,
+            "paper_MiD_overall": 209.4399970021689,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 178.17886977265297
+            "weighted_RTE_pct": 192.2096940026862
           },
           "EllUE6bwVp": {
             "bins": {
@@ -1738,38 +1746,38 @@
                 "count": 469,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 239.69811951777936,
-                "rte_pct": 149.89322280786052
+                "mid": 240.20083584023044,
+                "rte_pct": 151.0698859285213
               },
               "large": {
                 "count": 502,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 67.60084550305994,
-                "rte_pct": 90.16925849239954
+                "mid": 68.63308261958335,
+                "rte_pct": 89.69016088601211
               },
               "negative": {
                 "count": 1048,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 106.08251005581789,
-                "rte_pct": 174.14555613150472
+                "mid": 104.45889655257372,
+                "rte_pct": 175.11641595825856
               },
               "small": {
                 "count": 707,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 68.39732556887725,
-                "rte_pct": 72.26085884850733
+                "mid": 68.38070165705417,
+                "rte_pct": 73.67493582724627
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2726,
-            "paper_MiD_overall": 157.73659298544064,
+            "paper_MiD_overall": 157.92382633444717,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 123.05635052087288
+            "weighted_RTE_pct": 124.11808139686158
           },
           "EuFGqTcqIz": {
             "bins": {
@@ -1777,38 +1785,38 @@
                 "count": 156,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 159.35449938405742,
-                "rte_pct": 70.91235499019527
+                "mid": 158.8566359649327,
+                "rte_pct": 76.19051773569893
               },
               "large": {
                 "count": 445,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 68.67028243246902,
-                "rte_pct": 82.59233307533576
+                "mid": 69.81771023882143,
+                "rte_pct": 78.68733777416902
               },
               "negative": {
                 "count": 1067,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 99.15652864176002,
-                "rte_pct": 162.43051505483803
+                "mid": 97.6569452380415,
+                "rte_pct": 159.1934321982665
               },
               "small": {
                 "count": 602,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 69.12830693631346,
-                "rte_pct": 58.743822965422886
+                "mid": 70.43394016647487,
+                "rte_pct": 61.35217283037972
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2270,
-            "paper_MiD_overall": 117.19842288034565,
+            "paper_MiD_overall": 117.30596558009512,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 77.58160919774188
+            "weighted_RTE_pct": 80.28898771420694
           },
           "GjMYZjmSQb": {
             "bins": {
@@ -1816,38 +1824,38 @@
                 "count": 134,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 143.74717133929738,
-                "rte_pct": 53.047832901392525
+                "mid": 142.0483201660314,
+                "rte_pct": 52.3454606693458
               },
               "large": {
                 "count": 698,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 67.23589198845634,
-                "rte_pct": 89.29117237692624
+                "mid": 67.21349731163974,
+                "rte_pct": 88.7465743138394
               },
               "negative": {
                 "count": 1056,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 56.9396904913526,
-                "rte_pct": 68.0356783070775
+                "mid": 56.51620687795279,
+                "rte_pct": 67.99459965285469
               },
               "small": {
                 "count": 845,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 53.81792370162632,
-                "rte_pct": 46.10035534727042
+                "mid": 53.29313935613502,
+                "rte_pct": 43.81246055247349
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2733,
-            "paper_MiD_overall": 100.43652102811748,
+            "paper_MiD_overall": 99.38507230881547,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 56.08670812327776
+            "weighted_RTE_pct": 54.99058589708435
           },
           "JaGC4Q9pgU": {
             "bins": {
@@ -1855,38 +1863,38 @@
                 "count": 280,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 159.1481458324794,
-                "rte_pct": 60.04978346069836
+                "mid": 161.04453637758215,
+                "rte_pct": 61.54728655539106
               },
               "large": {
                 "count": 432,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 85.72874739582292,
-                "rte_pct": 76.11092292485957
+                "mid": 86.34309407195138,
+                "rte_pct": 72.85328112238942
               },
               "negative": {
                 "count": 952,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 54.94780967226711,
-                "rte_pct": 60.620253568941635
+                "mid": 54.390995553520014,
+                "rte_pct": 61.335210757546236
               },
               "small": {
                 "count": 719,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 72.49873118384764,
-                "rte_pct": 48.579010810815184
+                "mid": 71.60228790054806,
+                "rte_pct": 46.85342305151116
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2383,
-            "paper_MiD_overall": 115.391347978203,
+            "paper_MiD_overall": 116.07636352150263,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 58.27171262297385
+            "weighted_RTE_pct": 58.248519381142444
           },
           "L36QTEoVkB": {
             "bins": {
@@ -1894,38 +1902,38 @@
                 "count": 190,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 233.48081079831786,
-                "rte_pct": 242.4841009297766
+                "mid": 229.54211367637959,
+                "rte_pct": 228.08703543069024
               },
               "large": {
                 "count": 551,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 76.53715340686736,
-                "rte_pct": 103.71764776662235
+                "mid": 76.94198488939219,
+                "rte_pct": 104.36145207106526
               },
               "negative": {
                 "count": 667,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 69.31811240334224,
-                "rte_pct": 105.57228861165605
+                "mid": 69.88774897437499,
+                "rte_pct": 105.20819718168438
               },
               "small": {
                 "count": 772,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 64.4799994440138,
-                "rte_pct": 71.43912601565937
+                "mid": 63.73351449170468,
+                "rte_pct": 66.72870746532038
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2180,
-            "paper_MiD_overall": 150.66993181338404,
+            "paper_MiD_overall": 148.5740845720779,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 163.60278190741397
+            "weighted_RTE_pct": 155.01909488021622
           },
           "LMHPShQkaU": {
             "bins": {
@@ -1933,38 +1941,38 @@
                 "count": 313,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 183.3300697905057,
-                "rte_pct": 110.11646557219699
+                "mid": 180.60856360542488,
+                "rte_pct": 119.39152604879037
               },
               "large": {
                 "count": 369,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 97.06296464067408,
-                "rte_pct": 98.98867020883202
+                "mid": 96.24749034863345,
+                "rte_pct": 97.56265569067196
               },
               "negative": {
                 "count": 1301,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 122.70073285931782,
-                "rte_pct": 130.41822619263834
+                "mid": 121.10145595078149,
+                "rte_pct": 128.24486844335266
               },
               "small": {
                 "count": 574,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 78.80381902607762,
-                "rte_pct": 80.18188490426044
+                "mid": 80.33054246279495,
+                "rte_pct": 82.82427660276923
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2557,
-            "paper_MiD_overall": 137.28255035307532,
+            "paper_MiD_overall": 136.13833917149242,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 102.05348789752367
+            "weighted_RTE_pct": 107.12379841862843
           },
           "OBneIVg4Cw": {
             "bins": {
@@ -1972,38 +1980,38 @@
                 "count": 488,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 327.9175502053342,
-                "rte_pct": 164.06280963211384
+                "mid": 326.8608146702321,
+                "rte_pct": 170.43851009628835
               },
               "large": {
                 "count": 388,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 69.28089541328559,
-                "rte_pct": 93.39330141893035
+                "mid": 70.46820055140174,
+                "rte_pct": 92.74074555355666
               },
               "negative": {
                 "count": 596,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 80.70431176052483,
-                "rte_pct": 107.69289939030581
+                "mid": 80.00427870029439,
+                "rte_pct": 106.02084759269361
               },
               "small": {
                 "count": 630,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 81.42884047506574,
-                "rte_pct": 92.95261702493525
+                "mid": 81.99719695717906,
+                "rte_pct": 96.51931373852459
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2102,
-            "paper_MiD_overall": 203.38594796256785,
+            "paper_MiD_overall": 203.07681434743935,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 130.0258100044611
+            "weighted_RTE_pct": 134.0512084843266
           },
           "OYgB6RGWcq": {
             "bins": {
@@ -2011,38 +2019,38 @@
                 "count": 179,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 147.53753797368162,
-                "rte_pct": 106.22366852442227
+                "mid": 148.7113572503207,
+                "rte_pct": 84.2176202214468
               },
               "large": {
                 "count": 413,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 84.47128355979297,
-                "rte_pct": 76.35054886032377
+                "mid": 84.82824940814537,
+                "rte_pct": 76.6280422757872
               },
               "negative": {
                 "count": 1888,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 158.70944522595238,
-                "rte_pct": 161.03535221461686
+                "mid": 160.48086600264216,
+                "rte_pct": 161.92361604512342
               },
               "small": {
                 "count": 522,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 64.47319966856762,
-                "rte_pct": 36.97115881377437
+                "mid": 64.15795612302698,
+                "rte_pct": 32.408999603570926
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 3002,
-            "paper_MiD_overall": 117.42880176598564,
+            "paper_MiD_overall": 118.1339770031472,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 87.94177201383751
+            "weighted_RTE_pct": 75.68667582388574
           },
           "Po6ePjWYAz": {
             "bins": {
@@ -2050,38 +2058,38 @@
                 "count": 278,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 167.62313443484211,
-                "rte_pct": 67.32963091073522
+                "mid": 168.08750458460193,
+                "rte_pct": 73.19357716877764
               },
               "large": {
                 "count": 369,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 78.62480306450901,
-                "rte_pct": 101.00310352474443
+                "mid": 79.91064294309749,
+                "rte_pct": 101.68786157098113
               },
               "negative": {
                 "count": 609,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 123.99595843503909,
-                "rte_pct": 179.2183184772394
+                "mid": 124.53759951648054,
+                "rte_pct": 166.89023071617225
               },
               "small": {
                 "count": 630,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 59.976511709851984,
-                "rte_pct": 54.23554932549522
+                "mid": 60.26197107094966,
+                "rte_pct": 52.63550364294216
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1886,
-            "paper_MiD_overall": 122.06659688033147,
+            "paper_MiD_overall": 122.56716785954366,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 77.95762245321455
+            "weighted_RTE_pct": 79.2452489059868
           },
           "Z30i8WuL2N": {
             "bins": {
@@ -2089,38 +2097,38 @@
                 "count": 299,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 174.80160333091,
-                "rte_pct": 92.56243637232275
+                "mid": 176.37022510180623,
+                "rte_pct": 96.90972046947225
               },
               "large": {
                 "count": 607,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 70.10393623791522,
-                "rte_pct": 106.6011454750555
+                "mid": 68.32316349911744,
+                "rte_pct": 105.44926633503012
               },
               "negative": {
                 "count": 670,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 94.8600034524606,
-                "rte_pct": 121.45861076735753
+                "mid": 97.41470292490234,
+                "rte_pct": 125.38594080458267
               },
               "small": {
                 "count": 658,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 87.91129966486558,
-                "rte_pct": 103.71307369901241
+                "mid": 87.42272744085602,
+                "rte_pct": 105.72335025804976
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2234,
-            "paper_MiD_overall": 130.27058553395224,
+            "paper_MiD_overall": 130.98571742556192,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 100.2011159201064
+            "weighted_RTE_pct": 103.25538602611233
           },
           "eX8t2nGd6O": {
             "bins": {
@@ -2128,38 +2136,38 @@
                 "count": 281,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 171.83621588180748,
-                "rte_pct": 86.28038747430723
+                "mid": 169.80059905355344,
+                "rte_pct": 89.05355947065539
               },
               "large": {
                 "count": 430,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 59.953407693099784,
-                "rte_pct": 76.45496245868208
+                "mid": 60.366070293952376,
+                "rte_pct": 73.17471391090464
               },
               "negative": {
                 "count": 733,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 55.727240089879494,
-                "rte_pct": 73.7087178860571
+                "mid": 55.442387385736794,
+                "rte_pct": 69.62130362238493
               },
               "small": {
                 "count": 748,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 68.42416003642903,
-                "rte_pct": 47.30929247723405
+                "mid": 68.37997433403493,
+                "rte_pct": 46.25370872555973
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2192,
-            "paper_MiD_overall": 118.01342073013038,
+            "paper_MiD_overall": 116.99513759495612,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 72.34934951479775
+            "weighted_RTE_pct": 72.68249410632458
           },
           "nRcwUlHyAd": {
             "bins": {
@@ -2167,38 +2175,38 @@
                 "count": 278,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 206.7317031516419,
-                "rte_pct": 107.71016568087428
+                "mid": 209.17563152236573,
+                "rte_pct": 103.94840017021069
               },
               "large": {
                 "count": 604,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 68.4151712491343,
-                "rte_pct": 75.3275431326137
+                "mid": 68.05113704615374,
+                "rte_pct": 75.37136526637353
               },
               "negative": {
                 "count": 365,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 103.20627344404961,
-                "rte_pct": 117.39343766012847
+                "mid": 102.93373926267473,
+                "rte_pct": 121.87761707027552
               },
               "small": {
                 "count": 902,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 70.38281727574942,
-                "rte_pct": 66.56447837688155
+                "mid": 70.5691937718455,
+                "rte_pct": 67.15589019353641
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2149,
-            "paper_MiD_overall": 141.64284122786415,
+            "paper_MiD_overall": 142.85706152361936,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 93.09652443277582
+            "weighted_RTE_pct": 91.84586537683117
           },
           "pakWgyPNTL": {
             "bins": {
@@ -2206,38 +2214,38 @@
                 "count": 333,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 211.71932188720697,
-                "rte_pct": 104.88910779080685
+                "mid": 213.29724799526613,
+                "rte_pct": 115.7299356263138
               },
               "large": {
                 "count": 479,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 69.75143227636721,
-                "rte_pct": 107.60829792913232
+                "mid": 70.03275185457258,
+                "rte_pct": 115.26610458613426
               },
               "negative": {
                 "count": 561,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 191.54276788745273,
-                "rte_pct": 240.6293934105364
+                "mid": 190.93806202179377,
+                "rte_pct": 243.66596086479842
               },
               "small": {
                 "count": 636,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 69.14647661784082,
-                "rte_pct": 71.16191132469015
+                "mid": 68.58095492696047,
+                "rte_pct": 70.70249116757934
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2009,
-            "paper_MiD_overall": 152.73302394533772,
+            "paper_MiD_overall": 153.31999186335784,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 108.61689642677734
+            "weighted_RTE_pct": 114.96892170852398
           },
           "pzJcg1OCfc": {
             "bins": {
@@ -2245,38 +2253,38 @@
                 "count": 129,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 166.79756774480106,
-                "rte_pct": 90.88417405182717
+                "mid": 166.15070042499966,
+                "rte_pct": 97.38403478833501
               },
               "large": {
                 "count": 260,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 66.85545447771055,
-                "rte_pct": 102.96222544976422
+                "mid": 65.61786155286315,
+                "rte_pct": 101.42591886358582
               },
               "negative": {
                 "count": 826,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 90.43016806250364,
-                "rte_pct": 132.3131936206623
+                "mid": 92.59086621643405,
+                "rte_pct": 130.58698247077035
               },
               "small": {
                 "count": 422,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 65.72281639939133,
-                "rte_pct": 76.58738195692051
+                "mid": 64.66986019904817,
+                "rte_pct": 75.47695110441843
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1637,
-            "paper_MiD_overall": 118.84419104623936,
+            "paper_MiD_overall": 118.297181049144,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 91.9458435200324
+            "weighted_RTE_pct": 94.53639285892866
           },
           "q2k6O0X6JY": {
             "bins": {
@@ -2284,38 +2292,38 @@
                 "count": 116,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 217.68166519203254,
-                "rte_pct": 210.17680406430935
+                "mid": 216.6381052647071,
+                "rte_pct": 190.54556427205242
               },
               "large": {
                 "count": 159,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 85.08872621967065,
-                "rte_pct": 176.30904032479603
+                "mid": 86.51195194457928,
+                "rte_pct": 180.44550083671365
               },
               "negative": {
                 "count": 626,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 88.03720064938574,
-                "rte_pct": 112.88795564995537
+                "mid": 87.11243314632907,
+                "rte_pct": 112.79845700102729
               },
               "small": {
                 "count": 343,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 89.93054429997409,
-                "rte_pct": 97.80128040521501
+                "mid": 90.78811836113223,
+                "rte_pct": 97.70626042097766
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1244,
-            "paper_MiD_overall": 153.13258857291413,
+            "paper_MiD_overall": 152.91792664978405,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 163.34848575119435
+            "weighted_RTE_pct": 153.90905604609358
           },
           "qGsgzl4Q8B": {
             "bins": {
@@ -2323,38 +2331,38 @@
                 "count": 150,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 179.83720823608084,
-                "rte_pct": 99.883884005329
+                "mid": 180.3224800498785,
+                "rte_pct": 95.78760034712921
               },
               "large": {
                 "count": 483,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 75.35943510700358,
-                "rte_pct": 88.63837949387464
+                "mid": 75.29443866528133,
+                "rte_pct": 86.95754479936627
               },
               "negative": {
                 "count": 609,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 112.04112734231234,
-                "rte_pct": 166.4734598719929
+                "mid": 110.68525414077126,
+                "rte_pct": 164.6896463846994
               },
               "small": {
                 "count": 580,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 80.51052160573768,
-                "rte_pct": 73.69199185988593
+                "mid": 82.12174209303994,
+                "rte_pct": 76.2318028450242
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1822,
-            "paper_MiD_overall": 132.8118168446933,
+            "paper_MiD_overall": 133.3957319334565,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 97.56072349721703
+            "weighted_RTE_pct": 95.92806014547844
           },
           "qoohcdtLDH": {
             "bins": {
@@ -2362,38 +2370,38 @@
                 "count": 185,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 167.58318426809183,
-                "rte_pct": 104.75265236068924
+                "mid": 166.18889872347978,
+                "rte_pct": 91.06756677023814
               },
               "large": {
                 "count": 460,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 75.8386228417779,
-                "rte_pct": 50.81967149242451
+                "mid": 75.6077246360042,
+                "rte_pct": 49.007101194678455
               },
               "negative": {
                 "count": 589,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 124.1469412494486,
-                "rte_pct": 119.14215155614549
+                "mid": 122.5237904610183,
+                "rte_pct": 126.43074105309678
               },
               "small": {
                 "count": 362,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 58.01607611635236,
-                "rte_pct": 27.935019018991575
+                "mid": 57.64935158856385,
+                "rte_pct": 27.94996458839278
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1596,
-            "paper_MiD_overall": 121.19497137807427,
+            "paper_MiD_overall": 120.2024063480113,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 77.75301419089911
+            "weighted_RTE_pct": 71.46255698641443
           },
           "t79dBxj1WS": {
             "bins": {
@@ -2401,38 +2409,38 @@
                 "count": 183,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 191.4086517727866,
-                "rte_pct": 72.09763286582233
+                "mid": 191.74903926456182,
+                "rte_pct": 75.00520179001992
               },
               "large": {
                 "count": 510,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 70.87876030343318,
-                "rte_pct": 87.35067498244034
+                "mid": 71.43617508259574,
+                "rte_pct": 89.51102073322551
               },
               "negative": {
                 "count": 637,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 151.13244133114227,
-                "rte_pct": 159.41693817783394
+                "mid": 157.15128893481958,
+                "rte_pct": 174.02491964484935
               },
               "small": {
                 "count": 687,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 74.76670260424778,
-                "rte_pct": 57.663459464602816
+                "mid": 75.87070588239519,
+                "rte_pct": 61.12409254342486
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2017,
-            "paper_MiD_overall": 140.33545683112519,
+            "paper_MiD_overall": 141.494477798741,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 78.02461558831945
+            "weighted_RTE_pct": 82.1934226958449
           },
           "vWp9XNYQ9V": {
             "bins": {
@@ -2440,38 +2448,38 @@
                 "count": 104,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 272.84661542074747,
-                "rte_pct": 329.4170076409618
+                "mid": 268.491325389669,
+                "rte_pct": 330.39318650943795
               },
               "large": {
                 "count": 330,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 63.35139339668748,
-                "rte_pct": 110.01880543623419
+                "mid": 64.30488670341686,
+                "rte_pct": 110.54341304955805
               },
               "negative": {
                 "count": 592,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 86.03592481298374,
-                "rte_pct": 106.09014456103404
+                "mid": 87.36188168149769,
+                "rte_pct": 108.1407218502092
               },
               "small": {
                 "count": 580,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 76.11052560756161,
-                "rte_pct": 88.5056824254431
+                "mid": 77.4315583984102,
+                "rte_pct": 87.90427757121219
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 1606,
-            "paper_MiD_overall": 174.19519721360933,
+            "paper_MiD_overall": 172.641807052849,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 212.87110354784068
+            "weighted_RTE_pct": 213.4362900160594
           },
           "xkiVthsGwf": {
             "bins": {
@@ -2479,47 +2487,47 @@
                 "count": 312,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 310.1062859978152,
-                "rte_pct": 313.6050151906594
+                "mid": 310.8317171359183,
+                "rte_pct": 312.78006871295753
               },
               "large": {
                 "count": 416,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 68.62834679067552,
-                "rte_pct": 139.15526336803174
+                "mid": 68.8926634187838,
+                "rte_pct": 134.97981099180652
               },
               "negative": {
                 "count": 1553,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 140.72555697798367,
-                "rte_pct": 156.19431919498223
+                "mid": 140.42465177215203,
+                "rte_pct": 157.02277180513255
               },
               "small": {
                 "count": 390,
                 "failure_count": 0,
                 "failure_rate_pct": 0.0,
-                "mid": 75.08309460220946,
-                "rte_pct": 87.81920591690297
+                "mid": 74.63328998880847,
+                "rte_pct": 90.28407845611912
               }
             },
             "delta_t_s": 0.1,
             "failure_count": 0,
             "failure_rate_pct": 0.0,
             "num_samples": 2671,
-            "paper_MiD_overall": 198.51346175643636,
+            "paper_MiD_overall": 198.73757708369527,
             "protocol": "garl_signed_v1",
-            "weighted_RTE_pct": 212.68322762670198
+            "weighted_RTE_pct": 212.67551617300842
           }
         },
         "protocol": "garl_signed_v1",
-        "sequence_macro_paper_MiD_overall": 145.48752966702665
+        "sequence_macro_paper_MiD_overall": 145.41124126226686
       }
     }
   },
   "distinct_from_S7": true,
-  "input_receipt_sha256": "28fafb6ad02fdf9f36662f87128ea6b735e120f04f3d985d9efd5bd51f10c63a",
+  "input_receipt_sha256": "b4c1dd71dc331d96200b8472554f33998d4913f15ea00d718dac71cc217121a7",
   "input_route": {
     "mixed_shards_never_opened": 616,
     "observations": 70339,
@@ -2542,41 +2550,41 @@
       "queries_without_valid_observation": 19
     }
   },
-  "model_receipt_sha256": "eb838a655f456b8767c1fb0024308459154527cdb0a47337c630763fcc55c8ec",
+  "model_receipt_sha256": "968aa0cd75bc6acf31bd2009aa59b8faa581f26ba41456a775bae35f04f1f6b8",
   "paired_PHOTO_minus_BOX": {
     "band_ci95": {
       "c": [
-        120.37990184378653,
-        155.24148023806217
+        120.47473393071684,
+        155.1630792080023
       ],
       "l": [
-        28.854874681884084,
-        35.95043139402048
+        28.905546246550475,
+        35.999848508373674
       ],
       "n": [
-        52.57880196934268,
-        75.79237516099462
+        52.23476710192161,
+        75.83829602709922
       ],
       "s": [
-        30.716325251364818,
-        36.877745445210536
+        30.782940793818213,
+        37.04206374265383
       ]
     },
     "band_point": {
-      "c": 137.12591102196936,
-      "l": 32.41652654671966,
-      "n": 64.06226776870288,
-      "s": 33.69142245054019
+      "c": 137.19103649111403,
+      "l": 32.4492705524973,
+      "n": 63.88400982815073,
+      "s": 33.819388602260105
     },
-    "ci95_high": 97.5426412715986,
-    "ci95_low": 79.53771603748173,
+    "ci95_high": 97.5549057091356,
+    "ci95_low": 79.61370313952618,
     "clusters": 32,
-    "point": 88.31826167768898,
+    "point": 88.37466286429985,
     "replicates": 10000,
     "seed": 20261129,
     "undefined_replicates": 0
   },
-  "predictions_sha256": "55299eea27b0c272a153c6f6051708f238b9bb7d3a064af49b0fe93faaf774b2",
+  "predictions_sha256": "8246321c5b2fdc48fae2977d4d56e1264af29cd31ffd88d5bbe58d43e98b8cf1",
   "protocol_sha256": "0b28d891c4cd0facd89c61dd2758b37233637403dec3c176039b72867903dfeb",
   "reserved_rows_materialized": false,
   "rows": 69448,
@@ -2591,38 +2599,38 @@
       "FRl": 0.0,
       "FRn": 0.0,
       "FRs": 0.0,
-      "MiDc": 79.86528261236961,
-      "MiDl": 40.848798954602906,
-      "MiDn": 40.09449399786925,
-      "MiDs": 38.81140043182909,
+      "MiDc": 79.79585298411304,
+      "MiDl": 40.77374523053648,
+      "MiDn": 40.11309405142666,
+      "MiDs": 38.86527180319648,
       "failed_rate": 0.0,
       "invalid_mid": 0.0,
-      "mean_MiD": 44.52769127220931,
+      "mean_MiD": 44.527149851795585,
       "n_c": 8115.0,
       "n_l": 14037.0,
       "n_n": 27460.0,
       "n_s": 19836.0,
       "num_samples": 69448.0,
-      "overall_MiD": 59.67039073098075
+      "overall_MiD": 59.646191961211784
     },
     "PHOTO_MS": {
       "FRc": 0.0,
       "FRl": 0.0,
       "FRn": 0.0,
       "FRs": 0.0,
-      "MiDc": 216.991193634339,
-      "MiDl": 73.26532550132256,
-      "MiDn": 104.15676176657212,
-      "MiDs": 72.50282288236927,
+      "MiDc": 216.98688947522712,
+      "MiDl": 73.22301578303379,
+      "MiDn": 103.99710387957738,
+      "MiDs": 72.68466040545655,
       "failed_rate": 0.0,
       "invalid_mid": 0.0,
-      "mean_MiD": 102.05649670558508,
+      "mean_MiD": 102.03624981243152,
       "n_c": 8115.0,
       "n_l": 14037.0,
       "n_n": 27460.0,
       "n_s": 19836.0,
       "num_samples": 69448.0,
-      "overall_MiD": 147.98865240866974
+      "overall_MiD": 148.02085482551166
     }
   },
   "threads": 2,

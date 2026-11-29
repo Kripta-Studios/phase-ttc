@@ -9,6 +9,7 @@ from operational.rgb_scale_matching.core import (
     history_features,
     measure_crops,
 )
+from operational.rgb_scale_matching.experiment import _measure_projected_batch
 
 
 def test_identical_textured_crops_select_unit_scale() -> None:
@@ -72,3 +73,44 @@ def test_history_uses_only_registered_causal_observation() -> None:
     assert photo.shape == box.shape == (29,)
     assert photo[-1] == box[-1] == np.float32(0.2)
     assert photo[-2] != box[-2]
+
+
+def test_projected_raw_and_cache_routes_are_exactly_identical() -> None:
+    rng = np.random.default_rng(11)
+    frames = rng.integers(0, 256, (1, 2, 3, 128, 128), dtype=np.uint8)
+    boxes = np.asarray([[[32, 34, 91, 94], [34, 35, 94, 97]]], dtype=np.float32)
+    times = np.asarray([[100_000, 300_000]], dtype=np.int64)
+    anchors = np.asarray([300_000], dtype=np.int64)
+    effective = np.asarray([[0, 0, 128, 128]], dtype=np.float32)
+    requested = effective.copy()
+    raw_route = _measure_projected_batch(frames, boxes, times, anchors, effective, requested)
+    cache_route = _measure_projected_batch(
+        frames.copy(),
+        boxes.copy(),
+        times.copy(),
+        anchors.copy(),
+        effective.copy(),
+        requested.copy(),
+    )
+    assert raw_route == cache_route
+
+
+def test_three_frame_route_uses_same_first_last_pair_as_cache_backend() -> None:
+    rng = np.random.default_rng(13)
+    frames = rng.integers(0, 256, (1, 3, 3, 128, 128), dtype=np.uint8)
+    boxes = np.asarray([[[31, 33, 90, 93], [32, 34, 92, 95], [34, 35, 94, 97]]], dtype=np.float32)
+    times = np.asarray([[100_000, 200_000, 300_000]], dtype=np.int64)
+    anchors = np.asarray([300_000], dtype=np.int64)
+    effective = np.asarray([[0, 0, 128, 128]], dtype=np.float32)
+    requested = effective.copy()
+    three = _measure_projected_batch(frames, boxes, times, anchors, effective, requested)
+    first_last = _measure_projected_batch(
+        frames[:, [0, -1]],
+        boxes[:, [0, -1]],
+        times[:, [0, -1]],
+        anchors,
+        effective,
+        requested,
+    )
+    assert three == first_last
+    assert np.isclose(three[0].dt_s, 0.2)

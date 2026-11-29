@@ -1,0 +1,2630 @@
+{
+  "claim_boundary": "exploratory dev32 OOF comparison on an already exposed cohort; not independent confirmation or benchmark SOTA",
+  "diagnostics": {
+    "BOX_MS": {
+      "mae_seconds": 2.10089775358198,
+      "median_absolute_error_seconds": 0.6608036917218092,
+      "sequence_macro": {
+        "per_sequence": {
+          "2JkLL5W891": {
+            "bins": {
+              "crucial": {
+                "count": 343,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 69.01953750058826,
+                "rte_pct": 21.92915625993196
+              },
+              "large": {
+                "count": 323,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 42.59497238400485,
+                "rte_pct": 55.84396614572471
+              },
+              "negative": {
+                "count": 576,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 35.55235730267372,
+                "rte_pct": 42.04138059017469
+              },
+              "small": {
+                "count": 704,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 40.99856816571943,
+                "rte_pct": 32.10561777901581
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1946,
+            "paper_MiD_overall": 54.62407216867781,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 30.384798137260663
+          },
+          "2Y46OkK3ff": {
+            "bins": {
+              "crucial": {
+                "count": 273,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 74.282604310634,
+                "rte_pct": 27.110158397745913
+              },
+              "large": {
+                "count": 673,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 37.065008361119396,
+                "rte_pct": 41.63705761598026
+              },
+              "negative": {
+                "count": 1328,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 30.08590820047875,
+                "rte_pct": 30.818088306105167
+              },
+              "small": {
+                "count": 897,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 33.46873404052035,
+                "rte_pct": 18.136726209590982
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 3171,
+            "paper_MiD_overall": 53.89701402363293,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 26.241611653958795
+          },
+          "2cyv0Oedzg": {
+            "bins": {
+              "crucial": {
+                "count": 173,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 106.59938238562482,
+                "rte_pct": 36.43012998958492
+              },
+              "large": {
+                "count": 261,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 58.19445821472535,
+                "rte_pct": 61.07313703669957
+              },
+              "negative": {
+                "count": 718,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 45.75328449325866,
+                "rte_pct": 39.573388508760864
+              },
+              "small": {
+                "count": 379,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 47.480597435476284,
+                "rte_pct": 40.68802752827412
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1531,
+            "paper_MiD_overall": 77.93864469425371,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 40.48612580782074
+          },
+          "5ilM1PX2vz": {
+            "bins": {
+              "crucial": {
+                "count": 191,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 86.0295638054386,
+                "rte_pct": 29.378429036480384
+              },
+              "large": {
+                "count": 255,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 48.46510718363166,
+                "rte_pct": 58.733515883041036
+              },
+              "negative": {
+                "count": 1225,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 56.513143052162924,
+                "rte_pct": 66.51953797408417
+              },
+              "small": {
+                "count": 456,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.464038223959044,
+                "rte_pct": 27.340847173981448
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2127,
+            "paper_MiD_overall": 65.35181839348647,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 35.41677405614715
+          },
+          "6WCDpro5rE": {
+            "bins": {
+              "crucial": {
+                "count": 112,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 83.40179268239056,
+                "rte_pct": 36.570351508260465
+              },
+              "large": {
+                "count": 529,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 36.057515998160866,
+                "rte_pct": 49.545189414577045
+              },
+              "negative": {
+                "count": 1153,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 38.722428970518735,
+                "rte_pct": 36.63330153803351
+              },
+              "small": {
+                "count": 565,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 37.53413462004233,
+                "rte_pct": 28.108339817013213
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2359,
+            "paper_MiD_overall": 60.43913122407594,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 35.33552679449525
+          },
+          "6h5yRW2LGc": {
+            "bins": {
+              "crucial": {
+                "count": 375,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 94.30059011763595,
+                "rte_pct": 22.42201678906085
+              },
+              "large": {
+                "count": 501,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 45.54813277037875,
+                "rte_pct": 33.742600770804465
+              },
+              "negative": {
+                "count": 610,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 34.053203613263676,
+                "rte_pct": 32.07800319872314
+              },
+              "small": {
+                "count": 617,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 42.41609194159143,
+                "rte_pct": 26.493555230361412
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2103,
+            "paper_MiD_overall": 67.83525627965966,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 25.741135360591613
+          },
+          "8SdieOgbva": {
+            "bins": {
+              "crucial": {
+                "count": 454,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 83.37909534088972,
+                "rte_pct": 24.232811885953975
+              },
+              "large": {
+                "count": 502,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 44.01149769237675,
+                "rte_pct": 50.69109206659406
+              },
+              "negative": {
+                "count": 1161,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 44.001099304985246,
+                "rte_pct": 32.82979698253557
+              },
+              "small": {
+                "count": 793,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 51.032751396889296,
+                "rte_pct": 36.798283292823754
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2910,
+            "paper_MiD_overall": 65.80063278924786,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 31.507979835737075
+          },
+          "9ITOs4twfk": {
+            "bins": {
+              "crucial": {
+                "count": 444,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 62.76031959443464,
+                "rte_pct": 21.698972281048217
+              },
+              "large": {
+                "count": 636,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 44.957822209644334,
+                "rte_pct": 59.20763870139368
+              },
+              "negative": {
+                "count": 1257,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 36.914714606824326,
+                "rte_pct": 44.63999277123921
+              },
+              "small": {
+                "count": 880,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 40.38355760439863,
+                "rte_pct": 27.80029036783011
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 3217,
+            "paper_MiD_overall": 51.68248076018378,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 29.57433639813643
+          },
+          "A1Nhv0KtmL": {
+            "bins": {
+              "crucial": {
+                "count": 238,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 82.34710189417686,
+                "rte_pct": 30.084701138931457
+              },
+              "large": {
+                "count": 234,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 45.01424176913868,
+                "rte_pct": 48.23132306998887
+              },
+              "negative": {
+                "count": 749,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 44.23281315793158,
+                "rte_pct": 46.4241081343146
+              },
+              "small": {
+                "count": 457,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 41.41119810983228,
+                "rte_pct": 28.472208450261007
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1678,
+            "paper_MiD_overall": 62.52161587274513,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 33.049556224974374
+          },
+          "ClXqVoZOFu": {
+            "bins": {
+              "crucial": {
+                "count": 222,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 61.54916431249004,
+                "rte_pct": 18.81861879661351
+              },
+              "large": {
+                "count": 586,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 36.490376196106325,
+                "rte_pct": 32.96230347862236
+              },
+              "negative": {
+                "count": 949,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 29.43585419166778,
+                "rte_pct": 33.38557115673884
+              },
+              "small": {
+                "count": 805,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 33.26260374093566,
+                "rte_pct": 24.74178079901249
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2562,
+            "paper_MiD_overall": 47.34598631730313,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 23.466631101546625
+          },
+          "CzyQ8HKP6X": {
+            "bins": {
+              "crucial": {
+                "count": 246,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 97.71784850749582,
+                "rte_pct": 48.70648081338509
+              },
+              "large": {
+                "count": 404,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 35.833447911411625,
+                "rte_pct": 32.85861269049598
+              },
+              "negative": {
+                "count": 715,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.58714256130069,
+                "rte_pct": 37.003770339452494
+              },
+              "small": {
+                "count": 581,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 38.26326187033587,
+                "rte_pct": 25.47046684391806
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1946,
+            "paper_MiD_overall": 67.8799618621199,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 38.98061876286281
+          },
+          "DGqicHUGWb": {
+            "bins": {
+              "crucial": {
+                "count": 187,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 68.3169796233325,
+                "rte_pct": 14.19367504023137
+              },
+              "large": {
+                "count": 228,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 29.781912028336667,
+                "rte_pct": 39.92662692199585
+              },
+              "negative": {
+                "count": 74,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.0443693128967,
+                "rte_pct": 20.298284802765775
+              },
+              "small": {
+                "count": 393,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 33.34627100193384,
+                "rte_pct": 16.698189279996644
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 882,
+            "paper_MiD_overall": 51.04499924636974,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 18.12878547659084
+          },
+          "EllUE6bwVp": {
+            "bins": {
+              "crucial": {
+                "count": 469,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 110.93370875284471,
+                "rte_pct": 49.21285245964062
+              },
+              "large": {
+                "count": 502,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 51.6473645609879,
+                "rte_pct": 67.17121565381117
+              },
+              "negative": {
+                "count": 1048,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 41.666213292723846,
+                "rte_pct": 48.73731789961877
+              },
+              "small": {
+                "count": 707,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 44.33071486102131,
+                "rte_pct": 25.399813454686438
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2726,
+            "paper_MiD_overall": 78.09742662009992,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 43.81722362156924
+          },
+          "EuFGqTcqIz": {
+            "bins": {
+              "crucial": {
+                "count": 156,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 70.62315144972682,
+                "rte_pct": 25.002723240974493
+              },
+              "large": {
+                "count": 445,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 33.11252640953307,
+                "rte_pct": 45.367353539395005
+              },
+              "negative": {
+                "count": 1067,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 34.55037757766164,
+                "rte_pct": 30.200939925442803
+              },
+              "small": {
+                "count": 602,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 35.25953426880976,
+                "rte_pct": 27.27708480522108
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2270,
+            "paper_MiD_overall": 52.65572640422581,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 28.24131640853735
+          },
+          "GjMYZjmSQb": {
+            "bins": {
+              "crucial": {
+                "count": 134,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 77.07784030316915,
+                "rte_pct": 28.291385065009376
+              },
+              "large": {
+                "count": 698,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 36.0126256895795,
+                "rte_pct": 36.0363198505035
+              },
+              "negative": {
+                "count": 1056,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 31.57835129832952,
+                "rte_pct": 28.681234811808874
+              },
+              "small": {
+                "count": 845,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 27.900668104192704,
+                "rte_pct": 16.758287444058528
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2733,
+            "paper_MiD_overall": 53.668218281633294,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 25.644934231953485
+          },
+          "JaGC4Q9pgU": {
+            "bins": {
+              "crucial": {
+                "count": 280,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 78.77089041392966,
+                "rte_pct": 25.43059795387488
+              },
+              "large": {
+                "count": 432,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 32.08005983620682,
+                "rte_pct": 33.76446574744673
+              },
+              "negative": {
+                "count": 952,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 29.95841923488241,
+                "rte_pct": 26.925732772550454
+              },
+              "small": {
+                "count": 719,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 35.364687920051665,
+                "rte_pct": 20.377521946538515
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2383,
+            "paper_MiD_overall": 56.198699490089254,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 24.897575412898714
+          },
+          "L36QTEoVkB": {
+            "bins": {
+              "crucial": {
+                "count": 190,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 70.3430601341614,
+                "rte_pct": 18.5227836422772
+              },
+              "large": {
+                "count": 551,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 38.01848036751504,
+                "rte_pct": 39.29130886714329
+              },
+              "negative": {
+                "count": 667,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 41.60570759932391,
+                "rte_pct": 41.24486924149526
+              },
+              "small": {
+                "count": 772,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 31.96557515073743,
+                "rte_pct": 23.204808586159754
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2180,
+            "paper_MiD_overall": 52.72362140898582,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 24.276452207850383
+          },
+          "LMHPShQkaU": {
+            "bins": {
+              "crucial": {
+                "count": 313,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 93.48795750429308,
+                "rte_pct": 51.53013857698532
+              },
+              "large": {
+                "count": 369,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 45.16424009422974,
+                "rte_pct": 53.012819687332644
+              },
+              "negative": {
+                "count": 1301,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 32.93477359013563,
+                "rte_pct": 23.620139097701372
+              },
+              "small": {
+                "count": 574,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 48.25782823639825,
+                "rte_pct": 50.05364550018432
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2557,
+            "paper_MiD_overall": 69.03122859150255,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 48.444458817051355
+          },
+          "OBneIVg4Cw": {
+            "bins": {
+              "crucial": {
+                "count": 488,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 92.32733370760515,
+                "rte_pct": 33.164079305608745
+              },
+              "large": {
+                "count": 388,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 41.628804403882285,
+                "rte_pct": 55.49125813205186
+              },
+              "negative": {
+                "count": 596,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.472539008635735,
+                "rte_pct": 39.25872576717588
+              },
+              "small": {
+                "count": 630,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 52.40290750772406,
+                "rte_pct": 48.0513049806382
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2102,
+            "paper_MiD_overall": 69.9946734473716,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 40.472429536918604
+          },
+          "OYgB6RGWcq": {
+            "bins": {
+              "crucial": {
+                "count": 179,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 50.409605551053154,
+                "rte_pct": 13.052970928170216
+              },
+              "large": {
+                "count": 413,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.274402801840246,
+                "rte_pct": 47.0718286894878
+              },
+              "negative": {
+                "count": 1888,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 37.013235668521446,
+                "rte_pct": 32.52864166061879
+              },
+              "small": {
+                "count": 522,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 32.273985865459395,
+                "rte_pct": 18.993771504773928
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 3002,
+            "paper_MiD_overall": 42.51576238220056,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 20.184663950527945
+          },
+          "Po6ePjWYAz": {
+            "bins": {
+              "crucial": {
+                "count": 278,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 63.98625547226999,
+                "rte_pct": 15.922725263620839
+              },
+              "large": {
+                "count": 369,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.24917828159594,
+                "rte_pct": 45.57035686982012
+              },
+              "negative": {
+                "count": 609,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 55.330936882294175,
+                "rte_pct": 68.68721881244183
+              },
+              "small": {
+                "count": 630,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 35.09630798582153,
+                "rte_pct": 23.418990097160904
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1886,
+            "paper_MiD_overall": 51.98003164827047,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 26.41281722918489
+          },
+          "Z30i8WuL2N": {
+            "bins": {
+              "crucial": {
+                "count": 299,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 58.874563200931334,
+                "rte_pct": 16.52591682987367
+              },
+              "large": {
+                "count": 607,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.72226526926727,
+                "rte_pct": 41.49244604387098
+              },
+              "negative": {
+                "count": 670,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 53.86402124807304,
+                "rte_pct": 65.10355170843327
+              },
+              "small": {
+                "count": 658,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 37.40175106931053,
+                "rte_pct": 20.23425324554774
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2234,
+            "paper_MiD_overall": 50.016435572992854,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 24.99283416383158
+          },
+          "eX8t2nGd6O": {
+            "bins": {
+              "crucial": {
+                "count": 281,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 73.33664312646862,
+                "rte_pct": 20.80961222527021
+              },
+              "large": {
+                "count": 430,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 43.869836795645085,
+                "rte_pct": 49.70265896058416
+              },
+              "negative": {
+                "count": 733,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.680585472068856,
+                "rte_pct": 47.03021803770701
+              },
+              "small": {
+                "count": 748,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 46.11078616943556,
+                "rte_pct": 31.05828206739083
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2192,
+            "paper_MiD_overall": 58.85659964083637,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 29.395578432681475
+          },
+          "nRcwUlHyAd": {
+            "bins": {
+              "crucial": {
+                "count": 278,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 91.37206200363904,
+                "rte_pct": 37.16726940922269
+              },
+              "large": {
+                "count": 604,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 44.19781057455039,
+                "rte_pct": 47.89421913399294
+              },
+              "negative": {
+                "count": 365,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 55.72796254580762,
+                "rte_pct": 67.92998731883702
+              },
+              "small": {
+                "count": 902,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 35.64014623285202,
+                "rte_pct": 21.37521576972117
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2149,
+            "paper_MiD_overall": 66.37065218371093,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 36.578620080810694
+          },
+          "pakWgyPNTL": {
+            "bins": {
+              "crucial": {
+                "count": 333,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 87.21941926600283,
+                "rte_pct": 35.91188981647328
+              },
+              "large": {
+                "count": 479,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 38.93864525117657,
+                "rte_pct": 43.5023640747074
+              },
+              "negative": {
+                "count": 561,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 43.344755325278,
+                "rte_pct": 43.14923497220274
+              },
+              "small": {
+                "count": 636,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 48.09218097607469,
+                "rte_pct": 35.317818395958824
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2009,
+            "paper_MiD_overall": 66.26570398346928,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 37.21645033171529
+          },
+          "pzJcg1OCfc": {
+            "bins": {
+              "crucial": {
+                "count": 129,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 63.9533167058904,
+                "rte_pct": 17.777259917420672
+              },
+              "large": {
+                "count": 260,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 44.03403462677903,
+                "rte_pct": 50.155044273827734
+              },
+              "negative": {
+                "count": 826,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 38.97360607733588,
+                "rte_pct": 40.111978054710924
+              },
+              "small": {
+                "count": 422,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 35.926500317376146,
+                "rte_pct": 23.85472995470043
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1637,
+            "paper_MiD_overall": 51.055372518569534,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 25.071751177974328
+          },
+          "q2k6O0X6JY": {
+            "bins": {
+              "crucial": {
+                "count": 116,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 88.57325676401723,
+                "rte_pct": 63.27095240059405
+              },
+              "large": {
+                "count": 159,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.165036609721376,
+                "rte_pct": 39.78776102588761
+              },
+              "negative": {
+                "count": 626,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 33.26410322518907,
+                "rte_pct": 26.537523423344396
+              },
+              "small": {
+                "count": 343,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 34.864671605406414,
+                "rte_pct": 17.18580666731274
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1244,
+            "paper_MiD_overall": 61.98894384712159,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 43.42374664541405
+          },
+          "qGsgzl4Q8B": {
+            "bins": {
+              "crucial": {
+                "count": 150,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 62.67407265553734,
+                "rte_pct": 22.300468019067097
+              },
+              "large": {
+                "count": 483,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 34.18280083199146,
+                "rte_pct": 26.735065852304846
+              },
+              "negative": {
+                "count": 609,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 45.326729064534646,
+                "rte_pct": 58.27659066326587
+              },
+              "small": {
+                "count": 580,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 27.96326928538219,
+                "rte_pct": 14.256560467042979
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1822,
+            "paper_MiD_overall": 47.67697010303593,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 23.928367801203514
+          },
+          "qoohcdtLDH": {
+            "bins": {
+              "crucial": {
+                "count": 185,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 69.05065282982896,
+                "rte_pct": 19.705707756299798
+              },
+              "large": {
+                "count": 460,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 38.74340558260427,
+                "rte_pct": 36.562388991236396
+              },
+              "negative": {
+                "count": 589,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 39.61357773254335,
+                "rte_pct": 44.20845432150355
+              },
+              "small": {
+                "count": 362,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 37.72878337797669,
+                "rte_pct": 36.414755442640946
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1596,
+            "paper_MiD_overall": 53.67965975982225,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 28.854364842216178
+          },
+          "t79dBxj1WS": {
+            "bins": {
+              "crucial": {
+                "count": 183,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 56.13432883575199,
+                "rte_pct": 13.067897978404805
+              },
+              "large": {
+                "count": 510,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 52.78989643617444,
+                "rte_pct": 59.23255202445975
+              },
+              "negative": {
+                "count": 637,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 40.724498520120505,
+                "rte_pct": 46.2533495704961
+              },
+              "small": {
+                "count": 687,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 35.71132750894385,
+                "rte_pct": 23.146235150787774
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2017,
+            "paper_MiD_overall": 48.13200216618864,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 24.02640969393432
+          },
+          "vWp9XNYQ9V": {
+            "bins": {
+              "crucial": {
+                "count": 104,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 46.19645199933248,
+                "rte_pct": 11.360481675817105
+              },
+              "large": {
+                "count": 330,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 45.777197548146304,
+                "rte_pct": 63.526855808680786
+              },
+              "negative": {
+                "count": 592,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 55.03665204184886,
+                "rte_pct": 80.81295751812303
+              },
+              "small": {
+                "count": 580,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 40.89875048927226,
+                "rte_pct": 30.67747781165185
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1606,
+            "paper_MiD_overall": 45.44923610544743,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 29.31746551408449
+          },
+          "xkiVthsGwf": {
+            "bins": {
+              "crucial": {
+                "count": 312,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 97.51173240236517,
+                "rte_pct": 29.506156827379716
+              },
+              "large": {
+                "count": 416,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 35.800350192020105,
+                "rte_pct": 32.57667074926161
+              },
+              "negative": {
+                "count": 1553,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 45.65977481046039,
+                "rte_pct": 47.10188920682078
+              },
+              "small": {
+                "count": 390,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 45.025134195401215,
+                "rte_pct": 34.58885777072056
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2671,
+            "paper_MiD_overall": 70.409418960051,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 33.09759174051426
+          }
+        },
+        "protocol": "garl_signed_v1",
+        "sequence_macro_paper_MiD_overall": 58.53524989835566
+      }
+    },
+    "PHOTO_MS": {
+      "mae_seconds": 5.653882727356164,
+      "median_absolute_error_seconds": 1.5574774830865707,
+      "sequence_macro": {
+        "per_sequence": {
+          "2JkLL5W891": {
+            "bins": {
+              "crucial": {
+                "count": 343,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 194.10845838482362,
+                "rte_pct": 99.54360863739498
+              },
+              "large": {
+                "count": 323,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 72.98209885089393,
+                "rte_pct": 141.74200537615286
+              },
+              "negative": {
+                "count": 576,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 58.00828861496796,
+                "rte_pct": 79.15916723070183
+              },
+              "small": {
+                "count": 704,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 72.61031634306966,
+                "rte_pct": 86.1306821139133
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1946,
+            "paper_MiD_overall": 131.93636284191888,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 97.70112621355696
+          },
+          "2Y46OkK3ff": {
+            "bins": {
+              "crucial": {
+                "count": 273,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 182.20774610413352,
+                "rte_pct": 93.1947589038894
+              },
+              "large": {
+                "count": 673,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 75.66786217087414,
+                "rte_pct": 85.59737177972396
+              },
+              "negative": {
+                "count": 1328,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 74.0161523093736,
+                "rte_pct": 107.94675671977873
+              },
+              "small": {
+                "count": 897,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 75.41889296724234,
+                "rte_pct": 78.20578707810573
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 3171,
+            "paper_MiD_overall": 128.69794239026425,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 89.41352842532667
+          },
+          "2cyv0Oedzg": {
+            "bins": {
+              "crucial": {
+                "count": 173,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 259.92393489105865,
+                "rte_pct": 169.52300207179917
+              },
+              "large": {
+                "count": 261,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 78.92146107874845,
+                "rte_pct": 106.36778926713868
+              },
+              "negative": {
+                "count": 718,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 114.79773739164871,
+                "rte_pct": 122.31799866095422
+              },
+              "small": {
+                "count": 379,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 86.50917183675297,
+                "rte_pct": 84.50593118138717
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1531,
+            "paper_MiD_overall": 175.28663884359494,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 132.98185918312504
+          },
+          "5ilM1PX2vz": {
+            "bins": {
+              "crucial": {
+                "count": 191,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 298.94830240126527,
+                "rte_pct": 158.53840498504317
+              },
+              "large": {
+                "count": 255,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 81.76892094191925,
+                "rte_pct": 143.41224377237958
+              },
+              "negative": {
+                "count": 1225,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 131.51408279037213,
+                "rte_pct": 165.81924489677965
+              },
+              "small": {
+                "count": 456,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 84.08480121045913,
+                "rte_pct": 98.15783697141477
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2127,
+            "paper_MiD_overall": 196.0278919369995,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 139.63970245086196
+          },
+          "6WCDpro5rE": {
+            "bins": {
+              "crucial": {
+                "count": 112,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 198.78395015038808,
+                "rte_pct": 129.1421489761284
+              },
+              "large": {
+                "count": 529,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 65.56721867537289,
+                "rte_pct": 68.86920203814029
+              },
+              "negative": {
+                "count": 1153,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 99.43612339033037,
+                "rte_pct": 149.19733670405014
+              },
+              "small": {
+                "count": 565,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 65.31138699474674,
+                "rte_pct": 55.74079396827878
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2359,
+            "paper_MiD_overall": 135.4857253801884,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 103.09996655276689
+          },
+          "6h5yRW2LGc": {
+            "bins": {
+              "crucial": {
+                "count": 375,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 256.2960806772298,
+                "rte_pct": 148.42550727608315
+              },
+              "large": {
+                "count": 501,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 69.45764816451182,
+                "rte_pct": 119.41678198501357
+              },
+              "negative": {
+                "count": 610,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 56.803534631096625,
+                "rte_pct": 71.963697224043
+              },
+              "small": {
+                "count": 617,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 80.09925486718983,
+                "rte_pct": 99.52251736249421
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2103,
+            "paper_MiD_overall": 164.80393507833267,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 123.2075567676955
+          },
+          "8SdieOgbva": {
+            "bins": {
+              "crucial": {
+                "count": 454,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 263.6461160836177,
+                "rte_pct": 216.28048663760342
+              },
+              "large": {
+                "count": 502,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 85.94585707139571,
+                "rte_pct": 101.95730350323569
+              },
+              "negative": {
+                "count": 1161,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 121.24508912790058,
+                "rte_pct": 158.00472682828712
+              },
+              "small": {
+                "count": 793,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 87.6136408108301,
+                "rte_pct": 96.43696158706565
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2910,
+            "paper_MiD_overall": 178.8262449049875,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 163.0675348280737
+          },
+          "9ITOs4twfk": {
+            "bins": {
+              "crucial": {
+                "count": 444,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 174.33604523996974,
+                "rte_pct": 71.38236749785732
+              },
+              "large": {
+                "count": 636,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 86.43241265265064,
+                "rte_pct": 99.69455738520534
+              },
+              "negative": {
+                "count": 1257,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 103.65488286103039,
+                "rte_pct": 131.26505927766672
+              },
+              "small": {
+                "count": 880,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 71.75756957032401,
+                "rte_pct": 65.71421412674452
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 3217,
+            "paper_MiD_overall": 127.70402304245017,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 78.50140965323922
+          },
+          "A1Nhv0KtmL": {
+            "bins": {
+              "crucial": {
+                "count": 238,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 215.08860923188226,
+                "rte_pct": 89.15315929916038
+              },
+              "large": {
+                "count": 234,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 58.63446096963336,
+                "rte_pct": 81.35836505417817
+              },
+              "negative": {
+                "count": 749,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 96.9531537034995,
+                "rte_pct": 147.6662711863805
+              },
+              "small": {
+                "count": 457,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 64.70029363112836,
+                "rte_pct": 35.002320054932596
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1678,
+            "paper_MiD_overall": 142.51315417259295,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 77.97973929011584
+          },
+          "ClXqVoZOFu": {
+            "bins": {
+              "crucial": {
+                "count": 222,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 143.82735290269284,
+                "rte_pct": 52.90223478940694
+              },
+              "large": {
+                "count": 586,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 65.25429538774303,
+                "rte_pct": 93.71453495364842
+              },
+              "negative": {
+                "count": 949,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 71.88593545926031,
+                "rte_pct": 75.39510461488769
+              },
+              "small": {
+                "count": 805,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 67.92354556886785,
+                "rte_pct": 54.80754256046279
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2562,
+            "paper_MiD_overall": 106.00476320670711,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 59.80434411969592
+          },
+          "CzyQ8HKP6X": {
+            "bins": {
+              "crucial": {
+                "count": 246,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 250.2471760235627,
+                "rte_pct": 171.63393022505468
+              },
+              "large": {
+                "count": 404,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 56.503314103747094,
+                "rte_pct": 88.45086736826096
+              },
+              "negative": {
+                "count": 715,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 81.40813407933977,
+                "rte_pct": 106.44126071682989
+              },
+              "small": {
+                "count": 581,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 56.92520907379337,
+                "rte_pct": 42.45555357657212
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1946,
+            "paper_MiD_overall": 155.99229555222806,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 118.04284399400805
+          },
+          "DGqicHUGWb": {
+            "bins": {
+              "crucial": {
+                "count": 187,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 283.5961767741289,
+                "rte_pct": 214.72726132399026
+              },
+              "large": {
+                "count": 228,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 96.48326121077072,
+                "rte_pct": 91.12422745748957
+              },
+              "negative": {
+                "count": 74,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 277.3288841324864,
+                "rte_pct": 283.62014694688503
+              },
+              "small": {
+                "count": 393,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 99.52800115123482,
+                "rte_pct": 111.13600556740131
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 882,
+            "paper_MiD_overall": 209.03770326676062,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 178.17886977265297
+          },
+          "EllUE6bwVp": {
+            "bins": {
+              "crucial": {
+                "count": 469,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 239.69811951777936,
+                "rte_pct": 149.89322280786052
+              },
+              "large": {
+                "count": 502,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 67.60084550305994,
+                "rte_pct": 90.16925849239954
+              },
+              "negative": {
+                "count": 1048,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 106.08251005581789,
+                "rte_pct": 174.14555613150472
+              },
+              "small": {
+                "count": 707,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 68.39732556887725,
+                "rte_pct": 72.26085884850733
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2726,
+            "paper_MiD_overall": 157.73659298544064,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 123.05635052087288
+          },
+          "EuFGqTcqIz": {
+            "bins": {
+              "crucial": {
+                "count": 156,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 159.35449938405742,
+                "rte_pct": 70.91235499019527
+              },
+              "large": {
+                "count": 445,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 68.67028243246902,
+                "rte_pct": 82.59233307533576
+              },
+              "negative": {
+                "count": 1067,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 99.15652864176002,
+                "rte_pct": 162.43051505483803
+              },
+              "small": {
+                "count": 602,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 69.12830693631346,
+                "rte_pct": 58.743822965422886
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2270,
+            "paper_MiD_overall": 117.19842288034565,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 77.58160919774188
+          },
+          "GjMYZjmSQb": {
+            "bins": {
+              "crucial": {
+                "count": 134,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 143.74717133929738,
+                "rte_pct": 53.047832901392525
+              },
+              "large": {
+                "count": 698,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 67.23589198845634,
+                "rte_pct": 89.29117237692624
+              },
+              "negative": {
+                "count": 1056,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 56.9396904913526,
+                "rte_pct": 68.0356783070775
+              },
+              "small": {
+                "count": 845,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 53.81792370162632,
+                "rte_pct": 46.10035534727042
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2733,
+            "paper_MiD_overall": 100.43652102811748,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 56.08670812327776
+          },
+          "JaGC4Q9pgU": {
+            "bins": {
+              "crucial": {
+                "count": 280,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 159.1481458324794,
+                "rte_pct": 60.04978346069836
+              },
+              "large": {
+                "count": 432,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 85.72874739582292,
+                "rte_pct": 76.11092292485957
+              },
+              "negative": {
+                "count": 952,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 54.94780967226711,
+                "rte_pct": 60.620253568941635
+              },
+              "small": {
+                "count": 719,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 72.49873118384764,
+                "rte_pct": 48.579010810815184
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2383,
+            "paper_MiD_overall": 115.391347978203,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 58.27171262297385
+          },
+          "L36QTEoVkB": {
+            "bins": {
+              "crucial": {
+                "count": 190,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 233.48081079831786,
+                "rte_pct": 242.4841009297766
+              },
+              "large": {
+                "count": 551,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 76.53715340686736,
+                "rte_pct": 103.71764776662235
+              },
+              "negative": {
+                "count": 667,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 69.31811240334224,
+                "rte_pct": 105.57228861165605
+              },
+              "small": {
+                "count": 772,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 64.4799994440138,
+                "rte_pct": 71.43912601565937
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2180,
+            "paper_MiD_overall": 150.66993181338404,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 163.60278190741397
+          },
+          "LMHPShQkaU": {
+            "bins": {
+              "crucial": {
+                "count": 313,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 183.3300697905057,
+                "rte_pct": 110.11646557219699
+              },
+              "large": {
+                "count": 369,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 97.06296464067408,
+                "rte_pct": 98.98867020883202
+              },
+              "negative": {
+                "count": 1301,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 122.70073285931782,
+                "rte_pct": 130.41822619263834
+              },
+              "small": {
+                "count": 574,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 78.80381902607762,
+                "rte_pct": 80.18188490426044
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2557,
+            "paper_MiD_overall": 137.28255035307532,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 102.05348789752367
+          },
+          "OBneIVg4Cw": {
+            "bins": {
+              "crucial": {
+                "count": 488,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 327.9175502053342,
+                "rte_pct": 164.06280963211384
+              },
+              "large": {
+                "count": 388,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 69.28089541328559,
+                "rte_pct": 93.39330141893035
+              },
+              "negative": {
+                "count": 596,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 80.70431176052483,
+                "rte_pct": 107.69289939030581
+              },
+              "small": {
+                "count": 630,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 81.42884047506574,
+                "rte_pct": 92.95261702493525
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2102,
+            "paper_MiD_overall": 203.38594796256785,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 130.0258100044611
+          },
+          "OYgB6RGWcq": {
+            "bins": {
+              "crucial": {
+                "count": 179,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 147.53753797368162,
+                "rte_pct": 106.22366852442227
+              },
+              "large": {
+                "count": 413,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 84.47128355979297,
+                "rte_pct": 76.35054886032377
+              },
+              "negative": {
+                "count": 1888,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 158.70944522595238,
+                "rte_pct": 161.03535221461686
+              },
+              "small": {
+                "count": 522,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 64.47319966856762,
+                "rte_pct": 36.97115881377437
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 3002,
+            "paper_MiD_overall": 117.42880176598564,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 87.94177201383751
+          },
+          "Po6ePjWYAz": {
+            "bins": {
+              "crucial": {
+                "count": 278,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 167.62313443484211,
+                "rte_pct": 67.32963091073522
+              },
+              "large": {
+                "count": 369,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 78.62480306450901,
+                "rte_pct": 101.00310352474443
+              },
+              "negative": {
+                "count": 609,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 123.99595843503909,
+                "rte_pct": 179.2183184772394
+              },
+              "small": {
+                "count": 630,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 59.976511709851984,
+                "rte_pct": 54.23554932549522
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1886,
+            "paper_MiD_overall": 122.06659688033147,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 77.95762245321455
+          },
+          "Z30i8WuL2N": {
+            "bins": {
+              "crucial": {
+                "count": 299,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 174.80160333091,
+                "rte_pct": 92.56243637232275
+              },
+              "large": {
+                "count": 607,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 70.10393623791522,
+                "rte_pct": 106.6011454750555
+              },
+              "negative": {
+                "count": 670,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 94.8600034524606,
+                "rte_pct": 121.45861076735753
+              },
+              "small": {
+                "count": 658,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 87.91129966486558,
+                "rte_pct": 103.71307369901241
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2234,
+            "paper_MiD_overall": 130.27058553395224,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 100.2011159201064
+          },
+          "eX8t2nGd6O": {
+            "bins": {
+              "crucial": {
+                "count": 281,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 171.83621588180748,
+                "rte_pct": 86.28038747430723
+              },
+              "large": {
+                "count": 430,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 59.953407693099784,
+                "rte_pct": 76.45496245868208
+              },
+              "negative": {
+                "count": 733,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 55.727240089879494,
+                "rte_pct": 73.7087178860571
+              },
+              "small": {
+                "count": 748,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 68.42416003642903,
+                "rte_pct": 47.30929247723405
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2192,
+            "paper_MiD_overall": 118.01342073013038,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 72.34934951479775
+          },
+          "nRcwUlHyAd": {
+            "bins": {
+              "crucial": {
+                "count": 278,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 206.7317031516419,
+                "rte_pct": 107.71016568087428
+              },
+              "large": {
+                "count": 604,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 68.4151712491343,
+                "rte_pct": 75.3275431326137
+              },
+              "negative": {
+                "count": 365,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 103.20627344404961,
+                "rte_pct": 117.39343766012847
+              },
+              "small": {
+                "count": 902,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 70.38281727574942,
+                "rte_pct": 66.56447837688155
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2149,
+            "paper_MiD_overall": 141.64284122786415,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 93.09652443277582
+          },
+          "pakWgyPNTL": {
+            "bins": {
+              "crucial": {
+                "count": 333,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 211.71932188720697,
+                "rte_pct": 104.88910779080685
+              },
+              "large": {
+                "count": 479,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 69.75143227636721,
+                "rte_pct": 107.60829792913232
+              },
+              "negative": {
+                "count": 561,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 191.54276788745273,
+                "rte_pct": 240.6293934105364
+              },
+              "small": {
+                "count": 636,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 69.14647661784082,
+                "rte_pct": 71.16191132469015
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2009,
+            "paper_MiD_overall": 152.73302394533772,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 108.61689642677734
+          },
+          "pzJcg1OCfc": {
+            "bins": {
+              "crucial": {
+                "count": 129,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 166.79756774480106,
+                "rte_pct": 90.88417405182717
+              },
+              "large": {
+                "count": 260,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 66.85545447771055,
+                "rte_pct": 102.96222544976422
+              },
+              "negative": {
+                "count": 826,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 90.43016806250364,
+                "rte_pct": 132.3131936206623
+              },
+              "small": {
+                "count": 422,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 65.72281639939133,
+                "rte_pct": 76.58738195692051
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1637,
+            "paper_MiD_overall": 118.84419104623936,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 91.9458435200324
+          },
+          "q2k6O0X6JY": {
+            "bins": {
+              "crucial": {
+                "count": 116,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 217.68166519203254,
+                "rte_pct": 210.17680406430935
+              },
+              "large": {
+                "count": 159,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 85.08872621967065,
+                "rte_pct": 176.30904032479603
+              },
+              "negative": {
+                "count": 626,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 88.03720064938574,
+                "rte_pct": 112.88795564995537
+              },
+              "small": {
+                "count": 343,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 89.93054429997409,
+                "rte_pct": 97.80128040521501
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1244,
+            "paper_MiD_overall": 153.13258857291413,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 163.34848575119435
+          },
+          "qGsgzl4Q8B": {
+            "bins": {
+              "crucial": {
+                "count": 150,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 179.83720823608084,
+                "rte_pct": 99.883884005329
+              },
+              "large": {
+                "count": 483,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 75.35943510700358,
+                "rte_pct": 88.63837949387464
+              },
+              "negative": {
+                "count": 609,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 112.04112734231234,
+                "rte_pct": 166.4734598719929
+              },
+              "small": {
+                "count": 580,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 80.51052160573768,
+                "rte_pct": 73.69199185988593
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1822,
+            "paper_MiD_overall": 132.8118168446933,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 97.56072349721703
+          },
+          "qoohcdtLDH": {
+            "bins": {
+              "crucial": {
+                "count": 185,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 167.58318426809183,
+                "rte_pct": 104.75265236068924
+              },
+              "large": {
+                "count": 460,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 75.8386228417779,
+                "rte_pct": 50.81967149242451
+              },
+              "negative": {
+                "count": 589,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 124.1469412494486,
+                "rte_pct": 119.14215155614549
+              },
+              "small": {
+                "count": 362,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 58.01607611635236,
+                "rte_pct": 27.935019018991575
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1596,
+            "paper_MiD_overall": 121.19497137807427,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 77.75301419089911
+          },
+          "t79dBxj1WS": {
+            "bins": {
+              "crucial": {
+                "count": 183,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 191.4086517727866,
+                "rte_pct": 72.09763286582233
+              },
+              "large": {
+                "count": 510,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 70.87876030343318,
+                "rte_pct": 87.35067498244034
+              },
+              "negative": {
+                "count": 637,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 151.13244133114227,
+                "rte_pct": 159.41693817783394
+              },
+              "small": {
+                "count": 687,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 74.76670260424778,
+                "rte_pct": 57.663459464602816
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2017,
+            "paper_MiD_overall": 140.33545683112519,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 78.02461558831945
+          },
+          "vWp9XNYQ9V": {
+            "bins": {
+              "crucial": {
+                "count": 104,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 272.84661542074747,
+                "rte_pct": 329.4170076409618
+              },
+              "large": {
+                "count": 330,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 63.35139339668748,
+                "rte_pct": 110.01880543623419
+              },
+              "negative": {
+                "count": 592,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 86.03592481298374,
+                "rte_pct": 106.09014456103404
+              },
+              "small": {
+                "count": 580,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 76.11052560756161,
+                "rte_pct": 88.5056824254431
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 1606,
+            "paper_MiD_overall": 174.19519721360933,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 212.87110354784068
+          },
+          "xkiVthsGwf": {
+            "bins": {
+              "crucial": {
+                "count": 312,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 310.1062859978152,
+                "rte_pct": 313.6050151906594
+              },
+              "large": {
+                "count": 416,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 68.62834679067552,
+                "rte_pct": 139.15526336803174
+              },
+              "negative": {
+                "count": 1553,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 140.72555697798367,
+                "rte_pct": 156.19431919498223
+              },
+              "small": {
+                "count": 390,
+                "failure_count": 0,
+                "failure_rate_pct": 0.0,
+                "mid": 75.08309460220946,
+                "rte_pct": 87.81920591690297
+              }
+            },
+            "delta_t_s": 0.1,
+            "failure_count": 0,
+            "failure_rate_pct": 0.0,
+            "num_samples": 2671,
+            "paper_MiD_overall": 198.51346175643636,
+            "protocol": "garl_signed_v1",
+            "weighted_RTE_pct": 212.68322762670198
+          }
+        },
+        "protocol": "garl_signed_v1",
+        "sequence_macro_paper_MiD_overall": 145.48752966702665
+      }
+    }
+  },
+  "distinct_from_S7": true,
+  "input_receipt_sha256": "28fafb6ad02fdf9f36662f87128ea6b735e120f04f3d985d9efd5bd51f10c63a",
+  "input_route": {
+    "mixed_shards_never_opened": 616,
+    "observations": 70339,
+    "prepared_observations": 69032,
+    "raw_observations": 1307,
+    "safe_prepared_shards": 2159,
+    "threads": 2
+  },
+  "input_support": {
+    "BOX_MS": {
+      "all_feature_values_finite": true,
+      "mean_valid_observations": 4.332320690155029,
+      "queries_with_at_least_one_valid_observation": 69448,
+      "queries_without_valid_observation": 0
+    },
+    "PHOTO_MS": {
+      "all_feature_values_finite": true,
+      "mean_valid_observations": 4.3315863609313965,
+      "queries_with_at_least_one_valid_observation": 69429,
+      "queries_without_valid_observation": 19
+    }
+  },
+  "model_receipt_sha256": "eb838a655f456b8767c1fb0024308459154527cdb0a47337c630763fcc55c8ec",
+  "paired_PHOTO_minus_BOX": {
+    "band_ci95": {
+      "c": [
+        120.37990184378653,
+        155.24148023806217
+      ],
+      "l": [
+        28.854874681884084,
+        35.95043139402048
+      ],
+      "n": [
+        52.57880196934268,
+        75.79237516099462
+      ],
+      "s": [
+        30.716325251364818,
+        36.877745445210536
+      ]
+    },
+    "band_point": {
+      "c": 137.12591102196936,
+      "l": 32.41652654671966,
+      "n": 64.06226776870288,
+      "s": 33.69142245054019
+    },
+    "ci95_high": 97.5426412715986,
+    "ci95_low": 79.53771603748173,
+    "clusters": 32,
+    "point": 88.31826167768898,
+    "replicates": 10000,
+    "seed": 20261129,
+    "undefined_replicates": 0
+  },
+  "predictions_sha256": "55299eea27b0c272a153c6f6051708f238b9bb7d3a064af49b0fe93faaf774b2",
+  "protocol_sha256": "0b28d891c4cd0facd89c61dd2758b37233637403dec3c176039b72867903dfeb",
+  "reserved_rows_materialized": false,
+  "rows": 69448,
+  "runpod": false,
+  "same_support": true,
+  "schema": "phase_rgb_scale_matching_results_v1",
+  "sequences": 32,
+  "status": "COMPLETE_EXPLORATORY_DEV32",
+  "summaries": {
+    "BOX_MS": {
+      "FRc": 0.0,
+      "FRl": 0.0,
+      "FRn": 0.0,
+      "FRs": 0.0,
+      "MiDc": 79.86528261236961,
+      "MiDl": 40.848798954602906,
+      "MiDn": 40.09449399786925,
+      "MiDs": 38.81140043182909,
+      "failed_rate": 0.0,
+      "invalid_mid": 0.0,
+      "mean_MiD": 44.52769127220931,
+      "n_c": 8115.0,
+      "n_l": 14037.0,
+      "n_n": 27460.0,
+      "n_s": 19836.0,
+      "num_samples": 69448.0,
+      "overall_MiD": 59.67039073098075
+    },
+    "PHOTO_MS": {
+      "FRc": 0.0,
+      "FRl": 0.0,
+      "FRn": 0.0,
+      "FRs": 0.0,
+      "MiDc": 216.991193634339,
+      "MiDl": 73.26532550132256,
+      "MiDn": 104.15676176657212,
+      "MiDs": 72.50282288236927,
+      "failed_rate": 0.0,
+      "invalid_mid": 0.0,
+      "mean_MiD": 102.05649670558508,
+      "n_c": 8115.0,
+      "n_l": 14037.0,
+      "n_n": 27460.0,
+      "n_s": 19836.0,
+      "num_samples": 69448.0,
+      "overall_MiD": 147.98865240866974
+    }
+  },
+  "threads": 2,
+  "variant": "RGB-PHOTO-MS-DEV32-OOF"
+}

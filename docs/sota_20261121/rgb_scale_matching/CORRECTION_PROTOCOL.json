@@ -1,0 +1,23 @@
+{
+  "schema": "phase_rgb_scale_matching_implementation_parity_correction_v1",
+  "status": "FROZEN_BEFORE_CORRECTED_TARGET_READ_OR_SCORE",
+  "frozen_date": "2026-11-29",
+  "defect": "Prepared-cache observations used measure_cached_batch (PyTorch grid_sample/NCC), while 1307 raw fallback observations used measure_observation -> scalar OpenCV warp/matchTemplate. Their alpha estimators are not numerically equivalent.",
+  "classification": "protocol implementation correction; not model selection, promotion, tuning, or a new hypothesis",
+  "required_change": "Decode every raw fallback with the same 128 px shared-ROI projection and run measure_cached_batch PyTorch exactly as for prepared observations.",
+  "reuse_decision": "Do not surgically reuse the previous INPUTS.npz. Although 69032 current observations were cache-verified, the 1307 raw observations can occur inside up to five later causal histories, and v1 did not persist a separable observation table. Rebuild all label-blind features to avoid hidden mixed histories.",
+  "frozen_scientific_recipe": "Unchanged: dev32, five route folds, 600 ms/five observations, 17 scales, 20/22 px, top-3, identical BOX_MS control and HGB readout.",
+  "preservation": {
+    "original_docs": "docs/sota_20261121/rgb_scale_matching/original_v1",
+    "original_artifacts": "artifacts/rgb_scale_matching_20261129/original_v1",
+    "new_outputs": "same canonical paths plus CORRECTION_RECEIPT.json; original_v1 remains immutable"
+  },
+  "verification": [
+    "unit parity: raw decode route and cached-array route call the identical PyTorch matcher",
+    "real specimen: one query decoded raw and read from prepared cache; report alpha and tolerance",
+    "full corrected 69448-row OOF recomputation with same-support MiD/MAE"
+  ],
+  "resources": {"device": "CPU", "threads": 2, "paid_gpu": false},
+  "claim_boundary": "correction of exposed exploratory dev32 evidence only; no reserved cohort or promotion authorization"
+}
+

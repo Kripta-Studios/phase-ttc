@@ -1,0 +1,33 @@
+{
+  "schema": "phase_rgb_scale_matching_box_control_trace_audit_v1",
+  "status": "COMPLETE",
+  "comparison": "original_v1 versus definitive corrected full rebuild",
+  "population_rows": 69448,
+  "BOX_MS": {
+    "feature_rows_changed_exact": 1932,
+    "rows_with_direct_slot_change_exact": 1901,
+    "direct_slots_changed_exact": 2644,
+    "phase_slot_cells_changed_exact": 2565,
+    "roi_retained_slot_cells_changed_exact": 1381,
+    "dt_slot_cells_changed_exact": 0,
+    "age_slot_cells_changed_exact": 0,
+    "validity_slot_cells_changed_exact": 0,
+    "summary_cells_changed_exact": 3669,
+    "phase_slot_cells_changed_gt_1e_6": 38,
+    "rows_with_phase_change_gt_1e_6": 13,
+    "phase_slot_cells_at_or_below_1e_6": 2527,
+    "max_abs_phase_change": 0.23600924015045166,
+    "max_abs_dt_change": 0.0,
+    "max_abs_roi_retained_change": 0.015443801879882812
+  },
+  "verified_attribution": {
+    "temporal_pair": "No definitive BOX_MS dt cell changed. Both original and corrected routes use the first and last producer frames; the corrected raw T3 route passes all frames to the same backend, which selects [0,-1].",
+    "substantive_box_phase": "All 38 phase-slot changes above 1e-6 are observations whose first or last public box crosses the requested shared ROI. The corrected route transforms into the common 128 px crop and clips boxes to [0,128]; original_v1 computed box area in full sensor coordinates without this crop clipping.",
+    "floating_projection": "The remaining 2527 nonzero phase-slot changes are <=1e-6 and arise after the deterministic float32 coordinate projection used by boxes_in_crop_xyxy; they are explicitly classified as numerical tolerance effects, not temporal changes.",
+    "roi_retained": "1381 slot cells changed because original_v1 computed retained fraction against raw-frame bounds while the corrected route uses effective shared integer crop area divided by requested ROI area. This feature is supplied to both arms even though BOX geometry validity itself does not use the photometric texture gate.",
+    "backend_independence": "BOX_MS never reads photo_alpha, score, margin, or photo_valid. It reads box_alpha, dt_s, anchor age, geometry_valid, and roi_retained from the shared measurement record. Its changed OOF score is therefore traceable to corrected shared crop geometry/rounding features, not to the PyTorch photometric NCC output."
+  },
+  "intermediate_attempt_note": "The earlier reported 59.73674361964721 was an invalid intermediate correction attempt in which raw T3 was reduced to its last two frames. It is superseded by this definitive first/last-uniform rebuild and is not retained as scientific evidence.",
+  "original_INPUTS_sha256": "72ee67089f78e7f5417fa39474aaf268834d06accbb75c5c830b656cd73afacd",
+  "corrected_INPUTS_sha256": "2de5c4a99e1eae160570548e583c08309153752cf7c5a0d9b68b0892c2196fc5"
+}
