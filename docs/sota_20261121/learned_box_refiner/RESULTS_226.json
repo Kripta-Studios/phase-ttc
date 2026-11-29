@@ -1,0 +1,130 @@
+{
+  "claim_boundary": "train-only coordinate refiner; exposed dev226/dev264; upstream producers supervised on all 12 pilot IDs; no reserved/server",
+  "fresh_tracker_ttc_paired": {
+    "common": 160,
+    "gained": 7,
+    "lost": 1,
+    "paired_mae": {
+      "baseline_mae_seconds": 4.701680292464546,
+      "bootstrap": {
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "whole_sequence"
+      },
+      "candidate_mae_seconds": 4.565632710376233,
+      "delta_mae_ci95_seconds": [
+        -0.5818871788940081,
+        0.2334632011302989
+      ],
+      "delta_mae_seconds": -0.13604758208831355,
+      "denominator": 160
+    }
+  },
+  "fresh_tracker_ttc_replay": {
+    "carry_previous": {
+      "fresh_refit_errors": {
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "calibrated_mae": {
+          "ci95_seconds": [
+            3.9030169715004033,
+            5.641075990993554
+          ],
+          "point_seconds": 4.715587356344633
+        },
+        "calibrated_signed": {
+          "ci95_seconds": [
+            -2.513989496850336,
+            1.6049498389512928
+          ],
+          "point_seconds": -0.6845488140277304
+        },
+        "denominator": 161,
+        "raw_mae": {
+          "ci95_seconds": [
+            8.135189339913957,
+            11.377622170432037
+          ],
+          "point_seconds": 9.809333326270252
+        },
+        "raw_signed": {
+          "ci95_seconds": [
+            -4.414106441504916,
+            1.5103313048086693
+          ],
+          "point_seconds": -1.6741908204031115
+        }
+      },
+      "localized": 191,
+      "valid_ttc": 161
+    },
+    "learned_refined": {
+      "fresh_refit_errors": {
+        "bootstrap": {
+          "replicates": 10000,
+          "seed": 20261129,
+          "unit": "whole_sequence"
+        },
+        "calibrated_mae": {
+          "ci95_seconds": [
+            3.7933732081018046,
+            5.4401782069388025
+          ],
+          "point_seconds": 4.585960171162525
+        },
+        "calibrated_signed": {
+          "ci95_seconds": [
+            -2.5639297043685594,
+            1.345718910740629
+          ],
+          "point_seconds": -0.81188670357461
+        },
+        "denominator": 167,
+        "raw_mae": {
+          "ci95_seconds": [
+            6.6488515258092855,
+            10.062836369521081
+          ],
+          "point_seconds": 8.209461603971276
+        },
+        "raw_signed": {
+          "ci95_seconds": [
+            -3.632410503830481,
+            1.5606459873717473
+          ],
+          "point_seconds": -1.3369399384080531
+        }
+      },
+      "localized": 194,
+      "valid_ttc": 167
+    }
+  },
+  "lineage": {
+    "model_sha256": "16fd082bb076a785f6b513db458ccbc8269dbcc79a21cf3f266a495321ff79d8",
+    "predictions_sha256": "03c1ff7d7d670fe661f63ae303fcf47b2dde4325f3559805c71fbc69bef8d077",
+    "protocol_sha256": "fe6b9aeb48f249d1da8d2812697bd0941a84b98e9ea834b488f22f0ec2da93c1",
+    "tokens_sha256": "1a0e10ca8d3d5ce02f7fb0d93d4f446f2f5a2b3d5ccf31a13bf595fcc1a2208d",
+    "training_receipt_sha256": "3ef2c6f5edf5fde33d771de5179a86bd79a6e3dbff7b7d9783ac6602f702fa0d",
+    "trusted_carry_predictions_sha256": "d7cb63b34402fa7d22c4325ce9a5defd61387f31e024a8ed4b8ec558da7fb81e"
+  },
+  "objects": 226,
+  "panel": "226",
+  "proposal_count_parity": {
+    "carry_previous": 5120,
+    "learned_refined": 5120
+  },
+  "proposal_localization": {
+    "carry_previous": 191,
+    "common": 190,
+    "gained": 4,
+    "learned_refined": 194,
+    "lost": 1
+  },
+  "schema": "phase_ttc_learned_box_refiner_results_v1",
+  "scorer_sha256": "fefe5bf61996e4b5a892565b069f92da0cadc74a50522bad5f20c3415d2cf523",
+  "seal_sha256": "76eda281904174677265356235016ab8bc32ca5ef7fba7e5561a9109a7d34c33",
+  "status": "complete_exposed_development_no_selection"
+}

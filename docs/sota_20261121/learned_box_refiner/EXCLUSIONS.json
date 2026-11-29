@@ -1,0 +1,11 @@
+{
+  "authoritative_training": "artifacts/sota_20261121/learned_box_refiner/train_v4",
+  "excluded": {
+    "train_v1": "aborted before checkpoint/receipt because ndarray.square was invalid",
+    "train_v2": "completed before pilot localization coverage was added; no panel references scored",
+    "train_v3": "completed with proposal score in refiner feature, but archived trusted carry lacks auditable box-to-score identity; no panel references scored",
+    "panel226_blind_v4_first_attempt": "aborted before output/seal on invalid strict shifted-pair validation; no panel references scored",
+    "panel226_blind_v4_second_attempt": "interrupted before output/seal because CPU proposal reconstruction was unnecessary; no panel references scored"
+  },
+  "reference_access": "Only authoritative panel226_blind_v4 and panel264_blind_v4 were sealed before this run's exposed-reference scoring. Earlier historical exposed results motivated the experiment, so this is development evidence, not prospectively blind evidence."
+}
