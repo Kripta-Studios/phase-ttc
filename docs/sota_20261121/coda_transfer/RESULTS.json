@@ -1,0 +1,66 @@
+{
+  "schema": "phase_ttc_coda_radial_proxy_transfer_result_v1",
+  "status": "COMPLETE_DESCRIPTIVE_ROBOT_CAMPUS_PROXY",
+  "claim_boundary": "Robot-campus, ego-relative radial proxy pilot; not official CODa TTC, not road-vehicle generalization, not a blind test, not 64 sessions, and wholly distinct from WP4.",
+  "coverage": {
+    "predicted_queries": 27187,
+    "valid_reference_queries": 26367,
+    "sequences_requested": 3,
+    "sequences_with_valid_reference": 3,
+    "supported_sequence_ids": [
+      0,
+      1,
+      2
+    ],
+    "score_exclusions": {
+      "absolute_proxy_ttc_outside_0_1_to_60_s": 288,
+      "absolute_radial_speed_below_0_1_mps": 365,
+      "missing_instance_in_future": 167
+    },
+    "valid_reference_per_sequence": {
+      "0": 10617,
+      "1": 9035,
+      "2": 6715
+    }
+  },
+  "candidate": {
+    "mae_s": 7.966012313394553,
+    "mean_rte": 0.5397159566855525,
+    "median_rte": 0.47059311995317415,
+    "sequence_macro_rte": 0.5477469536213143,
+    "per_sequence_rte": {
+      "0": 0.5120337742073213,
+      "1": 0.51653985442656,
+      "2": 0.6146672322300616
+    }
+  },
+  "control": {
+    "mae_s": 8.539404470596525,
+    "mean_rte": 0.6142977428122567,
+    "median_rte": 0.4161782307639521,
+    "sequence_macro_rte": 0.6217808809106224,
+    "per_sequence_rte": {
+      "0": 0.59903426118545,
+      "1": 0.5749918326037297,
+      "2": 0.6913165489426877
+    }
+  },
+  "candidate_minus_control": {
+    "point": -0.07403392728930813,
+    "ci95": [
+      -0.08700048697812868,
+      -0.05845197817716963
+    ],
+    "supported_sequences": 3,
+    "clusters": 3,
+    "draws": 10000,
+    "seed": 20261129,
+    "warning": "descriptive interval with only three or fewer sequence clusters"
+  },
+  "protocol_sha256": "31275b6643dcbd24f945b7c911704154c54330f71dbfbec4fbcb1d2687124133",
+  "seal_sha256": "a1795be3c0e5b870a5f4ea88af507e5b1cc07b424027a14279f3f91e80d2a1c4",
+  "predictions_sha256": "0fd17147c2d75ff6d2cf87d452cf62859f357a050286a1c1a9fed61909b4522f",
+  "future_reference_constructed_only_after_seal_verification": true,
+  "nominal_tick_seconds": 0.1,
+  "reranking_or_adjustment": false
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "phase_ttc_detector_calibration_model_receipt_v1",
+  "status": "PILOT12_FIT_COMPLETE_BEFORE_DEV20_REFERENCES",
+  "models_sha256": "9d201f9e23fbf49cafb3bab8aa450b8f3917076022049d3357ec985ab7e0dcde",
+  "protocol_sha256": "e8a6064e0028366d637256f8d1cbdd54f7bee9cab475f957470ef4fb686ab29d",
+  "fit_matches_per_head": 72,
+  "pilot_sequences_total": 12,
+  "pilot_sequences_with_support": 9,
+  "dev20_references_or_metrics_observed": false
+}

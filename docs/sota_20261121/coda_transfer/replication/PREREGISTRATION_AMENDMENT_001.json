@@ -1,0 +1,11 @@
+{
+  "schema": "phase_ttc_coda_replication_preregistration_amendment_v1",
+  "status": "FROZEN_BEFORE_REPLICATION_LABEL_DOWNLOAD",
+  "amended_at": "2026-11-29",
+  "field": "budget.catalog_network_budget_cap_bytes",
+  "old_value": 25000000,
+  "new_value": 100000000,
+  "reason": "The twelve official sequence ZIP central directories contain tens of thousands of members each; the catalog-only HTTP ranges can exceed 25 MB even though useful selected payload remains small. The catalog budget is separate from the unchanged 250 MB useful-payload cap.",
+  "replication_annotation_values_opened_before_amendment": false,
+  "replication_predictions_or_scores_observed_before_amendment": false
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "phase_ttc_coda_radial_proxy_prediction_seal_v1",
+  "status": "SEALED_BEFORE_FUTURE_REFERENCE",
+  "protocol_sha256": "31275b6643dcbd24f945b7c911704154c54330f71dbfbec4fbcb1d2687124133",
+  "predictions": "PREDICTIONS_SEALED.csv",
+  "predictions_sha256": "0fd17147c2d75ff6d2cf87d452cf62859f357a050286a1c1a9fed61909b4522f",
+  "candidate_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+  "control_sha256": "a72b1d7a9bd8a0dc7062ae548fc4830e98efbd53db063fd34679750123cd5b8b",
+  "queries": 27187,
+  "coverage": {
+    "0": {
+      "candidate_anchors": 817,
+      "predicted_instance_queries": 10716,
+      "prediction_exclusions": {
+        "history_cuboid_not_fully_projectable": 24386,
+        "missing_instance_in_history": 2463
+      }
+    },
+    "1": {
+      "candidate_anchors": 978,
+      "predicted_instance_queries": 9049,
+      "prediction_exclusions": {
+        "history_cuboid_not_fully_projectable": 21125,
+        "missing_instance_in_history": 1131
+      }
+    },
+    "2": {
+      "candidate_anchors": 941,
+      "predicted_instance_queries": 7422,
+      "prediction_exclusions": {
+        "history_cuboid_not_fully_projectable": 16936,
+        "missing_instance_in_history": 1413
+      }
+    }
+  },
+  "calibrations": {
+    "0": {
+      "width": 1224,
+      "height": 1024,
+      "axis": {
+        "orthonormal_max_abs": 7.545850833068357e-09,
+        "determinant": 0.9999999992489569
+      },
+      "extrinsic_sha256": "e9bf94c80a503217b641ca1de03c6e697cac6f65ad2549b9093f6bc9bacd16a3",
+      "intrinsic_sha256": "f37301574430d45a7b3e5dc626746a0035b2e98a69311947b64cfdc7d1e7698e"
+    },
+    "1": {
+      "width": 1224,
+      "height": 1024,
+      "axis": {
+        "orthonormal_max_abs": 7.545850833068357e-09,
+        "determinant": 0.9999999992489569
+      },
+      "extrinsic_sha256": "5226634c7a9d6d7ad5b6d18c12ad0c6fab4b61a8f08f7738fade4f6c7ab05910",
+      "intrinsic_sha256": "fbf5e72cbcb7f487e819ee0f86dcd7bdb2577e527e77b427d30b2cec046ab841"
+    },
+    "2": {
+      "width": 1224,
+      "height": 1024,
+      "axis": {
+        "orthonormal_max_abs": 7.545850833068357e-09,
+        "determinant": 0.9999999992489569
+      },
+      "extrinsic_sha256": "5226634c7a9d6d7ad5b6d18c12ad0c6fab4b61a8f08f7738fade4f6c7ab05910",
+      "intrinsic_sha256": "fbf5e72cbcb7f487e819ee0f86dcd7bdb2577e527e77b427d30b2cec046ab841"
+    }
+  },
+  "cadence_diagnostic": {
+    "0": {
+      "samples": 847,
+      "median_seconds": 0.10000801086425781,
+      "mean_seconds": 0.10000959056327306,
+      "max_abs_deviation_from_nominal_seconds": 0.0004610061645507757,
+      "nominal_ticks_used_for_model_and_proxy": true,
+      "timestamps_sha256": "67ba05dfa0e94e251824566e121cbdb0fb42db597e608fcdbfde15c169d2f942"
+    },
+    "1": {
+      "samples": 998,
+      "median_seconds": 0.0999898910522461,
+      "mean_seconds": 0.09999973238828426,
+      "max_abs_deviation_from_nominal_seconds": 0.0011710166931152288,
+      "nominal_ticks_used_for_model_and_proxy": true,
+      "timestamps_sha256": "55c100e7fd234ba5524db4cddc9fba0299f4e5f4096057226fa39d08776d5795"
+    },
+    "2": {
+      "samples": 981,
+      "median_seconds": 0.10000801086425781,
+      "mean_seconds": 0.10051640628188636,
+      "max_abs_deviation_from_nominal_seconds": 0.20008506774902343,
+      "nominal_ticks_used_for_model_and_proxy": true,
+      "timestamps_sha256": "dc09559dafc7ec77ecbeba879b55aaa34e00d0acff53d5e44b65fcb06417cc7d"
+    }
+  },
+  "future_reference_constructed": false,
+  "nominal_tick_seconds": 0.1
+}

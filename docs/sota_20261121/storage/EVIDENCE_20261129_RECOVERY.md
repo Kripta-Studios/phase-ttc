@@ -1,0 +1,74 @@
+# Portable local evidence archive — 2026-11-29
+
+The campaign's irreplaceable derived evidence is stored locally at
+`E:\PHASE_TTC_EVIDENCE_20261129`. It contains no raw FCWD/eAP dataset, image/video media,
+HDF5, or source parquet. Git-tracked code and reports remain recoverable from Git and are not
+duplicated except for explicitly selected binary prediction evidence.
+
+The archive is content-addressed. Every manifest records a portable source root
+(`repo`, `external/robust_scale_training`, `external/detector_p0`, or
+`external/event226_inputs`), a relative path, byte
+count, SHA-256 and object path. Objects are copied through `.staging`, verified before
+publication, then read and hashed again. `JOURNAL.jsonl` is append-only. Repeated passes
+deduplicate identical content.
+
+## Verify
+
+Choose a manifest under `E:\PHASE_TTC_EVIDENCE_20261129\manifests` and run:
+
+```powershell
+uv run python scripts/archive_evidence_20261129.py verify `
+  --archive E:\PHASE_TTC_EVIDENCE_20261129 `
+  --manifest E:\PHASE_TTC_EVIDENCE_20261129\manifests\EVIDENCE_FINAL.json
+```
+
+Also compare the manifest itself with the adjacent `.json.sha256` sidecar.
+
+## Restore without overwriting
+
+Restore only into a path that does not exist. The command refuses to merge with or overwrite
+any existing directory:
+
+```powershell
+uv run python scripts/archive_evidence_20261129.py restore `
+  --archive E:\PHASE_TTC_EVIDENCE_20261129 `
+  --manifest E:\PHASE_TTC_EVIDENCE_20261129\manifests\EVIDENCE_FINAL.json `
+  --destination E:\PHASE_TTC_EVIDENCE_20261129_RESTORE_TEST
+```
+
+The restored layout is:
+
+```text
+repo/<repository-relative path>
+external/robust_scale_training/<path relative to the external evidence root>
+external/detector_p0/<path relative to the external detector P0 root>
+external/event226_inputs/<path relative to the frozen remote_package_final root>
+```
+
+After verification, manually copy only the required files into a clean checkout or a newly
+created external root. Do not restore directly over an active repository or producer output.
+
+## Add a later pass
+
+Use a new snapshot name. Existing manifests and staging directories are never overwritten:
+
+```powershell
+uv run python scripts/archive_evidence_20261129.py archive `
+  --snapshot FINAL `
+  --archive E:\PHASE_TTC_EVIDENCE_20261129 `
+  --external E:\PHASE_TTC_ROBUST_SCALE_TRAINING `
+  --detector-p0 ..\phase-ttc-detection-local\output\portable_experiments\pilot256_seed7_velocity_v1 `
+  --event226-inputs E:\PHASE_TTC_EVENT226\remote_package_final
+```
+
+The final pass must occur after CODa predictions/receipt and temporal detector signals close.
+
+## Closed snapshots
+
+- `EVIDENCE_FINAL.json`: 362 files, 830,912,653 logical bytes.
+- `EVIDENCE_FINAL_HYBRID.json`: 370 files, 843,383,265 logical bytes; manifest SHA-256
+  `5b69599089a2cd8170216bd795db063a16710fc399ac8da6f4bf6761e92a1231`.
+
+`FINAL_HYBRID` is the terminal recovery snapshot. It adds the post-cut hybrid detector
+evaluation, complementarity and trained parity receipts, both agreement-blend s7 prediction
+arrays, and the local CODa scored-row receipt. Existing content-addressed objects were reused.

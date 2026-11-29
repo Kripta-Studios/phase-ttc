@@ -1,0 +1,121 @@
+{
+  "configurations": {
+    "rgb_all50_plus_event_top32": {
+      "budgets": {
+        "event": 32,
+        "rgb": 50
+      },
+      "independent_matchability": {
+        "both": 129,
+        "event_only": 40,
+        "event_total": 169,
+        "neither": 37,
+        "rgb_only": 20,
+        "rgb_total": 149,
+        "union": 189
+      },
+      "joint_one_to_one": {
+        "assigned_proposal_source": {
+          "event": 158,
+          "rgb": 31
+        },
+        "difference_from_independent_union": 0,
+        "matched": 189,
+        "recall": 0.8362831858407079
+      },
+      "name": "RGB all available 50 + event top32",
+      "proposals": {
+        "combined": 13096,
+        "event": 5096,
+        "rgb": 8000
+      },
+      "references": 226,
+      "small_references": {
+        "definition": "reference box area <= empirical dev20 1/3 quantile",
+        "independent_matchability": {
+          "both": 18,
+          "event_only": 25,
+          "event_total": 43,
+          "neither": 25,
+          "rgb_only": 8,
+          "rgb_total": 26,
+          "union": 51
+        },
+        "joint_one_to_one_matched": 51,
+        "references": 76
+      }
+    },
+    "rgb_top32_plus_event_top32": {
+      "budgets": {
+        "event": 32,
+        "rgb": 32
+      },
+      "independent_matchability": {
+        "both": 128,
+        "event_only": 41,
+        "event_total": 169,
+        "neither": 39,
+        "rgb_only": 18,
+        "rgb_total": 146,
+        "union": 187
+      },
+      "joint_one_to_one": {
+        "assigned_proposal_source": {
+          "event": 158,
+          "rgb": 29
+        },
+        "difference_from_independent_union": 0,
+        "matched": 187,
+        "recall": 0.827433628318584
+      },
+      "name": "RGB top32 + event top32",
+      "proposals": {
+        "combined": 10216,
+        "event": 5096,
+        "rgb": 5120
+      },
+      "references": 226,
+      "small_references": {
+        "definition": "reference box area <= empirical dev20 1/3 quantile",
+        "independent_matchability": {
+          "both": 17,
+          "event_only": 26,
+          "event_total": 43,
+          "neither": 27,
+          "rgb_only": 6,
+          "rgb_total": 23,
+          "union": 49
+        },
+        "joint_one_to_one_matched": 49,
+        "references": 76
+      }
+    }
+  },
+  "interpretation_boundary": "Oracle localization complementarity only; it is not deployable TTC coverage, does not choose fusion weights, and does not alter the frozen panel result.",
+  "protocol": {
+    "class_recall_reason": "DNF reference helper exposes no ground-truth class field",
+    "class_recall_reported": false,
+    "iou_threshold": 0.5,
+    "labels": "DNF helper, exact sequence/timestamp calendar filter before materialization",
+    "matching": "maximum-cardinality one-to-one Hungarian, then IoU",
+    "no_training_or_weight_selection": true,
+    "panel": "fixed first dev20 panel",
+    "references": 226,
+    "scored_instants": 160
+  },
+  "rgb_projection_diagnostics": {
+    "invalid_projection": 0,
+    "maximum_emitted_range_m": 128.78358556731052
+  },
+  "schema": "phase_ttc_dev20_rgb_event_complementarity_v1",
+  "small_area_threshold_px2": 10875.0,
+  "source_sha256": {
+    "coverage226_protocol": "3d4bfbce45c13b3980d5f62b4616e1b30a61c346afe5a4348d0e9265897c7947",
+    "event_proposals": "91329cee22ca12a69999a3dcd9905a336a142f1c33e595c5c4082520b94e0aaf",
+    "event_training_receipt": "b31e245e27d581e480bc5fabfe192c43b0cc52d11ba1191490126c885133293e",
+    "rgb_association_predictions": "77023fa6892fd6c42a11c66b357b23da69d28a69e5a0b41d7330bbd57da7eaf1",
+    "rgb_association_seal": "58fc3bc3bc9d7800a432a4e06e735f30ea4f8e672978f0bb07988fae2732f157",
+    "rgb_tokens": "1a0e10ca8d3d5ce02f7fb0d93d4f446f2f5a2b3d5ccf31a13bf595fcc1a2208d"
+  },
+  "status": "DIAGNOSTIC_ONLY_NO_SELECTION"
+}

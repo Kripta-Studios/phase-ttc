@@ -1,0 +1,38 @@
+{
+  "schema": "phase_ttc_detector_calibration_protocol_v1",
+  "status": "FROZEN_BEFORE_DEV20_REFERENCES_OR_METRICS",
+  "frozen_at": "2026-11-29",
+  "population": {
+    "fit": "12 pilot sequence identities",
+    "evaluation": "the other 20 development identities",
+    "identity_overlap": 0,
+    "sealed8_opened": false
+  },
+  "producer": "FROZEN persistent tracker outputs with original timing, identity and boxes; no boxes created",
+  "support": "one-to-one reference matches at IoU 0.5 with a finite original head prediction",
+  "heads": ["GEO_LEARNED", "GEO_ROBUST_AUG_CS"],
+  "primary_head_fixed": "GEO_LEARNED",
+  "calibration": {
+    "one_model_per_head": true,
+    "estimator": "sklearn.isotonic.IsotonicRegression",
+    "increasing": true,
+    "out_of_bounds": "clip",
+    "sample_weight": "1 / matched observations in that pilot sequence",
+    "hyperparameter_search": false
+  },
+  "controls": [
+    "original frozen head on identical support",
+    "pilot-train sequence-balanced weighted median TTC prior on identical support"
+  ],
+  "evaluation": {
+    "metric": "MAE seconds",
+    "contrast": "isotonic minus original",
+    "bootstrap_unit": "whole sequence",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261129,
+    "report": ["MAE all arms", "paired CI95", "row and sequence signs", "denominators"]
+  },
+  "success_gate": "GEO_LEARNED paired MAE delta CI95 upper endpoint < 0",
+  "ordering": "fit on pilot12; seal calibrated dev20 predictions without references; only then load dev20 references once and score",
+  "claim_boundary": "internal pilot12-to-dev20 TRAIN40 transfer; not external or OOF"
+}

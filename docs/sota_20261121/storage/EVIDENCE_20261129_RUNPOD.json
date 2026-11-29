@@ -1,0 +1,41 @@
+{
+  "campaign": "event_detector226",
+  "date": "2026-11-29",
+  "provider": "Runpod",
+  "pod": {
+    "id": "kkgql809v9qtjc",
+    "name": "phase-ttc-event226-s7",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "cloud": "SECURE",
+    "data_center": "EU-RO-1",
+    "price_usd_per_hour": 0.89,
+    "observed_uptime_seconds_before_delete": 496,
+    "estimated_gpu_cost_usd": 0.1226222222,
+    "delete_status": 204
+  },
+  "network_volume": {
+    "id": "syag32sssj",
+    "size_gb": 10,
+    "type": "STANDARD",
+    "delete_status": 204
+  },
+  "cleanup_readback": {
+    "pods": 0,
+    "network_volumes": 0
+  },
+  "training": {
+    "epochs": 30,
+    "seconds": 25.024192776996642,
+    "loss_first": 3.1925876140594482,
+    "loss_last": 0.25320130586624146,
+    "device": "NVIDIA GeForce RTX 4090",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "input_hash_count": 32,
+    "script_sha256": "f7a297f606bd5cc2bc254825e1987efcd978651441091e6bed92c146ddcebc56",
+    "proposals_sha256": "91329cee22ca12a69999a3dcd9905a336a142f1c33e595c5c4082520b94e0aaf",
+    "model_sha256": "5d57a31df8871198c27350e168ad9c333c8366355243e68610a74b7dae985aec"
+  },
+  "local_output": "artifacts/sota_20261121/event_detector226",
+  "verification": "Downloaded artifacts were read back locally; script and all 32 input hashes match the frozen smoke receipt, proposals match training.json, losses are finite, and no Runpod resources remained after deletion."
+}

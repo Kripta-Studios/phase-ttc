@@ -1,0 +1,17 @@
+{
+  "purpose": "post-hoc description on the same dev32, no metric used to change the guard",
+  "subgroups": {
+    "accept": {
+      "count": 66491,
+      "rgb_mae_s": 0.8402753214304448,
+      "unfiltered_blend_mae_s": 0.8135581838449977,
+      "same_sign_count": 66491
+    },
+    "fallback": {
+      "count": 2957,
+      "rgb_mae_s": 10.680399083443364,
+      "unfiltered_blend_mae_s": 16.854200108810634,
+      "same_sign_count": 1531
+    }
+  }
+}

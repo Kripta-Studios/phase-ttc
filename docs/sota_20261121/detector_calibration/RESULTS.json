@@ -1,0 +1,296 @@
+{
+  "claim_boundary": "pilot12-to-dev20 internal TRAIN40 transfer; not OOF or external",
+  "gate": {
+    "criterion": "primary isotonic-minus-original paired sequence bootstrap CI95 upper < 0",
+    "passed": true
+  },
+  "heads": {
+    "GEO_LEARNED": {
+      "bootstrap": {
+        "finite_replicates": 10000,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "whole_sequence"
+      },
+      "denominator": 145,
+      "isotonic_minus_original": {
+        "ci95_seconds": [
+          -5.057120224129891,
+          -1.004645598908817
+        ],
+        "point_seconds": -2.850695766250534
+      },
+      "isotonic_minus_prior": {
+        "ci95_seconds": [
+          -1.5712499474999715,
+          0.4619573512516561
+        ],
+        "point_seconds": -0.5264890030847096
+      },
+      "mae_seconds": {
+        "isotonic": 3.2139910839270387,
+        "original": 6.064686850177573,
+        "prior": 3.7404800870117487
+      },
+      "row_signs": {
+        "improved": 80,
+        "tied": 0,
+        "worsened": 65
+      },
+      "sequence_signs": {
+        "improved": 15,
+        "nonempty": 19,
+        "tied": 0,
+        "worsened": 4
+      },
+      "sequences": 20,
+      "ttc_sign_diagnostic": {
+        "prediction_signs": {
+          "isotonic": {
+            "negative": 36,
+            "positive": 109,
+            "sign_correct": 111,
+            "truth_negative_predicted_negative": 26,
+            "truth_negative_predicted_positive": 24,
+            "truth_positive_predicted_negative": 10,
+            "truth_positive_predicted_positive": 85,
+            "zero": 0
+          },
+          "original": {
+            "negative": 50,
+            "positive": 95,
+            "sign_correct": 117,
+            "truth_negative_predicted_negative": 36,
+            "truth_negative_predicted_positive": 14,
+            "truth_positive_predicted_negative": 14,
+            "truth_positive_predicted_positive": 81,
+            "zero": 0
+          },
+          "prior": {
+            "negative": 0,
+            "positive": 145,
+            "sign_correct": 95,
+            "truth_negative_predicted_negative": 0,
+            "truth_negative_predicted_positive": 50,
+            "truth_positive_predicted_negative": 0,
+            "truth_positive_predicted_positive": 95,
+            "zero": 0
+          }
+        },
+        "truth_groups": {
+          "truth_negative": {
+            "coverage_fraction": 0.3448275862068966,
+            "denominator": 50,
+            "mae_seconds": {
+              "isotonic": 5.111640390875238,
+              "original": 5.70432457291307,
+              "prior": 8.089265733742815
+            }
+          },
+          "truth_positive": {
+            "coverage_fraction": 0.6551724137931034,
+            "denominator": 95,
+            "mae_seconds": {
+              "isotonic": 2.2152282907964076,
+              "original": 6.254351206632574,
+              "prior": 1.451645536100661
+            }
+          }
+        }
+      }
+    },
+    "GEO_ROBUST_AUG_CS": {
+      "bootstrap": {
+        "finite_replicates": 10000,
+        "replicates": 10000,
+        "seed": 20261129,
+        "unit": "whole_sequence"
+      },
+      "denominator": 145,
+      "isotonic_minus_original": {
+        "ci95_seconds": [
+          -4.9548740416919,
+          -0.8902804560810045
+        ],
+        "point_seconds": -2.7843338276853724
+      },
+      "isotonic_minus_prior": {
+        "ci95_seconds": [
+          -1.8803504640927295,
+          0.35582406411276235
+        ],
+        "point_seconds": -0.7099524097612199
+      },
+      "mae_seconds": {
+        "isotonic": 3.0305276772505283,
+        "original": 5.814861504935902,
+        "prior": 3.7404800870117487
+      },
+      "row_signs": {
+        "improved": 74,
+        "tied": 0,
+        "worsened": 71
+      },
+      "sequence_signs": {
+        "improved": 12,
+        "nonempty": 19,
+        "tied": 0,
+        "worsened": 7
+      },
+      "sequences": 20,
+      "ttc_sign_diagnostic": {
+        "prediction_signs": {
+          "isotonic": {
+            "negative": 39,
+            "positive": 106,
+            "sign_correct": 116,
+            "truth_negative_predicted_negative": 30,
+            "truth_negative_predicted_positive": 20,
+            "truth_positive_predicted_negative": 9,
+            "truth_positive_predicted_positive": 86,
+            "zero": 0
+          },
+          "original": {
+            "negative": 47,
+            "positive": 98,
+            "sign_correct": 120,
+            "truth_negative_predicted_negative": 36,
+            "truth_negative_predicted_positive": 14,
+            "truth_positive_predicted_negative": 11,
+            "truth_positive_predicted_positive": 84,
+            "zero": 0
+          },
+          "prior": {
+            "negative": 0,
+            "positive": 145,
+            "sign_correct": 95,
+            "truth_negative_predicted_negative": 0,
+            "truth_negative_predicted_positive": 50,
+            "truth_positive_predicted_negative": 0,
+            "truth_positive_predicted_positive": 95,
+            "zero": 0
+          }
+        },
+        "truth_groups": {
+          "truth_negative": {
+            "coverage_fraction": 0.3448275862068966,
+            "denominator": 50,
+            "mae_seconds": {
+              "isotonic": 4.604923879518018,
+              "original": 6.221960333228473,
+              "prior": 8.089265733742815
+            }
+          },
+          "truth_positive": {
+            "coverage_fraction": 0.6551724137931034,
+            "denominator": 95,
+            "mae_seconds": {
+              "isotonic": 2.201898097109745,
+              "original": 5.600598963729284,
+              "prior": 1.451645536100661
+            }
+          }
+        }
+      }
+    }
+  },
+  "lineage": {
+    "boxes_created": false,
+    "calibrated_seal_sha256": "280882b273276b549b526cdfbdce9d16f4c521df6bb09ac4a5fdd36480caa0dc",
+    "dev20_predictions_frozen_before_references": true,
+    "models_sha256": "9d201f9e23fbf49cafb3bab8aa450b8f3917076022049d3357ec985ab7e0dcde",
+    "predictions_sha256": "e88c4ff44d0ea4c37efb7fb6a8f31f1f6f6115a864463e0828af35ae3a0eb48a",
+    "protocol_sha256": "e8a6064e0028366d637256f8d1cbdd54f7bee9cab475f957470ef4fb686ab29d"
+  },
+  "population": {
+    "scored_timestamps": 160,
+    "sequence_ids": [
+      "2Y46OkK3ff",
+      "5ilM1PX2vz",
+      "6WCDpro5rE",
+      "6h5yRW2LGc",
+      "8SdieOgbva",
+      "9ITOs4twfk",
+      "ClXqVoZOFu",
+      "CzyQ8HKP6X",
+      "DGqicHUGWb",
+      "EllUE6bwVp",
+      "EuFGqTcqIz",
+      "GjMYZjmSQb",
+      "JaGC4Q9pgU",
+      "L36QTEoVkB",
+      "OYgB6RGWcq",
+      "Po6ePjWYAz",
+      "nRcwUlHyAd",
+      "qGsgzl4Q8B",
+      "vWp9XNYQ9V",
+      "xkiVthsGwf"
+    ],
+    "sequences": 20
+  },
+  "primary_head": "GEO_LEARNED",
+  "schema": "phase_ttc_detector_calibration_results_v1",
+  "status": "COMPLETE_DEV20_HISTORICALLY_EXPOSED",
+  "timing_by_sequence": {
+    "2Y46OkK3ff": {
+      "elapsed_seconds": 38.7920543999935
+    },
+    "5ilM1PX2vz": {
+      "elapsed_seconds": 24.15870949999953
+    },
+    "6WCDpro5rE": {
+      "elapsed_seconds": 25.439196800012724
+    },
+    "6h5yRW2LGc": {
+      "elapsed_seconds": 28.520080600006622
+    },
+    "8SdieOgbva": {
+      "elapsed_seconds": 22.698804600004223
+    },
+    "9ITOs4twfk": {
+      "elapsed_seconds": 28.21128879999742
+    },
+    "ClXqVoZOFu": {
+      "elapsed_seconds": 53.57253469999705
+    },
+    "CzyQ8HKP6X": {
+      "elapsed_seconds": 52.88576270001067
+    },
+    "DGqicHUGWb": {
+      "elapsed_seconds": 53.88614459999371
+    },
+    "EllUE6bwVp": {
+      "elapsed_seconds": 49.734826700005215
+    },
+    "EuFGqTcqIz": {
+      "elapsed_seconds": 41.806388999990304
+    },
+    "GjMYZjmSQb": {
+      "elapsed_seconds": 31.846815999990213
+    },
+    "JaGC4Q9pgU": {
+      "elapsed_seconds": 35.602227000010316
+    },
+    "L36QTEoVkB": {
+      "elapsed_seconds": 39.17329969999264
+    },
+    "OYgB6RGWcq": {
+      "elapsed_seconds": 37.22997889999533
+    },
+    "Po6ePjWYAz": {
+      "elapsed_seconds": 32.71678209998936
+    },
+    "nRcwUlHyAd": {
+      "elapsed_seconds": 33.02515889999631
+    },
+    "qGsgzl4Q8B": {
+      "elapsed_seconds": 38.47290880000219
+    },
+    "vWp9XNYQ9V": {
+      "elapsed_seconds": 35.25977490001242
+    },
+    "xkiVthsGwf": {
+      "elapsed_seconds": 32.093204799995874
+    }
+  }
+}

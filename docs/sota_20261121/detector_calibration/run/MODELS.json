@@ -1,0 +1,91 @@
+{
+  "dev20_references_opened": false,
+  "iou": 0.5,
+  "lineage": {
+    "pilot_predictions_sha256": "e823a0c2657601870422c982e1344da8e52f274b985c162d567fd791299584c1",
+    "pilot_seal_sha256": "2f31245300d8bf866d9dca9ddd00a3721c7702ff48fe8f476f47aec2bc1a8316",
+    "protocol_sha256": "e8a6064e0028366d637256f8d1cbdd54f7bee9cab475f957470ef4fb686ab29d"
+  },
+  "method": "isotonic_increasing_out_of_bounds_clip",
+  "models": {
+    "GEO_LEARNED": {
+      "prior_weighted_median_ttc": 2.6014976360747246,
+      "rows": 72,
+      "sequence_weight_sums": {
+        "2JkLL5W891": 1.0,
+        "2cyv0Oedzg": 1.0,
+        "A1Nhv0KtmL": 1.0,
+        "LMHPShQkaU": 0.9999999999999998,
+        "OBneIVg4Cw": 1.0,
+        "Z30i8WuL2N": 1.0,
+        "eX8t2nGd6O": 1.0,
+        "pakWgyPNTL": 1.0,
+        "q2k6O0X6JY": 1.0
+      },
+      "sequences": 9,
+      "x_thresholds": [
+        -59.999996185302734,
+        -18.569299697875977,
+        -14.971192359924316,
+        -3.278956413269043,
+        -3.1007676124572754,
+        4.030213832855225,
+        4.8799943923950195,
+        5.849191188812256,
+        6.056578159332275,
+        26.090274810791016,
+        41.17646026611328
+      ],
+      "y_thresholds": [
+        -4.907763415677721,
+        -4.907763415677721,
+        -2.916000906742603,
+        -2.916000906742603,
+        1.9468561887484666,
+        1.9468561887484666,
+        2.9016136898750484,
+        2.9016136898750484,
+        3.3199436901538784,
+        3.3199436901538784,
+        5.406646088641449
+      ]
+    },
+    "GEO_ROBUST_AUG_CS": {
+      "prior_weighted_median_ttc": 2.6014976360747246,
+      "rows": 72,
+      "sequence_weight_sums": {
+        "2JkLL5W891": 1.0,
+        "2cyv0Oedzg": 1.0,
+        "A1Nhv0KtmL": 1.0,
+        "LMHPShQkaU": 0.9999999999999998,
+        "OBneIVg4Cw": 1.0,
+        "Z30i8WuL2N": 1.0,
+        "eX8t2nGd6O": 1.0,
+        "pakWgyPNTL": 1.0,
+        "q2k6O0X6JY": 1.0
+      },
+      "sequences": 9,
+      "x_thresholds": [
+        -59.999996185302734,
+        -2.908435821533203,
+        -2.875030994415283,
+        -2.4426841735839844,
+        -2.3525564670562744,
+        12.369346618652344,
+        59.999996185302734
+      ],
+      "y_thresholds": [
+        -3.2904312225173755,
+        -3.2904312225173755,
+        -0.19592497476646673,
+        -0.19592497476646673,
+        2.273357231627453,
+        2.273357231627453,
+        5.5186084686465415
+      ]
+    }
+  },
+  "primary_head": "GEO_LEARNED",
+  "schema": "phase_ttc_detector_calibration_models_v1",
+  "status": "FIT_PILOT12_ONLY"
+}

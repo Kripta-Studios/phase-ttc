@@ -1,0 +1,17 @@
+{
+  "schema": "phase_ttc_coda_primary_source_v1",
+  "checked_at": "2026-11-29",
+  "dataset": "UT Campus Object Dataset (CODa) v2.3",
+  "official_site": "https://amrl.cs.utexas.edu/coda/",
+  "official_download_page": "https://amrl.cs.utexas.edu/coda/download.html",
+  "official_repository": "https://github.com/ut-amrl/coda-devkit",
+  "official_repository_commit": "688144ad46fe1280608c94d0b7d192521ead7bca",
+  "official_archive_pattern": "https://web.corral.tacc.utexas.edu/texasrobotics/web_CODa/sequences/{sequence}.zip",
+  "license": "CC BY-NC-SA 4.0 plus CODa Dataset Terms, with Dataset Terms prevailing on conflict",
+  "commercial_use": false,
+  "account_required": false,
+  "source_channel": "primary TACC archive URLs published by the official devkit",
+  "download_strategy": "HTTP byte ranges over official ZIPs; extract only 3d_bbox/os1/{sequence}, calibrations/{sequence}, metadata/{sequence}.json and lightweight timestamps/{sequence}.txt; no images, point clouds, poses, AV2, or WP4",
+  "tiny_split_full_archive_bytes": 9108343009,
+  "full_sequence_archives_not_downloaded": true
+}

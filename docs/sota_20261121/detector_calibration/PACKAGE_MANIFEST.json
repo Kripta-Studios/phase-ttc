@@ -1,0 +1,19 @@
+{
+  "schema": "phase_ttc_detector_calibration_package_v1",
+  "status": "COMPLETE",
+  "files_sha256": {
+    "protocol": "e8a6064e0028366d637256f8d1cbdd54f7bee9cab475f957470ef4fb686ab29d",
+    "freeze_receipt": "77c702f2299bb7fbb2af70d57308c013a24f960f2460ba913904d4a5d423b9e5",
+    "model_receipt": "8fa0bbc1839fe8b713daacce5a85f161678cc3e17167bca5b21db996559bf377",
+    "models": "9d201f9e23fbf49cafb3bab8aa450b8f3917076022049d3357ec985ab7e0dcde",
+    "upstream_dev20_predictions": "77023fa6892fd6c42a11c66b357b23da69d28a69e5a0b41d7330bbd57da7eaf1",
+    "upstream_dev20_seal": "58fc3bc3bc9d7800a432a4e06e735f30ea4f8e672978f0bb07988fae2732f157",
+    "calibrated_predictions": "e88c4ff44d0ea4c37efb7fb6a8f31f1f6f6115a864463e0828af35ae3a0eb48a",
+    "calibrated_prediction_seal": "280882b273276b549b526cdfbdce9d16f4c521df6bb09ac4a5fdd36480caa0dc",
+    "results": "589c6d1833ec1ae4ff53178bbb3a109053c5bc8eecd2424ddb727a203b82e877",
+    "runner": "1f897e7c04244958e25ae31518dc4a92e5bba45c7f8bfac840c447c3897e8c49",
+    "unit_tests": "ac86126a677c732e82747d569e536c3fb45ef10d0f578bacf3f7ac49b9972c38"
+  },
+  "dev20_predictions_sealed_before_references": true,
+  "boxes_created": false
+}

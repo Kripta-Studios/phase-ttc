@@ -1,0 +1,41 @@
+{
+  "schema": "phase_ttc_detector_calibration_temporal_followup_protocol_v1",
+  "status": "FROZEN_BEFORE_TEMPORAL_PANEL_TARGETS_OR_METRICS",
+  "frozen_at": "2026-11-29",
+  "population": {
+    "identities": "same dev20 sequence identities",
+    "calendar": "one second clip per sequence, temporally non-overlapping with the first dev20 clip",
+    "relationship": "within-sequence temporal follow-up; identity-exposed, not an independent cohort",
+    "sealed8_opened": false
+  },
+  "frozen_model": {
+    "path": "docs/sota_20261121/detector_calibration/run/MODELS.json",
+    "sha256": "9d201f9e23fbf49cafb3bab8aa450b8f3917076022049d3357ec985ab7e0dcde",
+    "refit_or_modification": false,
+    "primary_head": "GEO_LEARNED",
+    "secondary_head": "GEO_ROBUST_AUG_CS",
+    "prior": "the exact per-head pilot weighted median persisted in MODELS.json"
+  },
+  "producer": "FROZEN persistent tracker; original timing, identity and measured boxes; no boxes created",
+  "support": "one-to-one reference matches at IoU 0.5 with a finite original head prediction; identical rows for original, isotonic and prior",
+  "metric": "MAE seconds",
+  "contrasts": [
+    "GEO_LEARNED isotonic minus original",
+    "GEO_LEARNED isotonic minus fixed prior"
+  ],
+  "bootstrap": {
+    "unit": "whole sequence",
+    "replicates": 10000,
+    "seed": 20261129,
+    "interval": "paired percentile 95%"
+  },
+  "success_gate": "same coverage for all three arms and CI95 upper endpoint < 0 for both frozen primary contrasts",
+  "report": [
+    "both head MAEs and paired intervals",
+    "row and sequence improvement signs",
+    "TTC truth/prediction signs",
+    "denominators and per-sequence counts"
+  ],
+  "ordering": "seal protocol; receive label-blind FROZEN tracker panel; apply unchanged models and seal predictions; only then load filtered targets once and score",
+  "claim_boundary": "temporally new but identity-exposed follow-up within the same dev20 runs"
+}

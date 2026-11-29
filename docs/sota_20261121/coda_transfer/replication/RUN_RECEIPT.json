@@ -1,0 +1,32 @@
+{
+  "schema": "phase_ttc_coda_terminal_replication_receipt_v1",
+  "status": "COMPLETE_TERMINAL_NO_MORE_EXPERIMENTS",
+  "protocol_sha256": "fbaec119642ecacbc2557756633146505258af13c2f3c792bfd6460d21409c3e",
+  "runner_sha256": "1dd4433de49e20bff0760dbebecdbb488403d94db0cc107d406a9ae5d7295137",
+  "predictions_sha256": "83e571c4e286a226966ac7b0328299432731f40dc9ace2b7b953ec4dbd1fcd40",
+  "seal_sha256": "f6280dcf3f6f5c1c5dfad671893c29c8a97947c58fe1c8432a10a2edf6c1b113",
+  "results_sha256": "1c27f81847e616534408f0a4ac84257d55c1fd4bb84f7f7bd36a22b0dfe88ba9",
+  "scored_rows_sha256": "ad246ce726d16d2990a559b04a119c1718f77588b658d70154f13c28fafdf6a5",
+  "candidate_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+  "control_sha256": "a72b1d7a9bd8a0dc7062ae548fc4830e98efbd53db063fd34679750123cd5b8b",
+  "payload": {
+    "files": 1960,
+    "bytes": 34407932,
+    "cap_bytes": 250000000,
+    "within_cap": true,
+    "images_pointclouds_poses_downloaded": false
+  },
+  "support": {
+    "sequences_requested": 12,
+    "sequences_with_valid_reference": 12,
+    "physical_dates_requested": 10,
+    "physical_dates_with_valid_reference": 10,
+    "valid_reference_rows": 17211,
+    "zero_support_not_filled": true
+  },
+  "frozen_success_rule_passed": false,
+  "prediction_sealed_before_future_reference": true,
+  "no_tuning_reranking_substitution_or_replacement": true,
+  "terminal_experiment": true,
+  "row_level_targets_path": "artifacts/dataset/coda_transfer/replication/SCORED_ROWS.csv"
+}

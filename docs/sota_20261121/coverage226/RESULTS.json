@@ -1,0 +1,116 @@
+{
+  "absence_attribution_from_80": {
+    "association_or_adapter": 0,
+    "detector_or_beyond_top50": 76,
+    "explicit_suppression": 0,
+    "projection": 0,
+    "top32_budget": 3,
+    "truncated_detector_miss": 1
+  },
+  "association": {
+    "baseline_adjacent_pairs": 117,
+    "baseline_id_switches": 56,
+    "baseline_localized": 146,
+    "candidate_adjacent_pairs": 118,
+    "candidate_id_switches": 54,
+    "candidate_localized": 149,
+    "oracle_top32_localized": 146
+  },
+  "candidate": {
+    "additional_false_positives": 2877,
+    "additional_proposals": 2880,
+    "baseline_false_positives_at_iou_0_5": 4974,
+    "baseline_proposals": 5120,
+    "budget_changed_from_32_to_50": true,
+    "cpu_elapsed_seconds": 41.520365300020785,
+    "false_positives_at_iou_0_5": 7851,
+    "localized": 149,
+    "proposals": 8000,
+    "seconds_per_scored_frame_including_warmup_share": 0.2595022831251299,
+    "ttc": {
+      "GEO_LEARNED": {
+        "baseline_common_calibrated_mae": 3.159613871293363,
+        "baseline_ttc_coverage": 145,
+        "candidate_common_calibrated_mae": 3.301887687211885,
+        "candidate_new_calibrated_mae": 7.748615936542443,
+        "candidate_ttc_coverage": 145,
+        "common": 141,
+        "lost": 4,
+        "new": 4
+      }
+    }
+  },
+  "candidate_predictions_sha256": "476ef5ce60bd9f69eee3a8765ea08f91ffb2b66b2af269be2868d585e3bf88f8",
+  "claim_boundary": "diagnostic and immediate label-blind refinement on historically exposed dev20; not OOF, holdout, or external",
+  "cost_note": "candidate time covers projection, persistent association and primary geometry head; historical baseline time also computed the event-content head and is not a like-for-like latency comparator",
+  "decoder_limit": 50,
+  "explicit_suppression_in_frozen_decoder": 0,
+  "ground_truth_class_recall": "UNAVAILABLE_PUBLIC_DNF_HAS_NO_CLASS",
+  "matched_predicted_class_support": {
+    "car": 138,
+    "pedestrian": 3,
+    "truck": 8
+  },
+  "oracle_recall": {
+    "32": {
+      "matched": 146,
+      "objects": 226,
+      "proposals": 5120,
+      "recall": 0.6460176991150443
+    },
+    "50": {
+      "matched": 149,
+      "objects": 226,
+      "proposals": 8000,
+      "recall": 0.6592920353982301
+    },
+    "64": {
+      "matched": 149,
+      "objects": 226,
+      "proposals": 8000,
+      "recall": 0.6592920353982301
+    },
+    "all_available": {
+      "matched": 149,
+      "objects": 226,
+      "proposals": 8000,
+      "recall": 0.6592920353982301
+    }
+  },
+  "population": {
+    "instants": 160,
+    "objects": 226,
+    "sequences": 20
+  },
+  "projection_diagnostics": {
+    "invalid_projection": 0,
+    "maximum_emitted_range_m": 128.78358556731052
+  },
+  "protocol_sha256": "3d4bfbce45c13b3980d5f62b4616e1b30a61c346afe5a4348d0e9265897c7947",
+  "reserved_or_temporal_panel_read": false,
+  "schema": "phase_ttc_coverage226_results_v1",
+  "size_recall": {
+    "large": {
+      "all_matched": 71,
+      "all_recall": 0.9466666666666667,
+      "objects": 75,
+      "top32_matched": 71,
+      "top32_recall": 0.9466666666666667
+    },
+    "medium": {
+      "all_matched": 52,
+      "all_recall": 0.6933333333333334,
+      "objects": 75,
+      "top32_matched": 52,
+      "top32_recall": 0.6933333333333334
+    },
+    "small": {
+      "all_matched": 26,
+      "all_recall": 0.34210526315789475,
+      "objects": 76,
+      "top32_matched": 23,
+      "top32_recall": 0.3026315789473684
+    }
+  },
+  "status": "COMPLETE_EXPOSED_DEV20"
+}

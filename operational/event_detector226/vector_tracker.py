@@ -203,7 +203,7 @@ def benchmark(proposals: Path) -> dict[str, Any]:
                                 item.detection,
                                 item.track,
                                 item.association_status,
-                                item.rejection_reason,
+                                item.ambiguity_reason,
                             )
                             for item in update.assignments
                         ),

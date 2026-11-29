@@ -1,0 +1,44 @@
+{
+  "schema": "phase_ttc_coda_nominal_cadence_audit_v1",
+  "status": "DIAGNOSTIC_NOT_USED_FOR_SELECTION_OR_EXCLUSION",
+  "nominal_tick_seconds_used_by_frozen_protocol": 0.1,
+  "sequences": {
+    "0": {
+      "adjacent_intervals": 847,
+      "median_seconds": 0.10000801086425781,
+      "p01_seconds": 0.09970216,
+      "p99_seconds": 0.10032404,
+      "minimum_seconds": 0.09959412,
+      "maximum_seconds": 0.10046101,
+      "intervals_over_0_105_seconds": 0,
+      "timestamps_sha256": "67ba05dfa0e94e251824566e121cbdb0fb42db597e608fcdbfde15c169d2f942"
+    },
+    "1": {
+      "adjacent_intervals": 998,
+      "median_seconds": 0.0999898910522461,
+      "p01_seconds": 0.09979048,
+      "p99_seconds": 0.10040191,
+      "minimum_seconds": 0.09973216,
+      "maximum_seconds": 0.10117102,
+      "intervals_over_0_105_seconds": 0,
+      "timestamps_sha256": "55c100e7fd234ba5524db4cddc9fba0299f4e5f4096057226fa39d08776d5795"
+    },
+    "2": {
+      "adjacent_intervals": 981,
+      "median_seconds": 0.10000801086425781,
+      "p01_seconds": 0.09693685,
+      "p99_seconds": 0.103162,
+      "minimum_seconds": 0.09646511,
+      "maximum_seconds": 0.30008506774902344,
+      "intervals_over_0_105_seconds": 4,
+      "long_intervals_after_frames": {
+        "5136": 0.20011496543884277,
+        "5302": 0.1999969482421875,
+        "5605": 0.20001792907714844,
+        "7111": 0.30008506774902344
+      },
+      "timestamps_sha256": "dc09559dafc7ec77ecbeba879b55aaa34e00d0acff53d5e44b65fcb06417cc7d"
+    }
+  },
+  "interpretation": "Sequences 0 and 1 closely follow 10 Hz. Sequence 2 has four apparent dropped-tick gaps inside the frozen runs. The preregistered model and proxy retain nominal 100 ms ticks; no post-score exclusion or correction was introduced."
+}

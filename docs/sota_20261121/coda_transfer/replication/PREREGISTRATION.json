@@ -1,0 +1,84 @@
+{
+  "schema": "phase_ttc_coda_radial_proxy_replication_protocol_v1",
+  "status": "FROZEN_BEFORE_REPLICATION_LABEL_DOWNLOAD",
+  "frozen_at": "2026-11-29",
+  "terminal_experiment": true,
+  "source": {
+    "dataset": "UT Campus Object Dataset v2.3",
+    "primary_archive_pattern": "https://web.corral.tacc.utexas.edu/texasrobotics/web_CODa/sequences/{sequence}.zip",
+    "official_devkit_commit": "688144ad46fe1280608c94d0b7d192521ead7bca",
+    "license": "CC BY-NC-SA 4.0 plus CODa Dataset Terms",
+    "catalog_inspection_before_freeze": "ZIP member names, sizes, metadata date and official devkit dates only; no replication annotation JSON values",
+    "pilot_exclusion": "sequences 0, 1, 2 and physical date 20230116"
+  },
+  "selection": {
+    "seed_string": "phase-ttc-coda-replication-v1",
+    "hash": "SHA-256 UTF-8",
+    "eligible_sequences": "3..20 with nonempty 3d_bbox catalog; 21 has zero boxes and 22 is absent from the primary archive catalog",
+    "eligible_physical_dates": 10,
+    "date_order": "ascending (sha256(seed|date|YYYYMMDD), date)",
+    "sequence_order_within_date": "ascending (sha256(seed|seq|date|sequence), sequence)",
+    "selection_rule": "take one eligible sequence per date, then extras by sha256(seed|extra|date|sequence) until 12",
+    "window_rule": "enumerate every anchor start supporting 64 anchors plus t-6 history and t+5 future; sort by sha256(seed|window|sequence|anchor_start); choose first, then first whose 75-file payload interval is disjoint",
+    "fallback_rule": "if selected sequence cannot provide two disjoint 75-file payload intervals, try the next sequence from the same date; if date is exhausted, use the next global extra by the frozen ordering",
+    "selected_sequences": [11, 10, 5, 19, 9, 6, 16, 3, 15, 13, 18, 4],
+    "selected_dates": {
+      "3": "20230117", "4": "20230118", "5": "20230118", "6": "20230126",
+      "9": "20230127", "10": "20230130", "11": "20230203", "13": "20230206",
+      "15": "20230207", "16": "20230208", "18": "20230209", "19": "20230209"
+    },
+    "physical_date_units": 10,
+    "precision_note": "Only ten eligible physical dates exist after exclusions; twelve traversals are retained but day-cluster precision is limited.",
+    "payload_intervals_inclusive": {
+      "11": [[2069, 2143], [5169, 5243]],
+      "10": [[5938, 6012], [11519, 11593]],
+      "5": [[1821, 1895], [1924, 1998]],
+      "19": [[2740, 2814], [2815, 2889]],
+      "9": [[9361, 9435], [2541, 2615]],
+      "6": [[8455, 8529], [9094, 9168]],
+      "16": [[11237, 11311], [5816, 5890]],
+      "3": [[1930, 2004], [12020, 12094]],
+      "15": [[135, 209], [218, 292]],
+      "13": [[11209, 11283], [10716, 10790]],
+      "18": [[2040, 2114], [6533, 6607]],
+      "4": [[6675, 6749], [6896, 6970]]
+    },
+    "anchors_per_window": 64,
+    "history_ticks": 7,
+    "future_ticks": 6,
+    "payload_label_files": 1800
+  },
+  "budget": {
+    "useful_payload_cap_bytes": 250000000,
+    "useful_payload_includes": "selected annotation JSON, calibration YAML, metadata JSON and timestamp TXT extracted to disk",
+    "catalog_network_budget_cap_bytes": 100000000,
+    "catalog_budget_is_separate": true,
+    "images_pointclouds_poses_forbidden": true
+  },
+  "models_and_recipe": {
+    "candidate_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+    "control_sha256": "a72b1d7a9bd8a0dc7062ae548fc4830e98efbd53db063fd34679750123cd5b8b",
+    "code_recipe": "identical projection, seven-tick nominal geometry_g, filters, target OLS and fixed thresholds used by the sealed three-sequence pilot",
+    "nominal_tick_seconds": 0.1,
+    "no_tuning_reranking_substitution_or_replacement": true
+  },
+  "support": {
+    "zero_support_sequence": "report zero coverage and null per-sequence metrics; never fill with zero; omit from supported macro",
+    "zero_support_day": "report zero coverage and null per-day metrics; never fill with zero; omit from supported day macro and bootstrap",
+    "required_before_any_macro_or_ci": "report number and IDs of traversals and dates with valid references",
+    "cadence": "diagnose official timestamp gaps but retain nominal 100 ms recipe without exclusions"
+  },
+  "metrics": {
+    "per_row": ["absolute error seconds", "relative TTC error"],
+    "per_sequence": ["MAE seconds", "mean RTE", "median RTE"],
+    "per_day": "equal mean of supported sequence-level metrics within physical date",
+    "macro_units": "equal mean over supported physical dates; also report traversal macro descriptively",
+    "ci95": "10000-draw percentile bootstrap over complete physical dates, seed 20261129",
+    "frozen_success_rule": "improvement only if the upper CI95 bound is below zero for both candidate-minus-control day-macro MAE and day-macro mean RTE",
+    "sign_diagnostic": ["approaching proxy TTC > 0", "receding proxy TTC < 0"],
+    "magnitude_diagnostic_abs_ttc_seconds": [[0.1, 2.0], [2.0, 5.0], [5.0, 10.0], [10.0, 30.0], [30.0, 60.0]],
+    "diagnostics_are_not_selection_criteria": true
+  },
+  "row_level_targets_location": "artifacts/dataset/coda_transfer/replication outside Git",
+  "claim_boundary": "Terminal fixed external replication on robot-campus ego-relative radial proxy; not official TTC, road generalization, a blind test, or physical independence beyond verified collection dates."
+}

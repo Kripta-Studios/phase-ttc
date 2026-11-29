@@ -1,0 +1,72 @@
+{
+  "schema": "phase_ttc_coda_radial_proxy_transfer_protocol_v1",
+  "status": "FROZEN_BEFORE_LABEL_EXTRACTION",
+  "frozen_at": "2026-11-29",
+  "archive_index_inspected_before_freeze": true,
+  "label_json_values_opened_before_freeze": false,
+  "population": {
+    "sequences": [0, 1, 2],
+    "frequency_hz": 10,
+    "annotation_runs_inclusive": {
+      "0": [[400, 799], [4750, 4999], [5600, 5799]],
+      "1": [[1750, 2249], [2900, 3399]],
+      "2": [[2400, 2599], [5040, 5339], [5475, 5659], [6850, 7149]]
+    },
+    "candidate_anchor_rule": "inside a listed run with six earlier and five later consecutive annotated ticks",
+    "candidate_anchor_count_before_object_filters": 2736,
+    "history_ticks_including_t": 7,
+    "future_ticks_including_t": 6,
+    "unit": "one tracked instance at one anchor",
+    "include_all_class_ids": true,
+    "capture_group": "sequence; no verified same-capture grouping across these three public runs"
+  },
+  "models": {
+    "candidate_path": "operational/clean_ttc_boost/models/clean_box_boost_dev32.joblib",
+    "candidate_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+    "control_path": "operational/clean_ttc_boost/models/clean_box_control_dev32.state.pt",
+    "control_sha256": "a72b1d7a9bd8a0dc7062ae548fc4830e98efbd53db063fd34679750123cd5b8b",
+    "parameters_fixed": true,
+    "weights": "none for fitting; equal weight per row within video and equal weight per sequence for the primary macro metric",
+    "reranking_or_adjustment": false
+  },
+  "coordinate_contract": {
+    "annotation_frame": "ego Ouster OS1 LiDAR; right-handed; +x forward, +y left, +z up",
+    "camera": "cam0 using official calib_os1_to_cam0.yaml and calib_cam0_intrinsics.yaml for each sequence",
+    "axis_alignment_test": "extrinsic rotation must be orthonormal with determinant +1; projected cuboid centers and corners must have positive camera depth; centre projection must lie inside the corner envelope within numerical tolerance",
+    "cuboid_projection": "official 8-corner roll/pitch/yaw cuboid transformed by OS1-to-cam0 extrinsic, then pinhole projection with official K; distortion disabled as in official helper default",
+    "visibility": "all eight cuboid corners must have camera depth >0; untrimmed projected rectangle must intersect the real image; clip to official image_width/image_height",
+    "model_canvas": "map clipped real cam0 xyxy to frozen 1280x720 canvas before geometry_g; compute border truncation in real coordinates",
+    "geometry_feature_order": ["phi_area", "phi_height", "phi_width", "phi_area_last2", "n_frames", "span", "trunc_x_current", "trunc_y_current", "rms_residual", "log_size"]
+  },
+  "query_filters": {
+    "same_instance_and_class_all_12_ticks": true,
+    "all_7_history_boxes_projectable": true,
+    "minimum_clipped_box_width_px": 2.0,
+    "minimum_clipped_box_height_px": 2.0,
+    "future_radial_range_metres": [0.5, 120.0],
+    "minimum_absolute_radial_speed_mps": 0.1,
+    "absolute_proxy_ttc_seconds": [0.1, 60.0]
+  },
+  "target": {
+    "name": "signed ego-relative horizontal radial TTC proxy",
+    "range": "sqrt(cX^2+cY^2) in the LiDAR horizontal plane",
+    "slope": "OLS over t..t+5 at 0.1-second spacing",
+    "formula": "-range_at_t / d_range_dt; approaching positive, receding negative",
+    "future_only_for_reference": true,
+    "official_ttc": false
+  },
+  "sealing": {
+    "prediction_csv_sealed_before_target_metrics": true,
+    "predictions_may_use_only_t_minus_6_through_t": true,
+    "score_process_reopens labels for t_through_t_plus_5_after_verifying_seal": true
+  },
+  "reporting": {
+    "coverage_and_all_exclusion_counts": true,
+    "metrics": ["MAE seconds", "mean RTE", "median RTE", "sequence-macro RTE"],
+    "primary_delta": "candidate minus control sequence-macro RTE",
+    "confidence_interval": "10000-draw cluster percentile bootstrap over the three whole sequences; explicitly descriptive with only three clusters",
+    "bootstrap_seed": 20261129,
+    "bootstrap_draws": 10000
+  },
+  "claim_boundary": "Robot-campus, ego-relative radial proxy pilot; not official CODa TTC, not road-vehicle generalization, not a blind test, not 64 sessions, and wholly distinct from WP4."
+}

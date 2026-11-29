@@ -1,0 +1,22 @@
+{
+  "schema": "phase_ttc_coda_radial_proxy_run_receipt_v1",
+  "status": "COMPLETE_DESCRIPTIVE_ROBOT_CAMPUS_PROXY",
+  "protocol_sha256": "31275b6643dcbd24f945b7c911704154c54330f71dbfbec4fbcb1d2687124133",
+  "runner_sha256": "4338ed1cdc5a5e2749c54899f2d9c59c83b5e2687e634cc6dc83b7553420bdda",
+  "predictions_sha256": "0fd17147c2d75ff6d2cf87d452cf62859f357a050286a1c1a9fed61909b4522f",
+  "seal_sha256": "a1795be3c0e5b870a5f4ea88af507e5b1cc07b424027a14279f3f91e80d2a1c4",
+  "results_sha256": "a0710d07b694b0da3d03ddc3cf6aff6eb7d0f9e7602addf580ccdaae481346f0",
+  "candidate_sha256": "df75f9c4fb6e888076bc2e70b208f4693a3ad37012b82126e1fa4e684c8a4fd9",
+  "control_sha256": "a72b1d7a9bd8a0dc7062ae548fc4830e98efbd53db063fd34679750123cd5b8b",
+  "source_annotation_trees": {
+    "0": {"files": 850, "bytes": 16443981, "sha256": "9c409d9096e869d0553ed4a8e96c0ae0fc4a546e6694e377848342bbe26f8946"},
+    "1": {"files": 1000, "bytes": 13572118, "sha256": "24e6565a43999118c07aacda36385c77093b4a42f1b1c9081c319b83cfc6b723"},
+    "2": {"files": 985, "bytes": 11601129, "sha256": "16a6e1e407dc2840312291fc4b8cb4454b4de293ca22524bfce65a17c60da08b"}
+  },
+  "source_channel": "official CODa TACC sequence ZIPs via HTTP byte ranges",
+  "images_or_point_clouds_downloaded": false,
+  "prediction_sealed_before_future_reference": true,
+  "reranking_or_adjustment": false,
+  "sequences_with_valid_reference": 3,
+  "metrics_emitted_only_for_nonempty_support": true
+}

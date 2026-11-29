@@ -1,0 +1,35 @@
+{
+  "schema": "phase_ttc_dev32_geometry_phase_protocol_v1",
+  "status": "FROZEN_BEFORE_TRAINING_AND_SCORING",
+  "frozen_at": "2026-11-29",
+  "population": "exact same 69,448 dev32 rows as the S7 comparison; five predefined sequence folds",
+  "inputs": {
+    "source": "artifacts/sota_20261121/scale_consistency/INPUTS.npz",
+    "sha256": "fe40e28a2d9e9d0b81f224760c383b9d30724d3f036bbc96e75ecd4b6db27c3e",
+    "field": "clean_geometry_raw",
+    "transform": "operational.phase_geometry.geometry.learned_inputs: fixed 10-dimensional causal geometry transform",
+    "forbidden": ["RGB pixels", "event features", "sequence id as feature", "reserved eight sequences"]
+  },
+  "target": "official phase ttc_to_phase(truth_ttc), opened only for dev32 after input identity check",
+  "outer_cv": "For fold k, fit exclusively on dev32 rows fold!=k and predict fold==k. One prediction per row. No inner selection and no model sees its evaluation targets.",
+  "estimator": {
+    "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+    "loss": "absolute_error",
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "max_leaf_nodes": 15,
+    "max_depth": null,
+    "min_samples_leaf": 100,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 20261129
+  },
+  "candidate": "phase_to_ttc(0.75*phase_S7 + 0.25*predicted_geometry_phase)",
+  "control": "exact reconstructed RGB_GEO_BAND S7 on the same rows",
+  "bootstrap": {"unit": "whole sequence paired", "replicates": 10000, "seed": 20261129},
+  "gate": {
+    "primary": "Overall MiD delta IC95 upper < -0.5, MAE delta IC95 upper <= 0, exact coverage, zero failures",
+    "historical_report_only": "Overall MiD delta IC95 upper < -3"
+  },
+  "prohibitions": ["No Test12", "No tuning", "No alternative blend", "No package or upload"]
+}

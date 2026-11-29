@@ -1,0 +1,52 @@
+{
+  "artifact_type": "phase_ttc_dev20_coverage226_protocol_v1",
+  "status": "FROZEN_BEFORE_NEW_PREDICTION_OR_SCORING",
+  "frozen_at": "2026-11-29",
+  "population": {
+    "panel": "exact first exposed dev20 panel",
+    "sequences": 20,
+    "scored_instants": 160,
+    "reference_objects": 226,
+    "iou": 0.5,
+    "tokens_sha256": "1a0e10ca8d3d5ce02f7fb0d93d4f446f2f5a2b3d5ccf31a13bf595fcc1a2208d",
+    "temporal_panel_touched": false
+  },
+  "frozen_sources": {
+    "association_predictions_sha256": "77023fa6892fd6c42a11c66b357b23da69d28a69e5a0b41d7330bbd57da7eaf1",
+    "association_seal_sha256": "58fc3bc3bc9d7800a432a4e06e735f30ea4f8e672978f0bb07988fae2732f157",
+    "detector_checkpoint_sha256": "dc0ce304ad1c8a791ef66395be85b09f22526bc11a834472dcb18ce16384e338",
+    "calibration_models_sha256": "9d201f9e23fbf49cafb3bab8aa450b8f3917076022049d3357ec985ab7e0dcde",
+    "inference": "existing sorted top-50 decoded RGB predictions per frame; no new detector forward"
+  },
+  "diagnostic": {
+    "oracle_budgets": [32, 64, "all_available"],
+    "matching": "one-to-one maximum-cardinality then IoU at 0.5",
+    "attribution_order": [
+      "association_or_adapter_loss_within_top32",
+      "top32_budget_recovered_by_all_projectable",
+      "explicit_projection_failure_diagnostic",
+      "explicit_suppression_if_present_in_frozen_decoder",
+      "border_truncated_reference_without_any_match",
+      "detector_or_unobserved_beyond_top50"
+    ],
+    "breakdowns": ["box area size tertile", "matched predicted class", "reason"],
+    "limitations": "the public DNF helper has no ground-truth class; class recall denominators are therefore unavailable and predicted-class support is reported instead"
+  },
+  "candidate": {
+    "name": "persistent_top50",
+    "label_blind_rule": "project and retain every valid member of the existing sorted top-50 decoder output, then use the already frozen persistent tracker and TTC heads",
+    "changed_budget": "maximum measured regions per frame increases from 32 to 50; 64 and all are identical because only 50 decoded queries were frozen",
+    "bbox_truth_forbidden": true,
+    "constant_ttc_forbidden": true,
+    "calibration": "unchanged pilot12-only isotonic map"
+  },
+  "report": [
+    "localization and false positives",
+    "proposal count and CPU cost",
+    "TTC coverage",
+    "calibrated MAE on common and newly supported references",
+    "maximum emitted detector range",
+    "association switches and supports"
+  ],
+  "claim_boundary": "diagnostic and immediate label-blind refinement on historically exposed dev20; not OOF, holdout, or external"
+}

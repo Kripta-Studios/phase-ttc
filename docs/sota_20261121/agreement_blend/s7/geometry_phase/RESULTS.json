@@ -1,0 +1,101 @@
+{
+  "candidate": {
+    "FRc": 0.0,
+    "FRl": 0.0,
+    "FRn": 0.0,
+    "FRs": 0.0,
+    "MiDc": 51.78746605621849,
+    "MiDl": 31.161476092518868,
+    "MiDn": 31.350777172277123,
+    "MiDs": 29.651791120319963,
+    "failed_rate": 0.0,
+    "failures": 0,
+    "invalid_mid": 0.0,
+    "mae": 1.5181689084389633,
+    "mean_MiD": 33.21527181157552,
+    "n_c": 8115.0,
+    "n_l": 14037.0,
+    "n_n": 27460.0,
+    "n_s": 19836.0,
+    "num_samples": 69448.0,
+    "overall_MiD": 41.040495690684835
+  },
+  "control": {
+    "FRc": 0.0,
+    "FRl": 0.0,
+    "FRn": 0.0,
+    "FRs": 0.0,
+    "MiDc": 51.10450481034475,
+    "MiDl": 33.17507603698027,
+    "MiDn": 33.10311529436295,
+    "MiDs": 30.18979395547402,
+    "failed_rate": 0.0,
+    "failures": 0,
+    "invalid_mid": 0.0,
+    "mae": 1.412848601236367,
+    "mean_MiD": 34.3890090103535,
+    "n_c": 8115.0,
+    "n_l": 14037.0,
+    "n_n": 27460.0,
+    "n_s": 19836.0,
+    "num_samples": 69448.0,
+    "overall_MiD": 41.237009724948905
+  },
+  "delta_candidate_minus_S7": {
+    "MAE_seconds": 0.10532030720259623,
+    "MAE_seconds_ci95": [
+      0.048696939556696475,
+      0.16053187549525244
+    ],
+    "overall_MiD": -0.19651403426406944,
+    "overall_MiD_ci95": [
+      -0.6264459584304529,
+      0.24131472131496456
+    ]
+  },
+  "gates": {
+    "MAE_upper_noninferior": false,
+    "historical_MiD_upper_below_minus_3": false,
+    "primary_MiD_upper_below_minus_0_5": false,
+    "primary_passed": false,
+    "zero_failures": true
+  },
+  "nesting": {
+    "coverage_exactly_once": true,
+    "models": {
+      "F0": {
+        "eval": 11649,
+        "train": 57799
+      },
+      "F1": {
+        "eval": 10277,
+        "train": 59171
+      },
+      "F2": {
+        "eval": 15722,
+        "train": 53726
+      },
+      "F3": {
+        "eval": 16050,
+        "train": 53398
+      },
+      "F4": {
+        "eval": 15750,
+        "train": 53698
+      }
+    },
+    "same_support": true
+  },
+  "official_parity": {
+    "differences": {
+      "candidate": 0.0,
+      "control": 0.0
+    },
+    "maximum": 0.0,
+    "scorer_sha256": "f3bbf089ba6e47edfce1de522c92ddc969db2260fac7544e82bc017fedf82dce"
+  },
+  "package_prepared": false,
+  "schema": "phase_ttc_dev32_geometry_phase_results_v1",
+  "scope": "strict five-fold dev32 geometry-only proxy; not official benchmark",
+  "status": "COMPLETE"
+}

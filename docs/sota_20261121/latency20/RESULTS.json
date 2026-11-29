@@ -1,0 +1,37 @@
+{
+  "status": "MEASURED_SHARED_HOST",
+  "goal_p95_ms": 20.0,
+  "goal_met": false,
+  "population": {
+    "dataset": "public_eap_train",
+    "sequence_id": "2Y46OkK3ff",
+    "warmup_frames": 5,
+    "measured_frames": 11,
+    "labels_opened": false,
+    "reserved_data_opened": false
+  },
+  "arms": {
+    "bf16_640x384": {
+      "artifact": "artifacts/latency20/bf16.json",
+      "full_path_median_ms": 763.4849,
+      "full_path_p95_ms": 861.4001,
+      "rgb_ready_p95_ms": 774.3404,
+      "detector_p95_ms": 578.5877,
+      "p0_equivalent": false
+    },
+    "bf16_320x192": {
+      "artifact": "artifacts/latency20/bf16_320x192.json",
+      "full_path_median_ms": 549.1292,
+      "full_path_p95_ms": 725.1453,
+      "rgb_ready_p95_ms": 651.75915,
+      "detector_p95_ms": 529.2084,
+      "p0_equivalent": false,
+      "median_reduction_fraction": 0.28076,
+      "p95_reduction_fraction": 0.15818
+    }
+  },
+  "sensor_to_emission_claim": false,
+  "gpu_isolation_confirmed": false,
+  "accuracy_evaluated": false,
+  "conclusion": "MonoDGP route does not approach 20 ms p95; smaller resolution helps but is not precision-validated."
+}

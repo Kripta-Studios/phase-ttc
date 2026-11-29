@@ -1,0 +1,19 @@
+{
+  "schema": "phase_ttc_detector_calibration_run_receipt_v1",
+  "status": "COMPLETE",
+  "decision": "PASS_PRIMARY_GEO_LEARNED",
+  "protocol_sha256": "e8a6064e0028366d637256f8d1cbdd54f7bee9cab475f957470ef4fb686ab29d",
+  "models_sha256": "9d201f9e23fbf49cafb3bab8aa450b8f3917076022049d3357ec985ab7e0dcde",
+  "predictions_sha256": "e88c4ff44d0ea4c37efb7fb6a8f31f1f6f6115a864463e0828af35ae3a0eb48a",
+  "prediction_seal_sha256": "280882b273276b549b526cdfbdce9d16f4c521df6bb09ac4a5fdd36480caa0dc",
+  "results_sha256": "589c6d1833ec1ae4ff53178bbb3a109053c5bc8eecd2424ddb727a203b82e877",
+  "report_sha256": "0e9fac691baec43b8b134f769918836d55383b6915ded844b41c3b22d3a61c8a",
+  "model_usage_sha256": "18576f2650d6f434277a853a9213734259c41f28e41afd7025294c62fa513deb",
+  "package_manifest_sha256": "f3b16c511d462ed733148aa3afa85163540e95c8414ec4322f6989993c794355",
+  "fit_sequences": 12,
+  "evaluation_sequences": 20,
+  "evaluation_denominator": 145,
+  "dev20_predictions_sealed_before_references": true,
+  "sealed8_opened": false,
+  "boxes_created": false
+}

@@ -68,3 +68,7 @@ Code and released weights: MIT. External datasets retain their own terms. See th
 Funding: none. Competing interests: none. The MIT terms cover project-authored code and PHASE-TTC weights; third-party models and datasets retain their providers' terms.
 
 Earlier candidate cards are preserved as [historical records](history/pre_hf_release_20261111/model_card.md); they do not describe the current downloadable model.
+
+## Native event detector development experiment, 29 November 2026
+
+A separate detector learns object centers and box sizes from two polarity count images covering the previous 40 ms. It was trained on 2,400 labelled instants from twelve sequences. On twenty other development sequences, its timed autonomous tracker localized 169 of 226 reference observations at IoU ≥ 0.5 and emitted signed TTC for 157. MAE on those 157 was 4.36 seconds. On a laptop RTX 5070 Ti, three fresh processes gave p95 of 11.79, 11.16 and 8.66 ms from the in-memory event packet through JSON output. Each run measured 160 frames after warming the tracker. Reading the event archive raised the corresponding p95 to 107.86, 84.62 and 53.57 ms. Physical sensor acquisition and transport were outside the measurement. This development model has no private GarlTTC Test score. [Training receipt](sota_20261121/event_detector226/TRAINING_RECEIPT.json) · [Coverage and measured service boundary](sota_20261121/event_detector226/LATENCY_REPORT.md)
