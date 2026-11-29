@@ -33,9 +33,13 @@ ROW_KEYS = {
     "sensor_frame_timestamp_us",
     "query_clock_domain",
     "sensor_clock_domain",
+    "sensor_timestamp_is_registered_to_query_clock",
     "clock_registration_sha256",
     "camera_id",
     "coordinate_frame_id",
+    "image_width_px",
+    "image_height_px",
+    "pixel_coordinate_convention",
     "rgb_source_id",
     "rgb_sha256",
     "event_source_id",
@@ -178,8 +182,17 @@ def validate_manifest(document: Mapping[str, Any]) -> dict[str, Any]:
             raise ValueError("future RGB frame entered a causal query")
         if not str(row["query_clock_domain"]) or not str(row["sensor_clock_domain"]):
             raise ValueError("clock domains are required")
+        if (
+            row["sensor_timestamp_is_registered_to_query_clock"] is not True
+            or row["sensor_clock_domain"] != row["query_clock_domain"]
+        ):
+            raise ValueError("sensor timestamp is not mapped into the query comparison clock")
         if not str(row["camera_id"]) or not str(row["coordinate_frame_id"]):
             raise ValueError("camera and coordinate-frame identities are required")
+        if int(row["image_width_px"]) <= 0 or int(row["image_height_px"]) <= 0:
+            raise ValueError("positive image dimensions are required")
+        if row["pixel_coordinate_convention"] != "xyxy_half_open_pixels":
+            raise ValueError("unsupported pixel-coordinate convention")
         for field in (
             "clock_registration_sha256",
             "rgb_sha256",
@@ -234,6 +247,10 @@ def seal_predictions(
             or not all(math.isfinite(float(x)) for x in box)
         ):
             raise ValueError("carried_box_xyxy must contain four finite values")
+        x0, y0, x1, y1 = map(float, box)
+        width, height = int(source["image_width_px"]), int(source["image_height_px"])
+        if not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
+            raise ValueError("carried box is degenerate or outside the frozen image geometry")
         features = row["concordance_features"]
         if not isinstance(features, list) or not features or not all(
             math.isfinite(float(x)) for x in features

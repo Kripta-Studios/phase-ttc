@@ -44,13 +44,16 @@ Every row has exactly these target-free fields:
 `query_timestamp_us`, `sensor_frame_timestamp_us`, `rgb_source_id`, `rgb_sha256`,
 `event_source_id`, `event_sha256`, `calibration_source_id`, and
 `calibration_sha256`, plus `query_clock_domain`, `sensor_clock_domain`,
-`clock_registration_sha256`, `camera_id` and `coordinate_frame_id`.
+`sensor_timestamp_is_registered_to_query_clock`, `clock_registration_sha256`,
+`camera_id`, `coordinate_frame_id`, image width/height and the fixed
+`xyxy_half_open_pixels` coordinate convention.
 
 Target, truth, label and annotation fields or paths are forbidden. The sensor frame
 must satisfy `sensor_frame_timestamp_us <= query_timestamp_us`. RGB, events and
-calibration are identified and hashed per row. Integer microseconds from different
-legacy clocks are not treated as causal ordering without the frozen clock-registration
-artifact. The completed manifest and this
+calibration are identified and hashed per row. `sensor_frame_timestamp_us` is the
+registered value in the declared query comparison domain, not an untransformed legacy
+sensor integer; admission requires identical comparison-domain names and the frozen
+clock-registration artifact. The completed manifest and this
 protocol, producer, evaluator, detector/tracker, learned RGB and concordance runtime
 are frozen by SHA-256 before inference.
 
