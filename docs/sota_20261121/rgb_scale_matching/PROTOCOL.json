@@ -1,0 +1,61 @@
+{
+  "schema": "phase_ttc_rgb_scale_matching_protocol_v1",
+  "status": "FROZEN_BEFORE_TARGET_READ_OR_SCORE",
+  "frozen_date": "2026-11-29",
+  "variant": "RGB-PHOTO-MS-DEV32-OOF",
+  "distinct_from": "S7 and every neural RGB producer; no S7 checkpoint or feature is read",
+  "population": {
+    "partition": "docs/sota_20261121/detector/PARTITION.json development_sequence_ids",
+    "expected_sequences": 32,
+    "expected_rows": 69448,
+    "reserved_sequences": 8,
+    "support": "all dev32 rows; invalid photometric projection is encoded, never row-filtered"
+  },
+  "inputs": {
+    "query_index": "E:/E_JEPA_TTC_RGB_PORT/metadata/QUERY_INDEX.parquet",
+    "rgb_root": "E:/eAP_dataset",
+    "prepared_caches": [
+      "E:/E_JEPA_TTC_RGB_PORT/prepared/P",
+      "E:/E_JEPA_TTC_FINAL_REFIT_20261017/rgb_cache/H",
+      "E:/E_JEPA_TTC_FINAL_REFIT_20261017/rgb_cache/V"
+    ],
+    "cache_isolation": "load a prepared NPZ shard only when every listed token belongs to dev32; otherwise decode that query alone from its raw tar member",
+    "fields": [
+      "producer_shards", "producer_members", "producer_available_us",
+      "observation_shards", "observation_members", "observation_available_us",
+      "observation_rois_xyxy", "producer_boxes_xyxy", "query_time_us"
+    ],
+    "causality": "every available_us <= observation anchor <= query_time_us; five observations and 600000 us maximum"
+  },
+  "photo_recipe": {
+    "scales": "17 linear ratios in [0.65,1.45]",
+    "patch": "20x20 current luma plus Sobel magnitude; previous 22x22 search crop",
+    "alignment": "public per-frame box centres; scale matching permits 3x3 translational search through NCC",
+    "score": "0.65 normalized-luma NCC + 0.35 normalized-gradient NCC",
+    "estimate": "score-softmax weighted top 3 scales, temperature 12; deliberately CPU-cheap grid fixed before scoring",
+    "roi_resolution": "clip supplied ROI to the physical image; valid if retained fraction >=0.50, extent >=12 px and luma std >=4/255"
+  },
+  "matched_control": "BOX_MS uses sqrt(area_previous/area_current) on the identical observations, history slots, rows, folds and readout",
+  "readout": {
+    "features": "five slots of phase, dt, age, validity, retained ROI plus mean/std/latest/count",
+    "outer_cv": "five predefined sequence folds from docs/sota_20261121/matched_outer/PROTOCOL.json; train on four complete route sets and predict the fifth",
+    "model": "HistGradientBoostingRegressor loss=squared_error, learning_rate=0.05, max_iter=160, max_leaf_nodes=15, l2_regularization=1.0, min_samples_leaf=64, random_state=20261129",
+    "target": "official phase, opened only after the label-blind input seal",
+    "selection": "none; no inner search and no checkpoint selection"
+  },
+  "metrics": {
+    "primary": "official Overall MiD difference PHOTO_MS minus BOX_MS on identical rows",
+    "secondary": ["MAE seconds", "median absolute error seconds", "failure rate", "MiD bands"],
+    "uncertainty": "paired whole-sequence bootstrap, 10000 replicates, seed 20261129",
+    "gate": "descriptive panel only; no promotion or reserved-set authorization"
+  },
+  "resources": {"device": "CPU", "threads": 2, "runpod": false},
+  "sources": [
+    "https://arxiv.org/abs/2309.01539",
+    "https://github.com/tusen-ai/TSTTC/blob/main/tools/eval_baseline.py",
+    "https://github.com/tusen-ai/TSTTC/blob/main/baseline/ttcmodule.py",
+    "https://github.com/tusen-ai/TSTTC/blob/main/baseline/cuda_ops.py"
+  ],
+  "claim_boundary": "exploratory dev32 OOF comparison on an already exposed cohort; not independent confirmation or benchmark SOTA"
+}
+
