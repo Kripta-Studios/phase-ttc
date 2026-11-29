@@ -1,0 +1,24 @@
+{
+  "226": {
+    "calendar_sha256": "1a0e10ca8d3d5ce02f7fb0d93d4f446f2f5a2b3d5ccf31a13bf595fcc1a2208d",
+    "counts": {
+      "best_iou_0.3_to_0.5": 20,
+      "best_iou_below_0.3": 15,
+      "localized": 191,
+      "references": 226,
+      "unrestricted_carry_plus_rgb_localized": 200
+    },
+    "measurement_sha256": "9eaf05bae693f98f7ab5434586fea51806f47aa21a34bef321cb4b9f8c95befd"
+  },
+  "264": {
+    "calendar_sha256": "742349fc7a8b50ba57f0fe73d6068422cbc2d038a163403c997fca6d0d573388",
+    "counts": {
+      "best_iou_0.3_to_0.5": 23,
+      "best_iou_below_0.3": 26,
+      "localized": 215,
+      "references": 264
+    },
+    "measurement_sha256": "fb673bedc55eff244c3e01c3184604b91566b99961010b4348aec42808732450"
+  },
+  "scope": "Exposed dev20. IoU intervals describe remaining localization failures. Primary RGB ceiling uses all available offline RGB proposals plus live carry, without a 32-box budget or a deployable selector. No TTC gain is implied."
+}
