@@ -33,9 +33,7 @@ def test_partition_is_deterministic_under_input_reordering() -> None:
 def test_embedded_ids_equal_the_archived_identity_fields() -> None:
     outer = json.loads(TRAIN40_ID_SOURCE.read_text(encoding="utf-8"))["outer_design"]
     archived_universe = {
-        sequence_id
-        for fold in range(outer["folds"])
-        for sequence_id in outer[f"fold_{fold}"]
+        sequence_id for fold in range(outer["folds"]) for sequence_id in outer[f"fold_{fold}"]
     }
     pilot_schedule = json.loads(PILOT_ID_SOURCE.read_text(encoding="utf-8"))["schedule"]
 
@@ -103,4 +101,3 @@ def test_partition_implementation_has_no_dataset_or_media_dependencies() -> None
     assert not imports & {"h5py", "numpy", "pandas", "pyarrow", "torch"}
     assert "events.h5" not in source
     assert "train.parquet" not in source
-

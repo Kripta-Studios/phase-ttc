@@ -26,18 +26,33 @@ def test_teacher_view_is_role_filtered(tmp_path: Path, monkeypatch: pytest.Monke
         rgb_sha256=np.full((3, 2), "a" * 64),
     )
     common = {
-        "sequence_id": "seq", "track_id": "track", "teacher_shard": "shard_00000.npz",
-        "input_shard": "shard_00000.npz", "producer_frame_count": 2,
-        "roi_x1": 0.0, "roi_y1": 0.0, "roi_x2": 1.0, "roi_y2": 1.0,
-        "teacher_rgb_sha256_0": "a" * 64, "teacher_rgb_sha256_1": "a" * 64,
-        "dev32_root": "fixture", "dev32_shard": "fixture.npz",
-        "dev32_shard_sha256": "b" * 64, "dev32_local_row": 0,
+        "sequence_id": "seq",
+        "track_id": "track",
+        "teacher_shard": "shard_00000.npz",
+        "input_shard": "shard_00000.npz",
+        "producer_frame_count": 2,
+        "roi_x1": 0.0,
+        "roi_y1": 0.0,
+        "roi_x2": 1.0,
+        "roi_y2": 1.0,
+        "teacher_rgb_sha256_0": "a" * 64,
+        "teacher_rgb_sha256_1": "a" * 64,
+        "dev32_root": "fixture",
+        "dev32_shard": "fixture.npz",
+        "dev32_shard_sha256": "b" * 64,
+        "dev32_local_row": 0,
     }
     frames = []
     role_receipts = {}
     for ordinal, role in enumerate(cache.ROLES):
-        row = {**common, "role": role, "role_index": 0, "sample_token": role.lower(),
-               "source_ordinal": ordinal, "teacher_local_row": ordinal}
+        row = {
+            **common,
+            "role": role,
+            "role_index": 0,
+            "sample_token": role.lower(),
+            "source_ordinal": ordinal,
+            "teacher_local_row": ordinal,
+        }
         frame = pd.DataFrame([row])
         frames.append(frame)
         path = root / f"{role}_VIEW.parquet"
@@ -46,8 +61,12 @@ def test_teacher_view_is_role_filtered(tmp_path: Path, monkeypatch: pytest.Monke
     all_rows = pd.concat(frames, ignore_index=True)
     all_rows.to_parquet(root / "crosswalk.parquet", index=False)
     receipt = {
-        "schema": cache.CROSSWALK_SCHEMA, "status": "COMPLETE_VERIFIED", "fit_id": "R_A5",
-        "rows": 3, "role_counts": {role: 1 for role in cache.ROLES}, "roles": role_receipts,
+        "schema": cache.CROSSWALK_SCHEMA,
+        "status": "COMPLETE_VERIFIED",
+        "fit_id": "R_A5",
+        "rows": 3,
+        "role_counts": {role: 1 for role in cache.ROLES},
+        "roles": role_receipts,
         "source_teacher": str(teacher),
         "crosswalk_sha256": cache.sha256(root / "crosswalk.parquet"),
         "test12_opened": False,

@@ -30,7 +30,5 @@ def test_geometry_ttc_needs_two_causal_boxes() -> None:
 def test_geometry_ttc_rejects_nonexpansion() -> None:
     histories: dict[str, list] = {"track": []}
     geometry_ttc(histories, [_assignment("track", (0.0, 0.0, 4.0, 4.0))], 0)
-    result = geometry_ttc(
-        histories, [_assignment("track", (0.0, 0.0, 3.0, 3.0))], 100_000
-    )
+    result = geometry_ttc(histories, [_assignment("track", (0.0, 0.0, 3.0, 3.0))], 100_000)
     assert result[0]["ttc_seconds"] is None

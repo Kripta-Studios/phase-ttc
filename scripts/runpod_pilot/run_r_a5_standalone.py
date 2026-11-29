@@ -131,8 +131,7 @@ def main() -> int:
                     str(nvme / "r_a5/metadata/TRAINING_PROTOCOL.json"),
                     "--parity-receipt",
                     str(
-                        code
-                        / "docs/sota_20261121/outer_comparator_preflight/"
+                        code / "docs/sota_20261121/outer_comparator_preflight/"
                         "R_A5_HISTORICAL_STEP_PARITY.json"
                     ),
                     "--output-dir",
@@ -155,11 +154,7 @@ def main() -> int:
     finally:
         outputs = []
         for path in sorted(item for item in run.rglob("*") if item.is_file()):
-            if (
-                path == receipt_path
-                or path.suffix == ".tmp"
-                or path.name.startswith("DRIVER.")
-            ):
+            if path == receipt_path or path.suffix == ".tmp" or path.name.startswith("DRIVER."):
                 continue
             outputs.append(
                 {

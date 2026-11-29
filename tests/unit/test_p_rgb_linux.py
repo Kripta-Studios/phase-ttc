@@ -267,12 +267,8 @@ def test_query_gate_projection_drops_targets_and_duplicates(tmp_path: Path) -> N
 
 
 def test_rgb_cache_paths_preserve_t2_t3_namespace_for_duplicate_basenames() -> None:
-    assert _cache_relative(r"E:\prepared\P\T2\shard_00000.npz").as_posix() == (
-        "T2/shard_00000.npz"
-    )
-    assert _cache_relative(r"E:\prepared\P\T3\shard_00000.npz").as_posix() == (
-        "T3/shard_00000.npz"
-    )
+    assert _cache_relative(r"E:\prepared\P\T2\shard_00000.npz").as_posix() == ("T2/shard_00000.npz")
+    assert _cache_relative(r"E:\prepared\P\T3\shard_00000.npz").as_posix() == ("T3/shard_00000.npz")
     with pytest.raises(ValueError, match="T2/T3"):
         _cache_relative(r"E:\prepared\P\other\shard_00000.npz")
 

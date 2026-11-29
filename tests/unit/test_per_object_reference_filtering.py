@@ -18,9 +18,7 @@ def test_references_pushes_calendar_filters_into_both_parquet_scans(
         if "annotations" in path.as_posix():
             assert filters == [("sample_token", "in", ["dev:a"])]
             return pd.DataFrame({"sample_token": ["dev:a"], "ttc": [2.5]})
-        assert filters == [
-            [("sequence_id", "==", "dev"), ("timestamp_us", "in", [100])]
-        ]
+        assert filters == [[("sequence_id", "==", "dev"), ("timestamp_us", "in", [100])]]
         return pd.DataFrame(
             {
                 "sample_token": ["dev:a"],
@@ -33,7 +31,5 @@ def test_references_pushes_calendar_filters_into_both_parquet_scans(
 
     monkeypatch.setattr(pd, "read_parquet", read_parquet)
     result = per_object_events.references(tmp_path, {"dev": [(100, 50)]})
-    assert result == {
-        "dev": {"100": [{"id": "track", "box": [0.0, 0.0, 10.0, 10.0], "ttc": 2.5}]}
-    }
+    assert result == {"dev": {"100": [{"id": "track", "box": [0.0, 0.0, 10.0, 10.0], "ttc": 2.5}]}}
     assert len(calls) == 2

@@ -118,9 +118,9 @@ def build(repository: Path, output: Path) -> dict[str, object]:
         members.append({"path": relative, "bytes": len(payload), "sha256": sha256_bytes(payload)})
         payloads.append((relative, payload, executable))
 
-    manifest = "".join(
-        f"{member['sha256']}  {member['path']}\n" for member in members
-    ).encode("utf-8")
+    manifest = "".join(f"{member['sha256']}  {member['path']}\n" for member in members).encode(
+        "utf-8"
+    )
     index = {
         "schema": "phase_ttc_runpod_code_bundle_v1",
         "bundle_name": BUNDLE_NAME,

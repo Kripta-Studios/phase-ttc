@@ -291,8 +291,7 @@ def test_two_real_epochs_emit_scoped_comparison_table(tmp_path: Path) -> None:
     }
     assert output["epochs"]["R_A5"]["host_receipt_label"] == "host_redacted"
     assert (
-        output["epochs"]["R_A5"]["host_provenance"]["standalone_receipt_sha256"]
-        == standalone_sha
+        output["epochs"]["R_A5"]["host_provenance"]["standalone_receipt_sha256"] == standalone_sha
     )
     assert "stale inherited host label" in report
     assert "| Consumer |" in report

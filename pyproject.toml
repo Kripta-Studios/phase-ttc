@@ -98,6 +98,8 @@ select = ["E", "F", "I", "B", "UP", "N", "ANN"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["ANN"]
+# Immutable runner snapshot; LINEAGE.json binds these exact historical bytes.
+"docs/sota_20261121/event_detector_aug/SOURCE_MAIN_RUNNER_525cfd4c.py" = ["E501"]
 # Historical CLI adapters inspect JSON, dynamically loaded modules and model hooks.
 # Keep explicit Any at those boundaries; all other annotation rules still apply.
 "scripts/**/*.py" = ["ANN401"]

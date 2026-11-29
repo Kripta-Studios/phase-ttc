@@ -37,7 +37,11 @@ def test_permuted_feature_is_deterministic_and_identity_bound() -> None:
 
 def test_invalid_small_roi_event_set_fails_closed() -> None:
     value = expansion_feature(
-        np.arange(10), np.arange(10), np.arange(10), np.array([0, 0, 20, 20]),
-        sample_token="small", permuted=False,
+        np.arange(10),
+        np.arange(10),
+        np.arange(10),
+        np.array([0, 0, 20, 20]),
+        sample_token="small",
+        permuted=False,
     )
     assert np.array_equal(value, np.zeros(2, np.float32))

@@ -148,4 +148,3 @@ def test_protocol_mismatch_is_rejected_before_references_open(tmp_path: Path) ->
             expected_protocol_sha256="altered-protocol",
         )
     assert not opened
-

@@ -22,7 +22,7 @@ def _fixture(tmp_path: Path) -> tuple[list[dict[str, object]], list[dict[str, ob
         ordinals = np.arange(start, start + 3, dtype=np.int64)
         tokens = np.asarray([f"token-{value}" for value in ordinals])
         targets = np.arange(start * 4, (start + 3) * 4, dtype=np.float16).reshape(3, 2, 2)
-        valid = (targets.astype(np.int64) % 2 == 0)
+        valid = targets.astype(np.int64) % 2 == 0
         path = tmp_path / f"shard-{shard_id}.npz"
         np.savez_compressed(
             path,
@@ -33,8 +33,7 @@ def _fixture(tmp_path: Path) -> tuple[list[dict[str, object]], list[dict[str, ob
         )
         shards.append({"start": start, "stop": start + 3, "path": str(path)})
         rows.extend(
-            {"source_ordinal": int(value), "sample_token": f"token-{value}"}
-            for value in ordinals
+            {"source_ordinal": int(value), "sample_token": f"token-{value}"} for value in ordinals
         )
     return rows, shards
 
@@ -57,7 +56,7 @@ def test_exact_reader_preserves_nonmonotonic_order_dtype_and_hash(tmp_path: Path
         with np.load(shards[index // 3]["path"]) as payload:
             expected_rows.append(payload["relation_targets"][index % 3])
     expected_values = np.stack(expected_rows)
-    expected_valid = (expected_values.astype(np.int64) % 2 == 0)
+    expected_valid = expected_values.astype(np.int64) % 2 == 0
     assert values.dtype == np.float16
     assert valid.dtype == np.bool_
     assert np.array_equal(values, expected_values)
