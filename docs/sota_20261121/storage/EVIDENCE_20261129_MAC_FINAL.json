@@ -1,0 +1,41 @@
+{
+  "schema": "phase_ttc_mac_cold_copy_receipt_v1",
+  "date": "2026-11-29",
+  "archive_root": "/Users/alvaroschwiedopsouto/PHASE_TTC_EVIDENCE_20261129_NEW",
+  "terminal_manifest": "manifests/EVIDENCE_MAC_FINAL_RECOVERY.json",
+  "terminal_manifest_sha256": "a5f201e2ad2030362378ed05898c6cf37b0320a3a7754a0a9aa510c5f289f910",
+  "file_count": 589,
+  "logical_bytes": 1160202114,
+  "selection": {
+    "includes": [
+      "roi_temporal_ablation",
+      "event_detector_aug",
+      "compact_rgb_outer",
+      "rgb_scale_matching canonical and original_v1",
+      "hybrid_latency three repeats and uncertainty",
+      "dev32_outer five clean folds and aggregate",
+      "teacher compact receipts, crosswalk and views",
+      "campaign, Runpod and recovery receipts"
+    ],
+    "excludes": [
+      "raw regional RGB/tar data",
+      "2774 recoverable teacher shards",
+      "outer mixed_fold0_256 and mixed_noleak incident runs"
+    ]
+  },
+  "real_restore_check": {
+    "destination": "/Users/alvaroschwiedopsouto/PHASE_TTC_EVIDENCE_20261129_RESTORE_CHECK_20261129",
+    "destination_was_new": true,
+    "restored_files": 589,
+    "all_size_and_sha256_checks_passed": true,
+    "existing_destinations_are_refused": true
+  },
+  "prior_mac_data_preserved": [
+    "/Users/alvaroschwiedopsouto/PHASE_TTC_COLD_DATA_20261128",
+    "/Users/alvaroschwiedopsouto/PHASE_TTC_MIGRATION_MANIFESTS"
+  ],
+  "runpod_final_readback": {
+    "pods": 0,
+    "network_volumes": 0
+  }
+}

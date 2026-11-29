@@ -1,0 +1,40 @@
+{
+  "campaign": "compact_rgb_outer",
+  "date": "2026-11-29",
+  "provider": "Runpod",
+  "price_usd_per_hour": 0.89,
+  "attempts": [
+    {
+      "pod_id": "glbgfj90635p2o",
+      "volume_id": "ntfsl1nz7r",
+      "outcome": "aborted_before_transfer_or_training_after_bundle_changed",
+      "duration_seconds": null,
+      "estimated_cost_usd": null,
+      "cost_note": "Deleted immediately after the source bundle changed; no separately observed uptime or provider itemized charge was available.",
+      "pod_delete_status": 204,
+      "volume_delete_status": 204
+    },
+    {
+      "pod_id": "uvpy4pgouiia5b",
+      "volume_id": "lj8lihgvkb",
+      "outcome": "complete_downloaded_and_verified",
+      "observed_uptime_seconds": 318,
+      "estimated_gpu_cost_usd": 0.0786166667,
+      "remote_smoke_seconds": 1.3242586250416934,
+      "full_training_seconds": 24.138245976064354,
+      "pod_delete_status": 204,
+      "volume_delete_status": 204
+    }
+  ],
+  "outputs": {
+    "local_path": "operational/compact_rgb_outer/run/models",
+    "training_sha256": "d85b43294e349880a8134e2d4784a7c5d1c3ebc88d882ff054508dc440d1856b",
+    "oof_sha256": "80c414a783f06a83d7c658b28c4520a9f5893bb9b19f37814224066f7609abd7",
+    "verified_output_hashes": 11
+  },
+  "cleanup_readback": {
+    "pods": 0,
+    "network_volumes": 0
+  },
+  "provisioning_policy": "No further Runpod provisioning without a new explicit instruction and a ready workload."
+}

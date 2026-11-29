@@ -19,6 +19,10 @@ REPO = Path(__file__).resolve().parents[1]
 DEFAULT_ARCHIVE = Path("E:/PHASE_TTC_EVIDENCE_20261129")
 DEFAULT_EXTERNAL = Path("E:/PHASE_TTC_ROBUST_SCALE_TRAINING")
 DEFAULT_EVENT226_INPUTS = Path("E:/PHASE_TTC_EVENT226/remote_package_final")
+DEFAULT_EVENT226_AUG = Path("E:/PHASE_TTC_EVENT226_TEMPORAL_AUG")
+DEFAULT_TEACHER_MANIFEST = (
+    REPO.parent / "e-jepa-ttc-v13-rgb-port/artifacts/rgb_port_20261008/P_DINO_MANIFEST.json"
+)
 DEFAULT_DETECTOR_P0 = (
     REPO.parent
     / "phase-ttc-detection-local/output/portable_experiments/pilot256_seed7_velocity_v1"
@@ -36,11 +40,43 @@ REPO_SOURCES = (
     "artifacts/sota_20261121/detector",
     "artifacts/sota_20261121/test_candidate",
     "artifacts/sota_20261121/event_detector226",
+    "docs/sota_20261121/event_detector226",
     "artifacts/sota_20261121/coverage226",
     "artifacts/sota_20261121/latency_winner",
     # Corrected latency20 s7 evidence only; fp32.json is a discarded buggy run.
     "artifacts/latency20/bf16.json",
     "artifacts/latency20/bf16_320x192.json",
+    "artifacts/sota_20261121/event_detector_aug",
+    "operational/compact_rgb_outer/run/inputs",
+    "operational/compact_rgb_outer/run/models",
+    "docs/sota_20261121/compact_rgb_outer",
+    "docs/sota_20261121/event_detector_aug",
+    "artifacts/sota_20261121/roi_temporal_ablation",
+    "docs/sota_20261121/roi_temporal_ablation",
+    "docs/sota_20261121/hybrid_latency",
+    "artifacts/dev32_teacher/r_a5_exact",
+    "artifacts/dev32_teacher/outer0_inner2_P",
+    "artifacts/dev32_teacher/receipt_history",
+    "docs/sota_20261121/dev32_teacher",
+    "docs/sota_20261121/storage/EVIDENCE_20261129_RUNPOD_COMPACT.json",
+    "docs/sota_20261121/storage/EVIDENCE_20261129_RUNPOD.json",
+    "docs/sota_20261121/storage/EVIDENCE_20261129_RECOVERY.md",
+    "docs/sota_20261121/CAMPANA_EXTERIOR_20261129.md",
+    "artifacts/dev32_outer/complete_components_fold0_real32_v3",
+    "artifacts/dev32_outer/real_outer0_inner2_2",
+    "artifacts/dev32_outer/pilot_outer0_inner2_real32",
+    "artifacts/dev32_outer/reduced_fold0_real32",
+    "artifacts/dev32_outer/stratified_history_panel_768",
+    "artifacts/dev32_outer/t3_history_panel_768",
+    "artifacts/dev32_outer/mixed_clean_fold0_256",
+    "artifacts/dev32_outer/mixed_clean_fold1_256",
+    "artifacts/dev32_outer/mixed_clean_fold2_256",
+    "artifacts/dev32_outer/mixed_clean_fold3_256",
+    "artifacts/dev32_outer/mixed_clean_fold4_256",
+    "artifacts/dev32_outer/mixed_clean_fivefold_summary",
+    "docs/sota_20261121/dev32_outer",
+    "artifacts/rgb_scale_matching_20261129",
+    "docs/sota_20261121/rgb_scale_matching",
     "operational/clean_ttc_boost/models",
     "operational/clean_ttc_boost/run/OOF_PREDICTIONS.npz",
     "operational/coda_transfer/run/PREDICTIONS_SEALED.csv",
@@ -86,7 +122,11 @@ def files_under(path: Path) -> list[Path]:
 
 
 def inventory(
-    external: Path, detector_p0: Path, event226_inputs: Path
+    external: Path,
+    detector_p0: Path,
+    event226_inputs: Path,
+    event226_aug: Path,
+    teacher_manifest: Path,
 ) -> tuple[list[tuple[str, Path, Path]], list[str]]:
     """Return ``(source_id, relative_path, absolute_path)`` and absent optional sources."""
     rows: list[tuple[str, Path, Path]] = []
@@ -118,10 +158,24 @@ def inventory(
         ("external/event226_inputs", path.relative_to(event226_inputs), path)
         for path in found_event226
     )
-    identities = [(source, relative.as_posix()) for source, relative, _ in rows]
-    if len(identities) != len(set(identities)):
-        raise ValueError("duplicate source identity in evidence inventory")
-    return sorted(rows, key=lambda row: (row[0], row[1].as_posix())), missing
+    found_event226_aug = files_under(event226_aug)
+    if not found_event226_aug:
+        raise FileNotFoundError(f"missing required event226 augmentation cache: {event226_aug}")
+    rows.extend(
+        ("external/event226_aug", path.relative_to(event226_aug), path)
+        for path in found_event226_aug
+    )
+    if not teacher_manifest.is_file():
+        raise FileNotFoundError(f"missing required teacher manifest: {teacher_manifest}")
+    rows.append(("external/teacher_manifest", Path(teacher_manifest.name), teacher_manifest))
+    unique: dict[tuple[str, str], tuple[str, Path, Path]] = {}
+    for row in rows:
+        identity = (row[0], row[1].as_posix())
+        previous = unique.get(identity)
+        if previous is not None and previous[2].resolve() != row[2].resolve():
+            raise ValueError(f"conflicting source identity in evidence inventory: {identity}")
+        unique[identity] = row
+    return sorted(unique.values(), key=lambda row: (row[0], row[1].as_posix())), missing
 
 
 def object_path(archive: Path, digest: str) -> Path:
@@ -156,6 +210,8 @@ def archive_snapshot(
     external: Path,
     detector_p0: Path,
     event226_inputs: Path,
+    event226_aug: Path,
+    teacher_manifest: Path,
     snapshot: str,
 ) -> Path:
     manifests = archive / "manifests"
@@ -163,7 +219,11 @@ def archive_snapshot(
     if manifest_path.exists() or manifest_path.with_suffix(".json.sha256").exists():
         raise FileExistsError(f"snapshot already exists; refusing overwrite: {manifest_path}")
     rows, missing = inventory(
-        external.resolve(), detector_p0.resolve(), event226_inputs.resolve()
+        external.resolve(),
+        detector_p0.resolve(),
+        event226_inputs.resolve(),
+        event226_aug.resolve(),
+        teacher_manifest.resolve(),
     )
     staging = archive / ".staging" / snapshot
     if staging.exists():
@@ -214,6 +274,12 @@ def archive_snapshot(
                 ),
                 "external/event226_inputs": (
                     "external/event226_inputs (frozen derived train/panel cache package)"
+                ),
+                "external/event226_aug": (
+                    "external/event226_aug (derived temporal augmentation signals)"
+                ),
+                "external/teacher_manifest": (
+                    "external/teacher_manifest (historical authority only; no regional shards)"
                 ),
             },
             "selection": "derived evidence only; no raw datasets or media",
@@ -273,6 +339,8 @@ def main() -> int:
     parser.add_argument("--external", type=Path, default=DEFAULT_EXTERNAL)
     parser.add_argument("--detector-p0", type=Path, default=DEFAULT_DETECTOR_P0)
     parser.add_argument("--event226-inputs", type=Path, default=DEFAULT_EVENT226_INPUTS)
+    parser.add_argument("--event226-aug", type=Path, default=DEFAULT_EVENT226_AUG)
+    parser.add_argument("--teacher-manifest", type=Path, default=DEFAULT_TEACHER_MANIFEST)
     parser.add_argument("--snapshot", default=datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"))
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--destination", type=Path)
@@ -284,6 +352,8 @@ def main() -> int:
             args.external,
             args.detector_p0,
             args.event226_inputs,
+            args.event226_aug,
+            args.teacher_manifest,
             args.snapshot,
         )
         print(path)

@@ -72,3 +72,30 @@ The final pass must occur after CODa predictions/receipt and temporal detector s
 `FINAL_HYBRID` is the terminal recovery snapshot. It adds the post-cut hybrid detector
 evaluation, complementarity and trained parity receipts, both agreement-blend s7 prediction
 arrays, and the local CODa scored-row receipt. Existing content-addressed objects were reused.
+
+## Mac mini cold copy
+
+The append-only Mac copy is stored at
+`/Users/alvaroschwiedopsouto/PHASE_TTC_EVIDENCE_20261129_NEW`. It is independent of, and
+does not replace, `PHASE_TTC_COLD_DATA_20261128` or its migration manifests. Incremental
+manifests reuse the same content-addressed `objects/` tree; transfers publish only object
+hashes absent from the preceding verified manifest.
+
+From a clean checkout on the Mac, verify a selected manifest with Python 3.12:
+
+```bash
+~/.local/bin/uv run --python 3.12 scripts/archive_evidence_20261129.py verify \
+  --archive ~/PHASE_TTC_EVIDENCE_20261129_NEW \
+  --manifest ~/PHASE_TTC_EVIDENCE_20261129_NEW/manifests/EVIDENCE_MAC_FINAL_RECOVERY.json
+```
+
+Restore only into a path that does not exist:
+
+```bash
+~/.local/bin/uv run --python 3.12 scripts/archive_evidence_20261129.py restore \
+  --archive ~/PHASE_TTC_EVIDENCE_20261129_NEW \
+  --manifest ~/PHASE_TTC_EVIDENCE_20261129_NEW/manifests/EVIDENCE_MAC_FINAL_RECOVERY.json \
+  --destination ~/PHASE_TTC_EVIDENCE_20261129_RESTORE_TEST
+```
+
+The restore command refuses to merge with or overwrite an existing destination.
