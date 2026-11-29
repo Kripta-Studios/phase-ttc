@@ -1,0 +1,54 @@
+{
+  "elapsed_s": 266.2190000000119,
+  "fields": [
+    "rgb_uint8",
+    "frame_times_us",
+    "sensor_frame_times_us",
+    "annotation_frame_times_us",
+    "delta_t_s",
+    "frame_valid",
+    "foreground_mask",
+    "boxes_in_crop_xyxy",
+    "visible_heights_px",
+    "log_visible_heights",
+    "roi_xyxy",
+    "requested_roi_xyxy"
+  ],
+  "historical_role_counts": {
+    "H": 10277,
+    "P": 47522,
+    "V": 11649
+  },
+  "inputs": {
+    "decoder": "a33a0ddeb62b7a668d25e9d2e8f880261cc7e325d8bcfe953bcee18e4b0410ec",
+    "index": "8e61e76387899ffb1ca503c31d840f49237ae4d485c6927b39f0bc82a55363f2",
+    "manifests": {
+      "H": "eeca312b8f7ab981d6d1cc551ee23253f47acd5b136266da28c9c06cf091bb07",
+      "P": "5b4484d62906b8839b361837eae2fb370f090bd35c37bdc774f017409bdcf9cb",
+      "V": "a1174052b1de0b4aea61f528a6de9902e5ea037181573aee720960c202b3e660"
+    },
+    "partition": "aec49789dc372d5368aef6f7a974bacd83583bb519456637813d7d6e8ea952c9",
+    "version": 2
+  },
+  "labels_loaded": false,
+  "learned_features": false,
+  "new_bytes": 70528161,
+  "new_rows": 416,
+  "raw_parity_checks": {
+    "H_T2": "2JkLL5W891_000000_554400000",
+    "H_T3": "2JkLL5W891_000000_554500000",
+    "P_T2": "2Y46OkK3ff_000001_1564300000",
+    "P_T3": "2Y46OkK3ff_000001_1584600000",
+    "V_T2": "2cyv0Oedzg_000001_19317100000",
+    "V_T3": "2cyv0Oedzg_000001_19317200000"
+  },
+  "reused_bytes": 6894605784,
+  "reused_rows": 69032,
+  "rows": 69448,
+  "schema": "dev32_lossless_rgb_inputs_v1",
+  "sequences": 32,
+  "status": "COMPLETE",
+  "tars": 107,
+  "manifest_sha256": "b885dfb03551cf6067ea59c7c1ce8b0a2bd7b7cdaee6f96083c7f3057e568e20",
+  "shard_count": 2186
+}
