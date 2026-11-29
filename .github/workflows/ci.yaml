@@ -23,7 +23,7 @@ jobs:
             2ad7a05797799caf1bcdc9202c307d244f9fe31d \
             3fb633a05cce7fb53efc3d1dc66e0a8243bcf28f
       - uses: astral-sh/setup-uv@v4
-      - run: uv sync --locked --all-groups --no-editable
+      - run: uv sync --locked --all-groups --extra geometry --no-editable
       - run: uv run --no-sync ruff check .
       - name: Check formatting outside exact pre-existing evidence blobs
         run: uv run --no-sync python scripts/check_ruff_format_grandfather.py
