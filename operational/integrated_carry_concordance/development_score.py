@@ -159,9 +159,13 @@ def _prediction_frames(
         if identity in seen or identity not in anchors:
             raise ValueError(f"duplicate or unknown live identity: {identity}")
         seen.add(identity)
-        values = {name: float(row[field]) for name, field in ARMS.items()}
-        if not all(math.isfinite(value) for value in values.values()):
-            raise ValueError(f"nonfinite live TTC: {identity}")
+        values: dict[str, float | None] = {}
+        for name, field in ARMS.items():
+            raw = row[field]
+            value = None if raw is None else float(raw)
+            if value is not None and not math.isfinite(value):
+                raise ValueError(f"nonfinite live TTC: {identity}/{name}")
+            values[name] = value
         frames[sequence][str(anchors[identity])].append(
             {
                 "id": str(row["track_id"]),
@@ -222,7 +226,10 @@ def score(
             {
                 "sequence_id": key[0],
                 "target": float(target),
-                **{name: float(values[name]) for name in ARMS},
+                **{
+                    name: np.nan if values[name] is None else float(values[name])
+                    for name in ARMS
+                },
             }
         )
     if not records:
@@ -246,12 +253,28 @@ def score(
             "sequence_bootstrap": _cluster_bootstrap(target, prediction, sequence),
         }
     comparisons: dict[str, Any] = {}
-    control = arrays["RGB_DETECTOR_CONTROL"]
-    control_metrics = _metrics(target, control)
-    for name in ("GEO_LEARNED", "BOOST", "CARRY_CONCORDANCE"):
-        candidate_metrics = _metrics(target, arrays[name])
-        comparisons[f"{name}_vs_RGB_DETECTOR_CONTROL"] = {
-            "common_support": len(records),
+    pairs = (
+        ("GEO_LEARNED", "RGB_DETECTOR_CONTROL"),
+        ("BOOST", "RGB_DETECTOR_CONTROL"),
+        ("CARRY_CONCORDANCE", "RGB_DETECTOR_CONTROL"),
+        ("CARRY_CONCORDANCE", "GEO_LEARNED"),
+    )
+    for candidate_name, control_name in pairs:
+        candidate, control = arrays[candidate_name], arrays[control_name]
+        common = np.isfinite(target) & np.isfinite(candidate) & np.isfinite(control)
+        candidate_metrics = _metrics(target[common], candidate[common])
+        control_metrics = _metrics(target[common], control[common])
+        comparison_name = f"{candidate_name}_vs_{control_name}"
+        if not common.any():
+            comparisons[comparison_name] = {
+                "common_support": 0,
+                "candidate_minus_control_mae_s": None,
+                "candidate_minus_control_overall_MiD": None,
+                "sequence_bootstrap": None,
+            }
+            continue
+        comparisons[comparison_name] = {
+            "common_support": int(common.sum()),
             "candidate_minus_control_mae_s": float(candidate_metrics["mae_s"])
             - float(control_metrics["mae_s"]),
             "candidate_minus_control_overall_MiD": (
@@ -262,7 +285,7 @@ def score(
                 - float(control_metrics["overall_MiD"])
             ),
             "sequence_bootstrap": _paired_bootstrap(
-                target, arrays[name], control, sequence
+                target[common], candidate[common], control[common], sequence[common]
             ),
         }
     activated = sum(bool(row["concordance_activated"]) for row in rows)
