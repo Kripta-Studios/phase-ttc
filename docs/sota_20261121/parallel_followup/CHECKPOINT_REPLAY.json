@@ -1,0 +1,41 @@
+{
+  "scope": "geometry and agreement replay from sealed control TTC and row-local box history",
+  "labels_opened": false,
+  "folds": [
+    {
+      "fold": 0,
+      "rows": 256,
+      "checkpoint_sha256": "591857c5aaf93422f575aa0af61da5eb64bd2e41ed79b42b8444df1224cd3162",
+      "blind_prediction_sha256": "f692165f1c18578421f755bb31fdaa9ca649e85a0fdc9a965e5f7eeabae9eb84",
+      "exact": true
+    },
+    {
+      "fold": 1,
+      "rows": 256,
+      "checkpoint_sha256": "886417d91b1861fae183e5a35c8f2f28d136569701fc5f0b9c0b525bae1ee91e",
+      "blind_prediction_sha256": "3954a2f64a7445fa168452b1624bf41b5379554e96c403c2765d1be0b89a9802",
+      "exact": true
+    },
+    {
+      "fold": 2,
+      "rows": 256,
+      "checkpoint_sha256": "b2c5b1726e99a861fc44ab8d50168c4ace12ad9c598c0677c5a1496fe5cd41a6",
+      "blind_prediction_sha256": "34a66cf6cf5d4f8047048819a1f949a984234394e6c6e4ba8830646c4d747a3a",
+      "exact": true
+    },
+    {
+      "fold": 3,
+      "rows": 256,
+      "checkpoint_sha256": "a3a5eac62d7e24f99e52c55d372e654db6659294eba7e633cfad3194e851074e",
+      "blind_prediction_sha256": "f7f07c7358a586eafbf106dbea083b627425f75ee5cb1aa03f086272c08f2d05",
+      "exact": true
+    },
+    {
+      "fold": 4,
+      "rows": 256,
+      "checkpoint_sha256": "230fec5f5b2d6d0a8370517707fece6d44bb0c50a912c7b032cf34573d2f9cdf",
+      "blind_prediction_sha256": "0f753602cd34c07a0d4e1a3680f7f51a20f56138ae196acc18e727e029f312a2",
+      "exact": true
+    }
+  ]
+}

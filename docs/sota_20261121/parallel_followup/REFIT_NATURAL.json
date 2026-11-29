@@ -1,0 +1,274 @@
+{
+  "prediction_sha256": "127a433af58b24900cf341ca30dce20cb6a30099510ad2953edac333c82714a7",
+  "rows": 1280,
+  "sequences": 32,
+  "candidate": "agreement",
+  "control": "control",
+  "delta_mid": -3.62420467802458,
+  "delta_mae_s": -0.06925278433295559,
+  "routes_contributing_to_lower_mid": 25,
+  "routes_with_lower_mae": 27,
+  "routes_with_higher_mae": 5,
+  "leave_one_route_out_delta_mid_range": [
+    -4.032471486608058,
+    -3.1853295633572944
+  ],
+  "routes": [
+    {
+      "sequence_id": "2JkLL5W891",
+      "rows": 52,
+      "contribution_to_pooled_delta_mid": -0.13241495334474726,
+      "route_delta_mae_s": -0.16599311261965674,
+      "delta_mid_without_route": -3.700936107861858,
+      "delta_mae_s_without_route": -0.06515628834687379
+    },
+    {
+      "sequence_id": "2Y46OkK3ff",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.09011155646699362,
+      "route_delta_mae_s": 0.08433789982339433,
+      "delta_mid_without_route": -3.6062822607034786,
+      "delta_mae_s_without_route": -0.07382467115015989
+    },
+    {
+      "sequence_id": "2cyv0Oedzg",
+      "rows": 43,
+      "contribution_to_pooled_delta_mid": -0.21967131482827323,
+      "route_delta_mae_s": -0.026156760155019478,
+      "delta_mid_without_route": -3.5186588426180623,
+      "delta_mae_s_without_route": -0.070750867630976
+    },
+    {
+      "sequence_id": "5ilM1PX2vz",
+      "rows": 43,
+      "contribution_to_pooled_delta_mid": -0.2634071101410637,
+      "route_delta_mae_s": -0.09071586780146018,
+      "delta_mid_without_route": -3.4535955491943993,
+      "delta_mae_s_without_route": -0.06850669493186773
+    },
+    {
+      "sequence_id": "6WCDpro5rE",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.03634191018083466,
+      "route_delta_mae_s": -0.11076801589325232,
+      "delta_mid_without_route": -3.6450278730819488,
+      "delta_mae_s_without_route": -0.0680170131602034
+    },
+    {
+      "sequence_id": "6h5yRW2LGc",
+      "rows": 43,
+      "contribution_to_pooled_delta_mid": -0.561495775226936,
+      "route_delta_mae_s": -0.03705900313623462,
+      "delta_mid_without_route": -3.1853295633572944,
+      "delta_mae_s_without_route": -0.07037188909565487
+    },
+    {
+      "sequence_id": "8SdieOgbva",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.022908795573220238,
+      "route_delta_mae_s": -0.02355693230726243,
+      "delta_mid_without_route": -3.7058724930166043,
+      "delta_mae_s_without_route": -0.07061299875367212
+    },
+    {
+      "sequence_id": "9ITOs4twfk",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": 0.06568389319961278,
+      "route_delta_mae_s": -0.16499203288087702,
+      "delta_mid_without_route": -3.822393757565257,
+      "delta_mae_s_without_route": -0.06640294346708826
+    },
+    {
+      "sequence_id": "A1Nhv0KtmL",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.01723766125566613,
+      "route_delta_mae_s": -0.0049439230136135446,
+      "delta_mid_without_route": -3.7069004770388903,
+      "delta_mae_s_without_route": -0.07116704649612185
+    },
+    {
+      "sequence_id": "ClXqVoZOFu",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.2993274467547602,
+      "route_delta_mae_s": -0.06723209631363466,
+      "delta_mid_without_route": -3.42601337159567,
+      "delta_mae_s_without_route": -0.06931293353385251
+    },
+    {
+      "sequence_id": "CzyQ8HKP6X",
+      "rows": 51,
+      "contribution_to_pooled_delta_mid": -0.2074356963994822,
+      "route_delta_mae_s": -0.1263353318834887,
+      "delta_mid_without_route": -3.589063506051329,
+      "delta_mae_s_without_route": -0.0668840211717862
+    },
+    {
+      "sequence_id": "DGqicHUGWb",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.0774152581861478,
+      "route_delta_mae_s": -0.07798416155418146,
+      "delta_mid_without_route": -3.7059379524166474,
+      "delta_mae_s_without_route": -0.06899288010352249
+    },
+    {
+      "sequence_id": "EllUE6bwVp",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": 0.006209778198642218,
+      "route_delta_mae_s": -0.014362681513314518,
+      "delta_mid_without_route": -3.779515315443405,
+      "delta_mae_s_without_route": -0.07088668119886607
+    },
+    {
+      "sequence_id": "EuFGqTcqIz",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.020031748620796822,
+      "route_delta_mae_s": -0.13091385211943063,
+      "delta_mid_without_route": -3.6952589952371575,
+      "delta_mae_s_without_route": -0.06741733822828981
+    },
+    {
+      "sequence_id": "GjMYZjmSQb",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.23184666832443598,
+      "route_delta_mae_s": -0.03843639282397438,
+      "delta_mid_without_route": -3.4917920042354886,
+      "delta_mae_s_without_route": -0.0701700864132712
+    },
+    {
+      "sequence_id": "JaGC4Q9pgU",
+      "rows": 51,
+      "contribution_to_pooled_delta_mid": -0.5970087526049895,
+      "route_delta_mae_s": -0.35449829247964687,
+      "delta_mid_without_route": -3.2051559832064647,
+      "delta_mae_s_without_route": -0.05741590807951274
+    },
+    {
+      "sequence_id": "L36QTEoVkB",
+      "rows": 51,
+      "contribution_to_pooled_delta_mid": -0.1602957662841325,
+      "route_delta_mae_s": -0.045891871897458775,
+      "delta_mid_without_route": -3.6228974525514084,
+      "delta_mae_s_without_route": -0.07022219567079964
+    },
+    {
+      "sequence_id": "LMHPShQkaU",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.41871154019262835,
+      "route_delta_mae_s": -0.07421244861543103,
+      "delta_mid_without_route": -3.275687016354154,
+      "delta_mae_s_without_route": -0.06910515152647805
+    },
+    {
+      "sequence_id": "OBneIVg4Cw",
+      "rows": 36,
+      "contribution_to_pooled_delta_mid": 0.2550394768210389,
+      "route_delta_mae_s": -0.014919164709776809,
+      "delta_mid_without_route": -4.014164540992005,
+      "delta_mae_s_without_route": -0.07082513988475177
+    },
+    {
+      "sequence_id": "OYgB6RGWcq",
+      "rows": 36,
+      "contribution_to_pooled_delta_mid": -0.03317682133088125,
+      "route_delta_mae_s": -0.05645808830908826,
+      "delta_mid_without_route": -3.643441921891098,
+      "delta_mae_s_without_route": -0.06962304884811575
+    },
+    {
+      "sequence_id": "Po6ePjWYAz",
+      "rows": 36,
+      "contribution_to_pooled_delta_mid": 0.041011769243638196,
+      "route_delta_mae_s": -0.028849759251764237,
+      "delta_mid_without_route": -3.778977995426155,
+      "delta_mae_s_without_route": -0.07042200370829554
+    },
+    {
+      "sequence_id": "Z30i8WuL2N",
+      "rows": 43,
+      "contribution_to_pooled_delta_mid": -0.07195171157060806,
+      "route_delta_mae_s": -0.04791943590154665,
+      "delta_mid_without_route": -3.687900575729817,
+      "delta_mae_s_without_route": -0.06999436394698193
+    },
+    {
+      "sequence_id": "eX8t2nGd6O",
+      "rows": 37,
+      "contribution_to_pooled_delta_mid": -0.09011408991833196,
+      "route_delta_mae_s": -0.09725630336447035,
+      "delta_mid_without_route": -3.647315852404438,
+      "delta_mae_s_without_route": -0.06841921216548492
+    },
+    {
+      "sequence_id": "nRcwUlHyAd",
+      "rows": 36,
+      "contribution_to_pooled_delta_mid": -0.16285245263229087,
+      "route_delta_mae_s": -0.025832687417352822,
+      "delta_mid_without_route": -3.598970390007544,
+      "delta_mae_s_without_route": -0.07050931446877691
+    },
+    {
+      "sequence_id": "pakWgyPNTL",
+      "rows": 36,
+      "contribution_to_pooled_delta_mid": 0.2561460476942252,
+      "route_delta_mae_s": 0.035003685539201856,
+      "delta_mid_without_route": -4.032471486608058,
+      "delta_mae_s_without_route": -0.07226985259292155
+    },
+    {
+      "sequence_id": "pzJcg1OCfc",
+      "rows": 42,
+      "contribution_to_pooled_delta_mid": -0.001481800862728002,
+      "route_delta_mae_s": 0.001427186522073832,
+      "delta_mid_without_route": -3.706405097133707,
+      "delta_mae_s_without_route": -0.07165065087246388
+    },
+    {
+      "sequence_id": "q2k6O0X6JY",
+      "rows": 36,
+      "contribution_to_pooled_delta_mid": -0.04278563576409118,
+      "route_delta_mae_s": -0.13463725730834136,
+      "delta_mid_without_route": -3.6685217142571362,
+      "delta_mae_s_without_route": -0.06736062916646533
+    },
+    {
+      "sequence_id": "qGsgzl4Q8B",
+      "rows": 51,
+      "contribution_to_pooled_delta_mid": 0.04984384851852325,
+      "route_delta_mae_s": 0.013525116923668395,
+      "delta_mid_without_route": -3.772041719377838,
+      "delta_mae_s_without_route": -0.07268783149657465
+    },
+    {
+      "sequence_id": "qoohcdtLDH",
+      "rows": 36,
+      "contribution_to_pooled_delta_mid": -0.2792927659991769,
+      "route_delta_mae_s": -0.13138115960438684,
+      "delta_mid_without_route": -3.436588719302524,
+      "delta_mae_s_without_route": -0.06745485707429681
+    },
+    {
+      "sequence_id": "t79dBxj1WS",
+      "rows": 42,
+      "contribution_to_pooled_delta_mid": -0.14584356987741384,
+      "route_delta_mae_s": -0.11615785110996286,
+      "delta_mid_without_route": -3.552091589790378,
+      "delta_mae_s_without_route": -0.06766149773793596
+    },
+    {
+      "sequence_id": "vWp9XNYQ9V",
+      "rows": 36,
+      "contribution_to_pooled_delta_mid": -0.15109533689213608,
+      "route_delta_mae_s": -0.07397990968210792,
+      "delta_mid_without_route": -3.5579053538853826,
+      "delta_mae_s_without_route": -0.06911598649326951
+    },
+    {
+      "sequence_id": "xkiVthsGwf",
+      "rows": 36,
+      "contribution_to_pooled_delta_mid": 0.0361166475325055,
+      "route_delta_mae_s": 0.05081700327085373,
+      "delta_mid_without_route": -3.729310579542816,
+      "delta_mae_s_without_route": -0.07272747272020409
+    }
+  ]
+}
