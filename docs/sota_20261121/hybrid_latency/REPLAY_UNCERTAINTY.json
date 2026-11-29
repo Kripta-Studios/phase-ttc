@@ -1,0 +1,72 @@
+{
+  "scope": "retrospective sequence bootstrap on 20 exposed routes, conditional on each process",
+  "seed": 20261129,
+  "replicates": 10000,
+  "input_sha256": {
+    "COMBINED_EVENT_OPTIMIZED_MEASUREMENT.json": "07b0236c84eb80f9cb1181849838fdff234909802ce9d3d7217bbc53e5d809eb",
+    "COMBINED_EVENT_OPTIMIZED_REPEAT_2.json": "7eed69b038d87d19b705b342ceb13b0e1891f9cf24aa2795ee14c09090ca4adb",
+    "COMBINED_EVENT_OPTIMIZED_REPEAT_3.json": "b2ebcb007f35ef6bcabd7da06f6f4ca74b774c52606298986f2a97f7dd91f1ef"
+  },
+  "measurements": {
+    "COMBINED_EVENT_OPTIMIZED_MEASUREMENT.json": {
+      "inputs_ready_to_emission_ms": {
+        "p95_ms": 17.112224999999935,
+        "sequence_bootstrap_ci95_ms": [
+          14.8335,
+          28.8903
+        ],
+        "ticks_at_or_above_20_ms": 8,
+        "ticks": 160
+      },
+      "archive_to_emission_ms": {
+        "p95_ms": 227.40420499999988,
+        "sequence_bootstrap_ci95_ms": [
+          143.94706999999988,
+          257.8598
+        ],
+        "ticks_at_or_above_20_ms": 160,
+        "ticks": 160
+      }
+    },
+    "COMBINED_EVENT_OPTIMIZED_REPEAT_2.json": {
+      "inputs_ready_to_emission_ms": {
+        "p95_ms": 8.709785,
+        "sequence_bootstrap_ci95_ms": [
+          7.809044999999995,
+          9.5677
+        ],
+        "ticks_at_or_above_20_ms": 0,
+        "ticks": 160
+      },
+      "archive_to_emission_ms": {
+        "p95_ms": 99.065205,
+        "sequence_bootstrap_ci95_ms": [
+          64.26755999999997,
+          130.9073
+        ],
+        "ticks_at_or_above_20_ms": 154,
+        "ticks": 160
+      }
+    },
+    "COMBINED_EVENT_OPTIMIZED_REPEAT_3.json": {
+      "inputs_ready_to_emission_ms": {
+        "p95_ms": 9.116634999999999,
+        "sequence_bootstrap_ci95_ms": [
+          7.836,
+          10.240424999999995
+        ],
+        "ticks_at_or_above_20_ms": 0,
+        "ticks": 160
+      },
+      "archive_to_emission_ms": {
+        "p95_ms": 55.491029999999995,
+        "sequence_bootstrap_ci95_ms": [
+          46.9572,
+          58.7806
+        ],
+        "ticks_at_or_above_20_ms": 115,
+        "ticks": 160
+      }
+    }
+  }
+}

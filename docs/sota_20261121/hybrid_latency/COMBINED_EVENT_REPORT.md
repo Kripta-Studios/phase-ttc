@@ -132,9 +132,7 @@ diferencias numéricas entre el productor sellado en RTX 4090/PyTorch 2.8 y la
 réplica local RTX 5070 Ti/PyTorch 2.11. El control directo fue además más lento:
 p95 58,52 ms desde el paquete y 241,66 ms desde HDF5.
 
-No se modificaron scores, umbrales ni la regla 16+16 para forzar paridad.
-Tampoco se sustituyeron las propuestas vivas por caché. No se promovió el
-resultado a confirmatorio ni se ejecutó una réplica triple post-optimización.
+Los tres pases posteriores usaron propuestas calculadas en vivo, con los mismos pesos y umbrales. En los tres procesos, las dos redes en un único grafo reprodujeron todos los campos emitidos por la referencia local. Los p95 desde el paquete en RAM fueron 17,11, 8,71 y 9,12 ms. [Recibo de las tres ejecuciones](OPTIMIZATION_RECEIPT.json) · [Distribuciones completas](REPLAY_LATENCY.png)
 
 El artefacto auditable es
 [`COMBINED_EVENT_MEASUREMENT.json`](COMBINED_EVENT_MEASUREMENT.json).
