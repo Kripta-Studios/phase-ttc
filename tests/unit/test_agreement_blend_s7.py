@@ -13,4 +13,3 @@ def test_pooled_distribution_resamples_whole_sequences() -> None:
     draws = np.asarray([[0, 0], [1, 1], [0, 1]], dtype=np.int64)
     actual = _pooled_distribution(values, groups, draws)
     np.testing.assert_allclose(actual, [2.0, 10.0, 14.0 / 3.0])
-

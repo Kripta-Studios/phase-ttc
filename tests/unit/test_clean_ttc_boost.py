@@ -69,9 +69,7 @@ def test_boost_outputs_finite_signed_ttc() -> None:
 def test_official_audit_rejects_scorer_drift() -> None:
     class WrongScorer:
         @staticmethod
-        def evaluate_rows(
-            reference: object, values: object, **kwargs: float
-        ) -> dict[str, float]:
+        def evaluate_rows(reference: object, values: object, **kwargs: float) -> dict[str, float]:
             return {"overall_MiD": 999.0}
 
     with pytest.raises(ValueError, match="official scorer parity differs"):

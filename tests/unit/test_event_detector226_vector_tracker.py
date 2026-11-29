@@ -22,10 +22,7 @@ def test_vector_costs_match_scalar_pair_costs() -> None:
     ]
     actual = tracker._cost_matrix(predicted, ["object", "object"], detections)
     expected = np.asarray(
-        [
-            [tracker._cost(box, item.event_square) for item in detections]
-            for box in predicted
-        ],
+        [[tracker._cost(box, item.event_square) for item in detections] for box in predicted],
         dtype=object,
     )
     for row in range(2):

@@ -56,9 +56,7 @@ def test_one_row_per_group_accepts_bounded_smoke_population() -> None:
 
 
 def test_public_gpu_process_strips_host_paths_and_usernames() -> None:
-    value = _public_gpu_process(
-        r"123, private-folder\python.exe, 9123 MiB"
-    )
+    value = _public_gpu_process(r"123, private-folder\python.exe, 9123 MiB")
     assert value == {"process": "python.exe", "used_memory": "9123 MiB"}
     assert "private-folder" not in str(value)
 

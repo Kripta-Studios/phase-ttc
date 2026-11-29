@@ -404,12 +404,8 @@ def test_rgb_roles_must_exactly_match_nested_split() -> None:
             "fold_2": ["p"],
         }
     }
-    rows = pd.DataFrame(
-        {"sequence_id": ["p", "h", "v"], "role": ["P", "H", "V"]}
-    )
+    rows = pd.DataFrame({"sequence_id": ["p", "h", "v"], "role": ["P", "H", "V"]})
 
-    result = compare_frozen_roles(
-        rows, protocol, outer_fold=0, inner_validation_fold=1
-    )
+    result = compare_frozen_roles(rows, protocol, outer_fold=0, inner_validation_fold=1)
 
     assert result["status"] == "EXACT_MATCH"

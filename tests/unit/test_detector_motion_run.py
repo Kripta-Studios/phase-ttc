@@ -47,4 +47,3 @@ def test_paired_bootstrap_is_sequence_clustered_and_deterministic() -> None:
     assert first == second
     assert first["point_percentage_points"] == pytest.approx(30.0)
     assert first["unit"] == "sequence"
-

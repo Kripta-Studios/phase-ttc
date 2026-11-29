@@ -46,4 +46,3 @@ def test_runtime_rejects_reordered_batch_and_stream_tokens() -> None:
     stream = runtime.stream(tokens)
     with pytest.raises(ValueError, match="out of expected order"):
         stream.predict_one("b", 2.0, features[0])
-

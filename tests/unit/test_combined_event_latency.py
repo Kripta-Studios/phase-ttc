@@ -6,9 +6,7 @@ from operational.hybrid_latency.combined_event import combined_rows_vectorized, 
 
 def test_combined_event_ceiling_depends_only_on_predicted_boxes() -> None:
     frozen = [[float(i * 20), 0.0, float(i * 20 + 10), 10.0, 0.9] for i in range(32)]
-    candidate = [
-        [float(i * 20), 30.0, float(i * 20 + 10), 40.0, 0.8] for i in range(32)
-    ]
+    candidate = [[float(i * 20), 30.0, float(i * 20 + 10), 40.0, 0.8] for i in range(32)]
     result = _proposal_arms([], frozen, candidate)["combined_event_ceiling"]
     assert result[:16] == frozen[:16]
     assert result[16:] == candidate[:16]

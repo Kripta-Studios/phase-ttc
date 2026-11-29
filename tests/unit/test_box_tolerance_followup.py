@@ -7,11 +7,16 @@ from operational.box_tolerance.followup import causal_log_size_ema
 
 def test_ema_is_causal_and_repeated_frames_are_consistent() -> None:
     short = causal_log_size_ema(
-        ["s"], ["t"], [[1, 2]],
-        [[[10, 10, 19, 19], [10, 10, 29, 29]]], alpha=0.5,
+        ["s"],
+        ["t"],
+        [[1, 2]],
+        [[[10, 10, 19, 19], [10, 10, 29, 29]]],
+        alpha=0.5,
     )
     long = causal_log_size_ema(
-        ["s", "s"], ["t", "t"], [[1, 2], [1, 2, 3]],
+        ["s", "s"],
+        ["t", "t"],
+        [[1, 2], [1, 2, 3]],
         [
             [[10, 10, 19, 19], [10, 10, 29, 29]],
             [[10, 10, 19, 19], [10, 10, 29, 29], [10, 10, 39, 39]],
