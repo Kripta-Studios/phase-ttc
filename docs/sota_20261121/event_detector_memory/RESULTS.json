@@ -147,7 +147,7 @@
     "with_ttc": 171
   },
   "lineage": {
-    "base_git_commit": "7ca5b497858cd3ecb06afb8c5b12b53dabd78cb3",
+    "base_git_commit_at_offline_predictions": "7ca5b497858cd3ecb06afb8c5b12b53dabd78cb3",
     "environment": {
       "cpu_threads": 1,
       "cuda": "12.8",
@@ -212,6 +212,7 @@
       "torch": "2.11.0+cu128",
       "wall_clock_api": "time.perf_counter_ns"
     },
+    "git_commit_at_timing_runs": "15b08ac9e9bd0ae7a873dae66f4fd509ea726703",
     "offline_results_226_sha256": "c083e79d2495a6adfad74ea9816a443e314c6fb00f1a0bba2642a63dd549336c",
     "offline_results_264_sha256": "a721ab74fe329f5afaa23ad3dc950222f6bdf8e91665ea130fa6cd313665a99d",
     "prediction_226_sha256": "d7cb63b34402fa7d22c4325ce9a5defd61387f31e024a8ed4b8ec558da7fb81e",
@@ -219,6 +220,7 @@
     "timing264_measurement_sha256": "fb673bedc55eff244c3e01c3184604b91566b99961010b4348aec42808732450",
     "timing264_results_sha256": "744f37a2b9da08685234d6b2455cab2e1f79908cec87590f0c7d19013c81546d",
     "timing264_seal_sha256": "18661c34d3c87c54a444531437dec103cf69bdf6107c925955bee977d83c62c1",
+    "timing_manifest_sha256": "58e6523c84ced30990495e90d2a1ad0398351fe083898c082ab9321774e39c1f",
     "timing_measurement_sha256": "9eaf05bae693f98f7ab5434586fea51806f47aa21a34bef321cb4b9f8c95befd",
     "timing_results_sha256": "d351bfc9ca7c066b39675f4814fdbd642975bc622cfd51aecd72f9f10b501637",
     "timing_seal_sha256": "73ce9de20522789d565ec90950472be3842a8e637b75fbf05d9e15cc2e164108"
