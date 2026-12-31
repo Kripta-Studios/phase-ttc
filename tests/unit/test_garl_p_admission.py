@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from hashlib import sha256
 
 import numpy as np
 import pandas as pd
 import pytest
 import torch
 
+from operational.outer_comparator_preflight import garl_p_epoch
 from operational.outer_comparator_preflight.garl_p_admission import (
     audit_p_contract,
     official_visual_square,
@@ -203,9 +204,10 @@ def test_epoch_dataset_keeps_batches_shard_local(tmp_path) -> None:
     assert dataset[batches[0][0]]["rgb"].shape == (2, 3, 128, 128)
 
 
-def test_release_config_accepts_only_official_lf_or_crlf(tmp_path) -> None:
-    physical = Path(r"E:\Garl-TTC\configs\ablation\visual_lhr.yaml").read_bytes()
-    canonical = physical.replace(b"\r\n", b"\n")
+def test_release_config_accepts_only_official_lf_or_crlf(tmp_path, monkeypatch) -> None:
+    # Synthetic bytes: the third-party config is not redistributed with this repository.
+    canonical = b"model: visual_lhr\nseed: 7\n"
+    monkeypatch.setattr(garl_p_epoch, "EXPECTED_CONFIG_SHA256", sha256(canonical).hexdigest())
     lf = tmp_path / "lf.yaml"
     crlf = tmp_path / "crlf.yaml"
     lf.write_bytes(canonical)

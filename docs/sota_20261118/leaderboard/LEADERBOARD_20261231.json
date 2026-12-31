@@ -1,0 +1,555 @@
+{
+  "retrieved_utc": "2026-12-31T09:20:01Z",
+  "source": "https://www.codabench.org/api/phases/28838/get_leaderboard/?page=1&page_size=50",
+  "response": {
+    "title": "Results",
+    "id": 28838,
+    "submissions": [
+      {
+        "id": 1058935,
+        "owner": "AlvaroSchwiedop",
+        "scores": [
+          {
+            "id": 3343720,
+            "index": 0,
+            "score": "23.47",
+            "column_key": "overall_MiD",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": true,
+            "task_id": 34531
+          },
+          {
+            "id": 3343712,
+            "index": 1,
+            "score": "24.37",
+            "column_key": "MiDc",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 3343713,
+            "index": 2,
+            "score": "0.0",
+            "column_key": "FRc",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 3343714,
+            "index": 3,
+            "score": "23.95",
+            "column_key": "MiDs",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 3343715,
+            "index": 4,
+            "score": "0.0",
+            "column_key": "FRs",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 3343716,
+            "index": 5,
+            "score": "22.89",
+            "column_key": "MiDl",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 3343717,
+            "index": 6,
+            "score": "0.0",
+            "column_key": "FRl",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 3343718,
+            "index": 7,
+            "score": "18.13",
+            "column_key": "MiDn",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 3343719,
+            "index": 8,
+            "score": "0.0",
+            "column_key": "FRn",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 3343722,
+            "index": 9,
+            "score": "0.0",
+            "column_key": "failed_rate",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 3343721,
+            "index": 10,
+            "score": "6762.0",
+            "column_key": "num_samples",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          }
+        ],
+        "detailed_results": [
+          {
+            "task": 34531,
+            "id": 1058935
+          }
+        ],
+        "fact_sheet_answers": {
+          "uses_event": false,
+          "uses_image": true,
+          "method_name": "PHASE-TTC-Geo"
+        },
+        "slug_url": "/user/kriptastudios/",
+        "organization": null,
+        "created_when": "2026-11-18T17:16:36.295701Z",
+        "queue_name": null
+      },
+      {
+        "id": 817519,
+        "owner": "nail-hnu",
+        "scores": [
+          {
+            "id": 2177192,
+            "index": 0,
+            "score": "45.03",
+            "column_key": "overall_MiD",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": true,
+            "task_id": 34531
+          },
+          {
+            "id": 2177184,
+            "index": 1,
+            "score": "53.13",
+            "column_key": "MiDc",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2177185,
+            "index": 2,
+            "score": "0.0",
+            "column_key": "FRc",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2177186,
+            "index": 3,
+            "score": "37.58",
+            "column_key": "MiDs",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2177187,
+            "index": 4,
+            "score": "0.0",
+            "column_key": "FRs",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2177188,
+            "index": 5,
+            "score": "40.61",
+            "column_key": "MiDl",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2177189,
+            "index": 6,
+            "score": "0.0",
+            "column_key": "FRl",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2177190,
+            "index": 7,
+            "score": "31.29",
+            "column_key": "MiDn",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2177191,
+            "index": 8,
+            "score": "0.0",
+            "column_key": "FRn",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2177194,
+            "index": 9,
+            "score": "0.0",
+            "column_key": "failed_rate",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2177193,
+            "index": 10,
+            "score": "6762.0",
+            "column_key": "num_samples",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          }
+        ],
+        "detailed_results": [
+          {
+            "task": 34531,
+            "id": 817519
+          }
+        ],
+        "fact_sheet_answers": {
+          "uses_event": true,
+          "uses_image": true,
+          "method_name": "Garl-TTC"
+        },
+        "slug_url": "/user/nail-hnu/",
+        "organization": null,
+        "created_when": "2026-06-28T14:02:47.555369Z",
+        "queue_name": null
+      },
+      {
+        "id": 970318,
+        "owner": "ahmed2204a",
+        "scores": [
+          {
+            "id": 2975966,
+            "index": 0,
+            "score": "45.03",
+            "column_key": "overall_MiD",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": true,
+            "task_id": 34531
+          },
+          {
+            "id": 2975958,
+            "index": 1,
+            "score": "53.13",
+            "column_key": "MiDc",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2975959,
+            "index": 2,
+            "score": "0.0",
+            "column_key": "FRc",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2975960,
+            "index": 3,
+            "score": "37.59",
+            "column_key": "MiDs",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2975961,
+            "index": 4,
+            "score": "0.0",
+            "column_key": "FRs",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2975962,
+            "index": 5,
+            "score": "40.61",
+            "column_key": "MiDl",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2975963,
+            "index": 6,
+            "score": "0.0",
+            "column_key": "FRl",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2975964,
+            "index": 7,
+            "score": "31.28",
+            "column_key": "MiDn",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2975965,
+            "index": 8,
+            "score": "0.0",
+            "column_key": "FRn",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2975968,
+            "index": 9,
+            "score": "0.0",
+            "column_key": "failed_rate",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          },
+          {
+            "id": 2975967,
+            "index": 10,
+            "score": "6762.0",
+            "column_key": "num_samples",
+            "precision": 2,
+            "hidden": false,
+            "is_primary": false,
+            "task_id": 34531
+          }
+        ],
+        "detailed_results": [
+          {
+            "task": 34531,
+            "id": 970318
+          }
+        ],
+        "fact_sheet_answers": null,
+        "slug_url": "/user/ahmed2204a/",
+        "organization": null,
+        "created_when": "2026-10-08T22:39:43.333731Z",
+        "queue_name": null
+      }
+    ],
+    "tasks": [
+      {
+        "name": "GarlTTC Test",
+        "id": 34531,
+        "colWidth": 11,
+        "columns": [
+          {
+            "id": 83919,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "Overall MiD",
+            "key": "overall_MiD",
+            "sorting": "asc",
+            "index": 0,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83920,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "MiDc",
+            "key": "MiDc",
+            "sorting": "asc",
+            "index": 1,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83921,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "FRc",
+            "key": "FRc",
+            "sorting": "asc",
+            "index": 2,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83922,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "MiDs",
+            "key": "MiDs",
+            "sorting": "asc",
+            "index": 3,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83923,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "FRs",
+            "key": "FRs",
+            "sorting": "asc",
+            "index": 4,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83924,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "MiDl",
+            "key": "MiDl",
+            "sorting": "asc",
+            "index": 5,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83925,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "FRl",
+            "key": "FRl",
+            "sorting": "asc",
+            "index": 6,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83926,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "MiDn",
+            "key": "MiDn",
+            "sorting": "asc",
+            "index": 7,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83927,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "FRn",
+            "key": "FRn",
+            "sorting": "asc",
+            "index": 8,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83928,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "Failed Rate",
+            "key": "failed_rate",
+            "sorting": "asc",
+            "index": 9,
+            "hidden": false,
+            "precision": 2
+          },
+          {
+            "id": 83929,
+            "computation": null,
+            "computation_indexes": null,
+            "title": "Samples",
+            "key": "num_samples",
+            "sorting": "desc",
+            "index": 10,
+            "hidden": false,
+            "precision": 2
+          }
+        ]
+      }
+    ],
+    "fact_sheet_keys": [
+      [
+        "uses_event",
+        "Uses Event"
+      ],
+      [
+        "uses_image",
+        "Uses Image"
+      ],
+      [
+        "method_name",
+        "Method Name"
+      ]
+    ],
+    "primary_index": 0,
+    "has_group_queues": false,
+    "count": 3,
+    "page_size": "50",
+    "next": null,
+    "previous": null,
+    "allowed_page_sizes": [
+      50,
+      100,
+      500,
+      "all"
+    ]
+  }
+}

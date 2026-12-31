@@ -47,6 +47,16 @@ error reduction for RGB plus geometry relative to box-only. Both rows contain
 in commit `8fa8dda6`; this is a third sequential use of the same private server,
 not an independent test set.
 
+On 31 December 2026 the public leaderboard still lists PHASE-TTC-Geo **first of
+three entries** (23.47, against 45.03 for both other entries). See the
+[dated snapshot](docs/sota_20261118/leaderboard/LEADERBOARD_20261231.json).
+
+The supplied boxes are precise. In TRAIN40 they equal projections of the
+annotated 3D cuboids for [88,744 of 88,744 queries](docs/sota_20261121/benchmark_scope/REPORT.md);
+the origin of the private-test boxes is not documented. These scores therefore
+assume accurate object regions, and accuracy with boxes from a real detector is
+not established by this benchmark.
+
 ## Paper
 
 **[PHASE-TTC: From Motion to Time](paper/from_motion_to_time_20261102/PHASE_TTC_From_Motion_to_Time_Expanded.pdf)**
@@ -125,8 +135,8 @@ aliases of physical queries. The [scoring records](paper/data/official_benchmark
 and the [second](docs/sota_20261118/leaderboard/submission_1058935/RECORD.json)
 and [third submission records](docs/sota_20261118/leaderboard/submission_1063261/RECORD.json)
 document the TTC bands and failure criterion. The archived 18 November leaderboard
-displays PHASE-TTC-Geo and retains one row per participant; no post-third-upload
-leaderboard snapshot is asserted here. These rows compare systems with different temporal
+displays PHASE-TTC-Geo and retains one row per participant; the 31 December
+snapshot, taken after the third upload, shows the same three entries. These rows compare systems with different temporal
 support and do not rank all published TTC methods.
 
 ### Transfer and matched readout controls

@@ -33,6 +33,13 @@ def test_contract_changes_when_protocol_changes(tmp_path: Path, monkeypatch) -> 
     protocol = tmp_path / "PROTOCOL.md"
     protocol.write_text("first", encoding="utf-8")
     monkeypatch.setattr(learned, "PROTOCOL", protocol)
+    # The run artifacts are not versioned; the contract only needs readable stand-ins.
+    inference = tmp_path / "inference.json"
+    inference.write_text('{"inference_source_sha256": "source"}', encoding="utf-8")
+    monkeypatch.setattr(learned, "INFERENCE", inference)
+    tokens = tmp_path / "tokens.json"
+    tokens.write_text("[]", encoding="utf-8")
+    monkeypatch.setattr(learned, "TOKENS", tokens)
     heads = {name: SimpleNamespace(sha256=name) for name in learned.ARMS}
     first = learned._contract(heads)
     protocol.write_text("changed", encoding="utf-8")
