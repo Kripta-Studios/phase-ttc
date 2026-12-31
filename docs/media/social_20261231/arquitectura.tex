@@ -1,0 +1,57 @@
+\input{style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[white] (0,0) rectangle (32,18);
+\node[anchor=west,font=\F{27}\bfseries] at (.8,17) {PHASE-TTC-Geo: arquitectura e inferencia};
+\node[anchor=west,font=\F{15},text=muted] at (.8,16.05) {¿Cuántos segundos faltan para que un objeto llegue a la cámara? Solo usa información pasada.};
+% RGB
+\draw[band=rgb] (.6,9.2) rectangle (24.1,15.3);
+\node[h,text=rgb] at (1,14.75) {Rama visual (RGB)};
+\node[inner sep=0] (img) at (4.05,12.2) {\includegraphics[width=5.7cm]{evttc_rgb.jpg}};
+\draw[rgb!65,line width=.9pt] (img.south west) rectangle (img.north east);
+\node[lab] at (4.05,10.4) {Recortes del objeto\\hasta 8 observaciones};
+\node[b={rgb}{3cm}] (a5) at (9.4,13.0) {\textbf{A5}\\transporte};
+\node[b={rgb}{3cm}] (c2f) at (9.4,10.4) {\textbf{C2F}\\multiescala};
+\node[b={rgb}{2.8cm}] (pair) at (13.7,13.0) {\textbf{PAIR}\\lectura de fase};
+\node[b={rgb}{2.4cm},minimum height=2.2cm] (f17) at (17.7,12.3) {17 campos\\+ relojes};
+\node[b={rgb}{2.4cm},minimum height=2.2cm] (ctx) at (21.7,12.3) {\textbf{Refinador}\\temporal\\causal};
+\coordinate (sp) at (7.25,12.2);
+\draw[line width=1.3pt,rgb] (img.east)--(sp);
+\draw[a=rgb] (sp)|-(a5.west); \draw[a=rgb] (sp)|-(c2f.west);
+\draw[a=rgb] (a5)--(pair);
+\draw[a=rgb] (a5.north)--++(0,.5)-|(f17.north);
+\draw[a=rgb] (pair.east)--(pair.east-|f17.west);
+\draw[a=rgb] (c2f.east)-|(f17.south);
+\draw[a=rgb] (f17)--(ctx);
+% GEO
+\draw[band=geo] (.6,2.9) rectangle (24.1,8.5);
+\node[h,text=geo] at (1,7.95) {Rama geométrica (historial de cajas, 600 ms)};
+\begin{scope}[shift={(4.05,5.6)}]
+ \foreach \s/\o in {.55/25,.8/45,1.12/70,1.5/100}{\draw[geo!\o!white,line width=1.4pt,rounded corners=1pt] (-1.25*\s,-.95*\s) rectangle (1.25*\s,.95*\s);}
+\end{scope}
+\node[lab] at (4.05,3.6) {La caja crece al acercarse};
+\begin{scope}[shift={(10.3,4.6)}]
+ \draw[muted,line width=.8pt,-{Latex[length=2mm]}] (0,0)--(5.1,0) node[lab,below left=1pt and 0pt]{tiempo};
+ \draw[muted,line width=.8pt,-{Latex[length=2mm]}] (0,0)--(0,2.5) node[lab,left=1pt,yshift=-2mm]{$\log s$};
+ \draw[geo,line width=1.6pt] (.3,.42)--(4.6,2.12);
+ \foreach \x/\y in {.5/.42,1.2/.86,1.9/.98,2.6/1.42,3.3/1.52,4/1.98,4.5/2.02}{\fill[geo] (\x,\y) circle (2.6pt);}
+\end{scope}
+\node[lab] at (12.8,3.6) {Pendiente $k$ por mínimos cuadrados};
+\node[b={geo}{4.6cm},minimum height=2.2cm] (g) at (20.5,5.6) {\textbf{10 rasgos}\\expansión de área, alto y ancho; truncado; ajuste};
+\draw[a=geo] (6.2,5.6)--(8.9,5.6);
+\draw[a=geo] (15.75,5.6)--(g.west);
+% HEAD
+\node[b={fusion}{4.7cm},minimum height=3cm,fill=fusion!5] (head) at (28.35,8.85) {{\F{15}\textbf{Cabeza residual}}\\[2pt]MLP\, $20\!\to\!32\!\to\!32\!\to\!3$\\1.955 parámetros};
+\draw[a=rgb] (ctx.south)|-node[pos=.66,above,lab,text=rgb]{10 campos}([yshift=5mm]head.west);
+\draw[a=geo] (g.north)|-node[pos=.66,below,lab,text=geo]{10 rasgos}([yshift=-5mm]head.west);
+\node[circle,draw=fusion,line width=1.2pt,fill=white,inner sep=3pt,font=\F{17}] (sum) at (28.35,12.3) {$+$};
+\draw[a=fusion] (head.north)--node[right,lab,text=fusion]{corrección}(sum);
+\draw[a=rgb] (ctx.east)--node[pos=.62,above,lab,text=rgb]{ancla RGB}(sum);
+\node[b={good}{5.9cm},fill=good!6] (out) at (28.35,14.95) {{\F{15}\textbf{Tiempo hasta contacto}}\\[3pt]$T=\dfrac{0{,}1\,\mathrm{s}}{1-e^{-\varphi}}$};
+\draw[a=good] (sum)--node[right,lab,text=good]{fase $\varphi$}(out);
+\node[lab,text width=6cm] at (28.35,5.3) {$T>0$: se acerca\\$T<0$: se aleja};
+% footer
+\node[anchor=west,font=\F{13}] at (.8,1.9) {\textbf{GarlTTC Test} (error MiD, menos es mejor):\quad Garl-TTC 45,03\quad$\cdot$\quad PHASE-TTC original 35,80\quad$\cdot$\quad solo cajas 27,98\quad$\cdot$\quad\textcolor{good}{\textbf{PHASE-TTC-Geo 23,47}}};
+\node[anchor=west,font=\F{11.5},text=muted] at (.8,1.0) {Cajas proporcionadas por el benchmark. El PHASE-TTC original usa una rama de eventos en lugar de la geométrica. Imagen: EvTTC, ilustrativa.\quad schwiedop.com/PHASE-TTC};
+\end{tikzpicture}
+\end{document}

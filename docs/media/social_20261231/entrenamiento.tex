@@ -1,0 +1,38 @@
+\input{style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[white] (0,0) rectangle (32,18);
+\node[anchor=west,font=\F{27}\bfseries] at (.8,17) {PHASE-TTC-Geo: entrenamiento};
+\node[anchor=west,font=\F{15},text=muted] at (.8,16.05) {La cabeza final aprende de predicciones sobre secuencias que los modelos anteriores no habían visto.};
+% A
+\draw[band=rgb] (.6,8.6) rectangle (31.4,15.3);
+\node[h] at (1,14.7) {1. Predicciones fuera de muestra: cinco rotaciones sobre 40 secuencias};
+\begin{scope}[shift={(2.9,9.7)}]
+ \foreach \r in {0,...,4}{
+  \node[lab,anchor=east] at (-.15,3.6-.8*\r) {Rot. \the\numexpr\r+1\relax};
+  \foreach \c in {0,...,4}{
+   \pgfmathtruncatemacro{\d}{mod(\c-\r+5,5)}
+   \ifnum\d=0 \def\k{good}\else\ifnum\d=1 \def\k{geo}\else\def\k{rgb}\fi\fi
+   \fill[\k!75,rounded corners=2pt] (1.05*\c,3.28-.8*\r) rectangle ++(.95,.64);}}
+ \node[lab] at (2.6,-.45) {5 bloques de 8 secuencias (esquema)};
+\end{scope}
+\node[b={rgb}{4.5cm},minimum height=2.7cm] (p) at (12.6,11.7) {\textbf{24 secuencias}\\entrenan los estimadores\\A5, C2F y PAIR};
+\node[b={geo}{4.3cm},minimum height=2.7cm] (c) at (18.9,11.7) {\textbf{8 secuencias}\\entrenan el\\refinador temporal};
+\node[b={good}{4.5cm},minimum height=2.7cm] (v) at (25.3,11.7) {\textbf{8 secuencias}\\apartadas: solo\\se predicen};
+\draw[a=muted] (p)--(c); \draw[a=muted] (c)--(v);
+\node[lab] at (17.4,9.4) {Las flechas llevan modelos congelados, nunca secuencias de entrenamiento.};
+% B
+\draw[band=fusion] (.6,2.5) rectangle (31.4,8);
+\node[h] at (1,7.4) {2. Ajuste final};
+\node[b={good}{4.8cm},minimum height=1.35cm] (oof) at (4,5.95) {10 campos RGB\\fuera de muestra};
+\node[b={geo}{4.8cm},minimum height=1.35cm] (gg) at (4,3.75) {10 rasgos del\\historial de cajas};
+\node[b={fusion}{8cm},minimum height=3.1cm,fill=fusion!5] (hd) at (13.7,4.85) {{\F{15}\textbf{Cabeza residual}}\\[2pt]88.744 consultas, 12.044 pasos, AdamW\\[4pt]$\mathcal L\propto\sum_b w_b\,\overline{\left(|\hat\varphi-\varphi|+0{,}1\,\mathcal L_{\mathrm{cuantil}}\right)}_b$};
+\node[b={ink}{4cm},minimum height=2.2cm] (fr) at (21.95,4.85) {\textbf{Pesos congelados}\\envío registrado\\antes de subirlo};
+\node[b={good}{4cm},minimum height=2.2cm,fill=good!6] (te) at (28.4,4.85) {\textbf{Test privado}\\6.762 muestras\\{\F{17}\textcolor{good}{\textbf{23,47 MiD}}}};
+\draw[a=good] (v.south)--(25.3,8.3)-|([xshift=21mm]oof.north);
+\draw[a=good] (oof.east)--([yshift=11mm]hd.west); \draw[a=geo] (gg.east)--([yshift=-11mm]hd.west);
+\draw[a=fusion] (hd)--(fr); \draw[a=ink] (fr)--(te);
+\node[anchor=west,font=\F{13}] at (.8,1.75) {Fase: $\varphi=-\log(1-0{,}1/T)$.\quad Pesos $w_b$ por banda de $T$:\enspace 0--3 s: 0,5\enspace$\cdot$\enspace 3--6 s: 0,3\enspace$\cdot$\enspace 6--10 s: 0,1\enspace$\cdot$\enspace se aleja: 0,1.};
+\node[anchor=west,font=\F{11.5},text=muted] at (.8,.95) {Los componentes RGB de despliegue se reajustan con las 40 secuencias. Las etiquetas del test son privadas.\quad schwiedop.com/PHASE-TTC};
+\end{tikzpicture}
+\end{document}

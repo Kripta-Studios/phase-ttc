@@ -1,0 +1,26 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,graphicx}
+\usepackage{XCharter}
+\usepackage[xcharter]{newtxmath}
+\usepackage[scaled=.92]{helvet}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{172536}
+\definecolor{rgb}{HTML}{3563B8}
+\definecolor{geo}{HTML}{C2703D}
+\definecolor{fusion}{HTML}{76529C}
+\definecolor{good}{HTML}{17857C}
+\definecolor{muted}{HTML}{657183}
+\definecolor{rule}{HTML}{D9E0E8}
+\definecolor{pale}{HTML}{F5F7FA}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\AtBeginDocument{\thickmuskip=4mu\medmuskip=3mu}
+\newcommand{\F}[1]{\sffamily\fontsize{#1}{\fpeval{1.22*#1}}\selectfont}
+\tikzset{
+ every node/.style={text=ink},
+ b/.style 2 args={rounded corners=4pt,draw=#1!65,fill=white,line width=.9pt,align=center,inner sep=6pt,text width=#2,font=\F{13}},
+ lab/.style={font=\F{12},text=muted,align=center},
+ h/.style={font=\F{16}\bfseries,anchor=west},
+ a/.style={-{Latex[length=3.2mm,width=2.6mm]},line width=1.3pt,draw=#1,rounded corners=5pt},
+ band/.style={rounded corners=8pt,draw=#1!25,fill=#1!4}}
